@@ -1,130 +1,139 @@
 // Fichas de especie.
-// Parte legal: Orden 30/2016 (mod. Resolución 30-10-2020). Temporada, cebos y técnicas: orientativo.
+// Biología, época y cebos: válidos en toda España y orientativos.
+// cv: normativa de la Comunitat Valenciana (Orden 30/2016, mod. Resolución 30-10-2020). Solo se muestra allí.
 // meses: 0 = poco activo, 1 = se puede, 2 = buena época. freza: meses de reproducción (1-12).
 // regla: "sin-muerte" | "invasora" | "talla" | "restringida"
-const RULES_GENERAL = [
+const REGLAS_CV = [
   "Horario: de 1 h antes de que salga el sol a 1 h después de que se ponga. De noche no se puede pescar.",
   "Prohibido como cebo: peces (vivos o muertos), cangrejos, huevas y anfibios.",
   "Lombriz y asticot, solo en aguas no trucheras.",
   "Sin muerte: un solo anzuelo por caña.",
   "En los cotos necesitas además el permiso del club que lo gestiona.",
 ];
+const NOTA_CEBO_CV = "* Lombriz y asticot, solo en aguas no trucheras. Pescado muerto comprado, solo en desembocaduras.";
+const NOTA_CEBO = "* Cebo natural: cada comunidad lo limita de forma distinta (por ejemplo, en aguas trucheras o el pescado como cebo). Consulta su normativa.";
+const SIN_MUERTE_CV = { regla: "sin-muerte", regimen: "Sin muerte" };
+const INVASORA_CV = (extra) => ({ regla: "invasora", regimen: "Solo en área permitida",
+  notas: ["Especie invasora: solo se puede pescar dentro de las cuadrículas del anexo III (moradas en el mapa). Fuera no, y si sale una no se puede devolver al agua.", ...(extra || [])] });
+const BARBO_MAS = [
+  "Mejor de mayo a septiembre, con el agua por encima de unos 15 °C.",
+  "En la freza no molestes a los peces en los frezaderos.",
+  "En invierno: pozas profundas y horas centrales del día.",
+  "Técnicas: fondo con feeder, coup o inglesa, ninfa, spinning ultraligero.",
+  "Trátalo con cuidado: anzuelo sin arponcillo, manos mojadas y suéltalo rápido.",
+];
+const BARBO_MESES = [0, 0, 1, 1, 2, 2, 2, 2, 2, 1, 1, 0];
+const BARBO_CEBOS = ["Maíz dulce", "Masilla", "Lombriz*", "Asticot*", "Ninfa", "Vinilo pequeño"];
 
 const SPECIES = [
-  {
-    id: "barbo-mediterraneo", nombre: "Barbo mediterráneo", cientifico: "Luciobarbus guiraonis", tipo: "nativa",
-    regla: "sin-muerte", regimen: "Sin muerte",
-    corto: "El barbo de aquí: Júcar, Turia, Cabriel, Magro, Serpis, Palancia, Mijares y embalses.",
-    meses: [0, 0, 1, 1, 2, 2, 2, 2, 2, 1, 1, 0], freza: [4, 5, 6],
-    cebos: ["Maíz dulce", "Masilla", "Lombriz*", "Asticot*", "Ninfa", "Vinilo pequeño"],
-    mas: [
-      "Mejor de mayo a septiembre, con el agua por encima de unos 15 °C.",
-      "En la freza (abril-junio) no molestes a los peces en los frezaderos.",
-      "En invierno: pozas profundas y horas centrales del día.",
-      "Técnicas: fondo con feeder, coup o inglesa, ninfa, spinning ultraligero.",
-      "* Lombriz y asticot, solo en aguas no trucheras.",
-      "Especie vulnerable: anzuelo sin arponcillo, manos mojadas y suéltalo rápido.",
-    ],
-  },
-  {
-    id: "barbo-ebro", nombre: "Barbo de Graells", cientifico: "Luciobarbus graellsii", tipo: "nativa",
-    regla: "sin-muerte", regimen: "Sin muerte",
-    corto: "Solo en el norte de Castellón (cuenca del Ebro). Pocos registros.",
-    meses: [0, 0, 1, 1, 2, 2, 2, 2, 2, 1, 1, 0], freza: [5, 6],
-    cebos: ["Maíz dulce", "Masilla", "Lombriz*", "Ninfa"],
-    mas: ["Igual que el mediterráneo: de mayo a septiembre.", "Técnicas: fondo, ninfa, spinning ultraligero.", "* Lombriz, solo en aguas no trucheras."],
-  },
-  {
-    id: "barbo-colirrojo", nombre: "Barbo colirrojo", cientifico: "Barbus haasi", tipo: "nativa",
-    regla: "sin-muerte", regimen: "Sin muerte",
-    corto: "Barbo pequeño de cabeceras con corriente. Especie amenazada.",
+  { id: "barbo-comun", nombre: "Barbo común", cientifico: "Luciobarbus bocagei", tipo: "nativa",
+    corto: "El barbo del oeste: cuencas del Duero y el Tajo y ríos del noroeste.",
+    meses: BARBO_MESES, freza: [4, 5, 6], cebos: BARBO_CEBOS, mas: BARBO_MAS, cv: SIN_MUERTE_CV },
+  { id: "barbo-ebro", nombre: "Barbo de Graells", cientifico: "Luciobarbus graellsii", tipo: "nativa",
+    corto: "Barbo grande de la cuenca del Ebro y los ríos catalanes. Abunda en los embalses.",
+    meses: BARBO_MESES, freza: [5, 6], cebos: BARBO_CEBOS, mas: BARBO_MAS, cv: SIN_MUERTE_CV },
+  { id: "barbo-mediterraneo", nombre: "Barbo mediterráneo", cientifico: "Luciobarbus guiraonis", tipo: "nativa",
+    corto: "El barbo del este: Júcar, Turia, Cabriel, Mijares, Palancia, Serpis y sus embalses.",
+    meses: BARBO_MESES, freza: [4, 5, 6], cebos: BARBO_CEBOS, mas: BARBO_MAS, cv: SIN_MUERTE_CV },
+  { id: "barbo-gitano", nombre: "Barbo gitano", cientifico: "Luciobarbus sclateri", tipo: "nativa",
+    corto: "El barbo del sur: Guadalquivir, Segura, Guadiana bajo y ríos andaluces.",
+    meses: BARBO_MESES, freza: [4, 5, 6], cebos: BARBO_CEBOS, mas: BARBO_MAS, cv: SIN_MUERTE_CV },
+  { id: "barbo-comizo", nombre: "Barbo comizo", cientifico: "Luciobarbus comizo", tipo: "nativa",
+    corto: "El barbo más grande: tramos bajos y embalses del Tajo y el Guadiana. De adulto come peces. Especie vulnerable.",
+    meses: BARBO_MESES, freza: [4, 5, 6], cebos: ["Masilla", "Maíz dulce", "Cucharilla", "Vinilo"],
+    mas: ["Grandes ejemplares en embalses y tramos lentos y profundos.", "Acepta señuelos, sobre todo en primavera y verano.", "Especie vulnerable: sin muerte siempre que puedas, aunque la norma lo permita."],
+    cv: SIN_MUERTE_CV },
+  { id: "barbo-cabecicorto", nombre: "Barbo cabecicorto", cientifico: "Luciobarbus microcephalus", tipo: "nativa",
+    corto: "Barbo de cabeza pequeña de la cuenca del Guadiana y el Tajo.",
+    meses: BARBO_MESES, freza: [4, 5, 6], cebos: BARBO_CEBOS, mas: BARBO_MAS, cv: SIN_MUERTE_CV },
+  { id: "barbo-colirrojo", nombre: "Barbo colirrojo", cientifico: "Barbus haasi", tipo: "nativa",
+    corto: "Barbo pequeño de cabeceras con corriente del noreste. Especie amenazada.",
     meses: [0, 0, 1, 2, 2, 2, 2, 2, 1, 1, 0, 0], freza: [4, 5, 6],
     cebos: ["Ninfa pequeña", "Lombriz*", "Masilla"],
-    mas: ["Primavera y verano, en agua clara.", "Muchas de sus zonas son trucheras o vedados: mira los tramos.", "* Lombriz, solo en aguas no trucheras."],
-  },
-  {
-    id: "carpa", nombre: "Carpa", cientifico: "Cyprinus carpio", tipo: "invasora",
-    regla: "invasora", regimen: "Solo en área permitida",
-    corto: "Embalses, tramos bajos y la Albufera.",
+    mas: ["Primavera y verano, en agua clara.", "Muchas de sus zonas son trucheras o vedados: mira la normativa."],
+    cv: SIN_MUERTE_CV },
+  { id: "trucha-comun", nombre: "Trucha común", cientifico: "Salmo trutta", tipo: "nativa",
+    corto: "Ríos de montaña y aguas frías. Cada comunidad fija sus tramos, cupos y temporada, y en muchos es sin muerte.",
+    meses: [0, 0, 1, 2, 2, 2, 2, 1, 1, 0, 0, 0], freza: [11, 12, 1],
+    cebos: ["Mosca seca", "Ninfa", "Cucharilla (1 anzuelo sin muerte)"],
+    mas: ["Mejor en primavera y principios de verano; en pleno verano, a primera y última hora.", "Técnicas: mosca, ninfa al hilo, spinning con cucharilla o minnow pequeño."],
+    cv: { regla: "restringida", regimen: "Casi siempre prohibida", notas: [
+      "En la Comunitat está prohibida en general, salvo tramos concretos y sin muerte.",
+      "Excepción conocida: tramo común del Cabriel con Castilla-La Mancha, del 1 de abril al 30 de agosto, sin muerte y solo con artificiales o insectos.",
+      "Las reservas de trucha no son pescables."] } },
+  { id: "trucha-arcoiris", nombre: "Trucha arcoíris", cientifico: "Oncorhynchus mykiss", tipo: "exótica",
+    corto: "Trucha introducida: embalses, cotos intensivos y tramos repoblados.",
+    meses: [1, 1, 2, 2, 2, 1, 1, 1, 1, 2, 2, 1], freza: [],
+    cebos: ["Cucharilla", "Vinilo pequeño", "Ninfa", "Masilla"],
+    mas: ["Mejor con el agua fría: otoño, invierno y primavera.", "En los cotos intensivos hay normas y cupos propios."],
+    cv: INVASORA_CV() },
+  { id: "salmon", nombre: "Salmón", cientifico: "Salmo salar", tipo: "nativa",
+    corto: "Solo en ríos cantábricos y gallegos, con cupos muy bajos y temporadas cortas; en algunos años está vedado.",
+    meses: [0, 0, 0, 1, 2, 2, 1, 0, 0, 0, 0, 0], freza: [11, 12, 1],
+    cebos: ["Mosca de salmón", "Cucharilla"],
+    mas: ["Suele exigir permiso o precinto por pieza y declarar cada captura.", "Comprueba cada temporada si el río está abierto."] },
+  { id: "boga", nombre: "Boga", cientifico: "Pseudochondrostoma", tipo: "nativa",
+    corto: "Pez de corriente que remonta los ríos en primavera (bogas del Tajo, Duero y Guadiana).",
+    meses: [0, 0, 2, 2, 2, 1, 1, 1, 1, 1, 0, 0], freza: [3, 4, 5],
+    cebos: ["Ninfa pequeña", "Asticot*", "Masilla", "Cucharilla pequeña"],
+    mas: ["En marzo-mayo se concentra en las corrientes para frezar: en muchas comunidades es sin muerte o está vedada.", "Técnicas: coup, inglesa, ninfa, spinning ultraligero."] },
+  { id: "tenca", nombre: "Tenca", cientifico: "Tinca tinca", tipo: "nativa",
+    corto: "Aguas quietas con fango y vegetación: charcas, lagunas y colas de embalse.",
+    meses: [0, 0, 1, 2, 2, 2, 2, 1, 1, 0, 0, 0], freza: [5, 6, 7],
+    cebos: ["Lombriz*", "Asticot*", "Maíz dulce", "Masilla"],
+    mas: ["Mejor al amanecer y al atardecer de mayo a julio.", "Técnica: flotador fino junto a la vegetación, cebando poco."] },
+  { id: "carpa", nombre: "Carpa", cientifico: "Cyprinus carpio", tipo: "exótica",
+    corto: "Embalses, lagunas y tramos lentos de casi toda España.",
     meses: [0, 0, 1, 2, 2, 2, 2, 2, 2, 2, 1, 0], freza: [5, 6],
     cebos: ["Boilie", "Maíz", "Pellet", "Masilla", "Pan"],
-    mas: [
-      "Especie invasora: solo se puede pescar dentro de las cuadrículas del anexo III (moradas en el mapa). Fuera no, y si sale una no se puede devolver al agua.",
-      "Técnicas: carpfishing con pelo, method feeder, superficie.",
-    ],
-  },
-  {
-    id: "black-bass", nombre: "Black bass", cientifico: "Micropterus salmoides", tipo: "invasora",
-    regla: "invasora", regimen: "Solo en área permitida",
-    corto: "Depredador de embalses y tramos lentos.",
+    mas: ["Técnicas: carpfishing con pelo, method feeder, superficie.", "Es exótica: según la comunidad se puede soltar o no. Consulta la normativa."],
+    cv: INVASORA_CV() },
+  { id: "black-bass", nombre: "Black bass", cientifico: "Micropterus salmoides", tipo: "exótica",
+    corto: "Depredador de embalses y tramos lentos, sobre todo en el centro y el sur.",
     meses: [0, 0, 1, 2, 2, 2, 2, 2, 2, 2, 1, 0], freza: [4, 5],
     cebos: ["Vinilo", "Crankbait", "Spinnerbait", "Paseante o popper"],
-    mas: [
-      "Especie invasora: solo dentro de las cuadrículas del anexo III (moradas en el mapa). Fuera no, y si sale uno no se puede devolver al agua.",
-      "Solo señuelos: los peces como cebo están prohibidos.",
-      "Con el agua fría baja al fondo y se vuelve lento.",
-    ],
-  },
-  {
-    id: "lucioperca", nombre: "Lucioperca", cientifico: "Sander lucioperca", tipo: "invasora",
-    regla: "invasora", regimen: "Solo en área permitida",
+    mas: ["Con el agua fría baja al fondo y se vuelve lento.", "En verano, superficie al amanecer y al atardecer."],
+    cv: INVASORA_CV(["Solo señuelos: los peces como cebo están prohibidos."]) },
+  { id: "lucio", nombre: "Lucio", cientifico: "Esox lucius", tipo: "exótica",
+    corto: "Depredador de aguas tranquilas con vegetación: embalses y tramos lentos del Tajo, Ebro, Duero, Guadiana y Júcar.",
+    meses: [2, 1, 0, 1, 1, 1, 0, 0, 1, 2, 2, 2], freza: [2, 3, 4],
+    cebos: ["Cucharilla", "Jerkbait", "Vinilo grande", "Spinnerbait"],
+    mas: ["Mejor de otoño a principios de invierno. En verano, a primera hora.", "Usa un bajo de acero o fluorocarbono grueso: sus dientes cortan el sedal."],
+    cv: INVASORA_CV(["Solo señuelos: los peces como cebo están prohibidos."]) },
+  { id: "lucioperca", nombre: "Lucioperca", cientifico: "Sander lucioperca", tipo: "exótica",
     corto: "Depredador de embalses grandes. Más activo con poca luz.",
     meses: [2, 2, 2, 1, 0, 1, 1, 1, 2, 2, 2, 2], freza: [4, 5],
     cebos: ["Vinilo con cabeza plomada", "Jig", "Crankbait de profundidad"],
-    mas: [
-      "Especie invasora: solo dentro de las cuadrículas del anexo III. Fuera no, y no se puede devolver al agua.",
-      "Mejor del otoño a la primavera, al amanecer y al atardecer (dentro del horario permitido).",
-    ],
-  },
-  {
-    id: "lucio", nombre: "Lucio", cientifico: "Esox lucius", tipo: "invasora",
-    regla: "invasora", regimen: "Solo en área permitida",
-    corto: "Depredador de aguas tranquilas. Hay registros sobre todo en el Cabriel, el Turia y embalses como Contreras o Benagéber.",
-    meses: [2, 1, 0, 1, 1, 1, 0, 0, 1, 2, 2, 2], freza: [2, 3, 4],
-    cebos: ["Cucharilla", "Jerkbait", "Vinilo grande", "Spinnerbait"],
-    mas: [
-      "Especie invasora: solo dentro de las cuadrículas del anexo III. Fuera no, y no se puede devolver al agua.",
-      "Mejor de otoño a principios de invierno. En verano, a primera hora.",
-      "Usa un bajo de acero o fluorocarbono grueso: sus dientes cortan el sedal.",
-      "Solo señuelos: los peces como cebo están prohibidos.",
-    ],
-  },
-  {
-    id: "trucha-comun", nombre: "Trucha común", cientifico: "Salmo trutta", tipo: "nativa",
-    regla: "restringida", regimen: "Casi siempre prohibida",
-    corto: "Prohibida en general, salvo tramos concretos y sin muerte.",
-    meses: [0, 0, 0, 2, 2, 2, 2, 2, 0, 0, 0, 0], freza: [11, 12, 1],
-    cebos: ["Mosca seca", "Ninfa", "Cucharilla (1 anzuelo sin muerte)"],
-    mas: [
-      "Excepción conocida: tramo común del Cabriel con Castilla-La Mancha, del 1 de abril al 30 de agosto, sin muerte y solo con artificiales o insectos.",
-      "Las reservas de trucha no son pescables.",
-    ],
-  },
-  {
-    id: "llobarro", nombre: "Lubina (llobarro)", cientifico: "Dicentrarchus labrax", tipo: "nativa",
-    regla: "talla", regimen: "Mín. 25 cm · 4 al día",
-    corto: "Entra en desembocaduras y golas.",
+    mas: ["Mejor del otoño a la primavera, al amanecer y al atardecer (dentro del horario permitido)."],
+    cv: INVASORA_CV() },
+  { id: "perca", nombre: "Perca", cientifico: "Perca fluviatilis", tipo: "exótica",
+    corto: "Depredador pequeño que va en bancos, en embalses del norte y el centro.",
+    meses: [1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 1, 1], freza: [3, 4, 5],
+    cebos: ["Vinilo pequeño", "Cucharilla", "Jig"],
+    mas: ["Si sacas una, suele haber más cerca: insiste en el mismo sitio."] },
+  { id: "siluro", nombre: "Siluro", cientifico: "Silurus glanis", tipo: "exótica",
+    corto: "El pez más grande de nuestros ríos: sobre todo en el Ebro y sus embalses (Mequinenza, Ribarroja, Caspe).",
+    meses: [0, 0, 1, 2, 2, 2, 2, 2, 2, 1, 0, 0], freza: [5, 6],
+    cebos: ["Pellet de halibut", "Vinilo grande", "Jig"],
+    mas: ["Equipo muy fuerte: puede pasar de 2 metros.", "Más activo con el agua caliente, de noche y al atardecer (respeta el horario de la comunidad)."],
+    cv: INVASORA_CV() },
+  { id: "llobarro", nombre: "Lubina (llobarro)", cientifico: "Dicentrarchus labrax", tipo: "nativa",
+    corto: "Entra en desembocaduras, estuarios y rías.",
     meses: [2, 2, 2, 1, 1, 1, 1, 1, 1, 2, 2, 2], freza: [1, 2, 3],
     cebos: ["Vinilo tipo shad", "Minnow", "Paseante", "Sardina o boquerón comprados*"],
-    mas: [
-      "Mejor en otoño e invierno, y con el agua algo movida.",
-      "Vinilos de 9-12 cm y minnows a media agua; el paseante, al amanecer y al atardecer.",
-      "* En las desembocaduras se pueden usar peces muertos comprados en tienda (sardina, boquerón, caballa, jurel).",
-    ],
-  },
-  {
-    id: "lisas", nombre: "Lisas (mugílidos)", cientifico: "Mugilidae", tipo: "nativa",
-    regla: "talla", regimen: "Mín. 25 cm · 4 al día",
-    corto: "Desembocaduras, acequias y tramos bajos.",
+    mas: ["Mejor en otoño e invierno, y con el agua algo movida.", "Vinilos de 9-12 cm y minnows a media agua; el paseante, al amanecer y al atardecer."],
+    cv: { regla: "talla", regimen: "Mín. 25 cm · 4 al día" } },
+  { id: "lisas", nombre: "Lisas (mugílidos)", cientifico: "Mugilidae", tipo: "nativa",
+    corto: "Desembocaduras, estuarios, acequias y tramos bajos.",
     meses: [1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1, 1], freza: [10, 11, 12],
     cebos: ["Pan", "Masilla", "Asticot*"],
-    mas: ["Técnicas: flotador fino, inglesa o boloñesa, cebando con pan.", "* Asticot, solo en aguas no trucheras."],
-  },
+    mas: ["Técnicas: flotador fino, inglesa o boloñesa, cebando con pan."],
+    cv: { regla: "talla", regimen: "Mín. 25 cm · 4 al día" } },
 ];
 
 const MESES = ["E", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
 const MESES_L = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
-const INVASORA_NOMBRE = { carpa: "Cyprinus carpio", "black-bass": "Micropterus salmoides", lucioperca: "Sander lucioperca", lucio: "Esox lucius" };
+const INVASORA_NOMBRE = { carpa: "Cyprinus carpio", "black-bass": "Micropterus salmoides", lucioperca: "Sander lucioperca", lucio: "Esox lucius", "trucha-arcoiris": "Oncorhynchus mykiss", siluro: "Silurus glanis" };
 
 // Qué es cada cebo (se muestra al pulsarlo en la ficha)
 const GLOSARIO = {
@@ -154,5 +163,8 @@ const GLOSARIO = {
   "pellet": "Bolitas de pienso para peces. Para cebar o como cebo en el pelo.",
   "pan": "Miga o corteza de pan. La corteza flota y sirve para pescar en superficie.",
   "mosca seca": "Imitación de insecto adulto que flota. Se pesca con caña y línea de mosca.",
+  "pellet de halibut": "Pellet grande y muy aceitoso (de pienso de halibut), con olor fuerte. Para siluro y carpa, en un pelo.",
+  "mosca de salmon": "Mosca grande y vistosa que se lanza con caña de mosca de dos manos y se deja derivar con la corriente.",
+  "cucharilla pequena": "Cucharilla del número 0 o 1, para peces pequeños con caña ultraligera.",
   "sardina o boqueron comprados": "Pescado muerto comprado en tienda, entero o en trozos. Solo en desembocaduras.",
 };

@@ -1,6 +1,7 @@
 # Publica la web (carpeta web/) en GitHub Pages.
 # - Cada vez que se sube algo a main.
-# - El día 1 de cada mes: antes regenera los datos (GBIF, ICV, OSM) y, si son correctos, los guarda en main.
+# - El día 1 de cada mes: antes regenera los datos (GBIF de toda España, ICV y, para zonas nuevas, nombres de OSM)
+#   y, si son correctos, los guarda en main.
 # - A mano desde la pestaña Actions ("Run workflow"), con o sin actualizar datos.
 name: Publicar
 on:
@@ -29,17 +30,17 @@ jobs:
       - uses: actions/checkout@v4
       - name: Regenerar datos
         run: python3 scripts/build_data.py
-        timeout-minutes: 40
+        timeout-minutes: 90
       - name: Comprobar que los datos son razonables
         run: python3 scripts/check_data.py
       - name: Guardar si han cambiado
         run: |
-          if git diff --quiet -- web/data ':!web/data/meta.json'; then
+          if [ -z "$(git status --porcelain -- web/data scripts/data | grep -v 'web/data/meta.json')" ]; then
             echo "Sin cambios en los datos."; exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add web/data
+          git add -A web/data scripts/data
           git commit -m "Datos actualizados $(date +%Y-%m-%d)"
           git push
   publicar:

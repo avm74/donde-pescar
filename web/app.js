@@ -20,6 +20,7 @@ const state = {
 
 // ---------- mapa ----------
 const map = L.map("map", { preferCanvas: true }).setView([39.45, -0.6], 8);
+window.__map = map; // para pruebas
 const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "© OpenStreetMap" }).addTo(map);
 const ign = L.tileLayer("https://www.ign.es/wmts/mapa-raster?layer=MTN&style=default&tilematrixset=GoogleMapsCompatible&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image/jpeg&TileMatrix={z}&TileCol={x}&TileRow={y}", { maxZoom: 17, attribution: "© IGN" });
 const pnoa = L.tileLayer("https://www.ign.es/wmts/pnoa-ma?layer=OI.OrthoimageCoverage&style=default&tilematrixset=GoogleMapsCompatible&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image/jpeg&TileMatrix={z}&TileCol={x}&TileRow={y}", { maxZoom: 19, attribution: "PNOA © IGN" });
@@ -87,12 +88,14 @@ const hit = (fc, lat, lon) => fc.features.filter((f) => lon >= f.bbox[0] - 0.002
 
 // ---------- carga ----------
 async function load() {
-  const files = ["observaciones.json", "zonas_controladas.geojson", "reservas.geojson", "invasoras_anexo3.geojson", "tramos.json", "meta.json", "tramos_geo.geojson"];
-  const [obs, zpc, res, inv, tramos, meta, tgeo] = await Promise.all(files.map((f) => fetch("data/" + f).then((r) => { if (!r.ok) throw new Error(f); return r.json(); })));
-  for (const fc of [zpc, res, inv]) for (const f of fc.features) f.bbox = bboxOf(f.geometry);
+  const files = ["regiones.json", "ccaa.geojson", "zonas_controladas.geojson", "reservas.geojson", "invasoras_anexo3.geojson", "tramos.json", "meta.json", "tramos_geo.geojson"];
+  const [idx, ccaa, zpc, res, inv, tramos, meta, tgeo] = await Promise.all(files.map((f) => fetch("data/" + f).then((r) => { if (!r.ok) throw new Error(f); return r.json(); })));
+  for (const fc of [zpc, res, inv, ccaa]) for (const f of fc.features) f.bbox = bboxOf(f.geometry);
+  const obs = {};
+  for (const sp of SPECIES) obs[sp.id] = { gbifKey: idx.species[sp.id], zones: [] };
   tgeo.features = tgeo.features.filter((f) => TR_STYLE[f.properties.aprov]);
   for (const f of tgeo.features) f.bbox = f.geometry.type === "LineString" ? lineBox(f.geometry.coordinates) : bboxOf(f.geometry);
-  state.data = { obs, zpc, res, inv, tramos, tgeo };
+  state.data = { idx, ccaa, obs, loaded: new Set(), loading: new Map(), zpc, res, inv, tramos, tgeo };
   lyrZpc.addData(zpc); lyrRes.addData(res); lyrInv.addData(inv); lyrTramos.addData(tgeo);
   lyrTramos.eachLayer((l) => {
     const p = l.feature.properties;
@@ -103,16 +106,61 @@ async function load() {
   $("gen").textContent = "Datos del " + meta.generado + ".";
 }
 
+// ---------- comunidades autónomas ----------
+// comunidad en la que está un punto (límites NUTS 2 de Eurostat)
+function regionAt(lat, lon) {
+  const f = hit(state.data.ccaa, lat, lon)[0];
+  if (f) return f.properties.r;
+  let best = null, bd = 25; // en la costa los límites simplificados se quedan cortos: la más cercana, si está a menos de 25 km
+  for (const g of state.data.ccaa.features) {
+    const b = g.bbox;
+    if (lon < b[0] - 0.4 || lon > b[2] + 0.4 || lat < b[1] - 0.3 || lat > b[3] + 0.3) continue;
+    const d = distGeom(lat, lon, g.geometry);
+    if (d < bd) { bd = d; best = g.properties.r; }
+  }
+  return best;
+}
+// comunidades con datos que caen a menos de `rkm` km de un punto, o dentro de unos límites del mapa
+function regionsNear(lat, lon, rkm = 120) {
+  const dy = rkm / 111, dx = rkm / (111 * Math.cos(lat * Math.PI / 180));
+  return Object.entries(state.data.idx.regions).filter(([, v]) => !(v.bbox[0] > lon + dx || v.bbox[2] < lon - dx || v.bbox[1] > lat + dy || v.bbox[3] < lat - dy)).map(([r]) => r);
+}
+function regionsInView() {
+  if (map.getZoom() < 7) return [];
+  const b = map.getBounds();
+  return Object.entries(state.data.idx.regions).filter(([, v]) => !(v.bbox[0] > b.getEast() || v.bbox[2] < b.getWest() || v.bbox[1] > b.getNorth() || v.bbox[3] < b.getSouth())).map(([r]) => r);
+}
+// carga las observaciones de esas comunidades (una vez); devuelve true si ha llegado algo nuevo
+async function ensureRegions(list) {
+  const d = state.data;
+  const todo = list.filter((r) => !d.loaded.has(r));
+  if (!todo.length) return false;
+  await Promise.all(todo.map((r) => {
+    if (!d.loading.has(r)) d.loading.set(r, fetch(`data/obs/${r}.json`).then((x) => { if (!x.ok) throw new Error(r); return x.json(); }).then((data) => {
+      for (const [sp, zs] of Object.entries(data)) if (d.obs[sp]) d.obs[sp].zones.push(...zs);
+      d.loaded.add(r);
+    }).finally(() => d.loading.delete(r)));
+    return d.loading.get(r);
+  }));
+  return true;
+}
+const regOf = (r) => REGIONES[r] || null;
+const regName = (r) => regOf(r)?.nombre || "esta zona";
+// normativa con detalle en la app (por ahora, solo la Comunitat Valenciana)
+const ruleOf = (sp, r) => (regOf(r)?.detalle && r === "cv" ? sp.cv || null : null);
+const normLinks = (r) => (regOf(r)?.normativa || []).map((n) => `<a href="${esc(n.u)}" target="_blank" rel="noopener">${esc(n.t)}</a>`).join(" · ");
+
 // ---------- estado legal ----------
 const spOf = (id = state.sp) => SPECIES.find((s) => s.id === id) || SPECIES[0];
 
 function zoneRules(z, sp) {
-  const d = state.data, out = { zpc: [], zpcNear: [], res: [], inv: null, invNear: null, tramos: [] };
+  const d = state.data, out = { zpc: [], zpcNear: [], res: [], inv: null, invNear: null, tramos: [], tramo: null, rule: ruleOf(sp, z.r) };
+  if (z.r !== "cv") return out; // fuera de la Comunitat, la app aún no tiene cotos, vedados ni áreas de invasoras
   out.zpc = hit(d.zpc, z.lat, z.lon).map((f) => f.properties);
   out.zpcNear = d.zpc.features.filter((f) => !out.zpc.includes(f.properties) && distGeom(z.lat, z.lon, f.geometry) < 1.5).map((f) => f.properties);
   out.res = hit(d.res, z.lat, z.lon).map((f) => f.properties);
   out.tramo = out.zpc.length || out.res.length ? null : tramoAt(z.lat, z.lon);
-  if (sp.regla === "invasora") {
+  if (out.rule?.regla === "invasora") {
     const nm = INVASORA_NOMBRE[sp.id];
     const cell = hit(d.inv, z.lat, z.lon)[0];
     out.inv = !!(cell && cell.properties.especies.includes(nm));
@@ -165,8 +213,9 @@ function drawZones() {
     }).bindTooltip(esc(zoneName(z))).on("click", () => openZone(z)).addTo(lyrZones);
   }
   const sp = spOf();
-  $("leg-inv").hidden = sp.regla !== "invasora";
-  if (sp.regla === "invasora") {
+  const invCv = sp.cv?.regla === "invasora";
+  $("leg-inv").hidden = !invCv;
+  if (invCv) {
     const nm = INVASORA_NOMBRE[sp.id];
     lyrInv.setStyle((f) => f.properties.especies.includes(nm) ? { color: "#7a5cff", weight: 0.6, fillColor: "#7a5cff", fillOpacity: 0.3 } : { opacity: 0, fillOpacity: 0 });
     lyrInv.addTo(map);
@@ -183,26 +232,36 @@ function homeView() {
   state.zone = null; state.dest = null;
   lyrRoute.clearLayers();
   const sp = spOf(), m = state.month, lvl = sp.meses[m];
-  const season = SPECIES.filter((s) => s.meses[m] > 0 && s.regla !== "restringida").sort((a, b) => b.meses[m] - a.meses[m]);
+  const R = state.region, reg = regOf(R), rule = ruleOf(sp, R), counts = state.data.idx.regions[R]?.n;
+  // especies de la época con registros en la comunidad (si la conocemos); con 1-2 zonas puede ser un registro suelto o erróneo
+  const season = SPECIES.filter((s) => s.meses[m] > 0 && (!counts || (counts[s.id] || 0) >= 3) && ruleOf(s, R)?.regla !== "restringida").sort((a, b) => b.meses[m] - a.meses[m]);
+  const star = sp.cebos.some((c) => c.includes("*"));
+  const before = [
+    `Necesitas la licencia de pesca de ${reg ? reg.nombre : "la comunidad"}${reg?.interauto ? " o la interautonómica (25 € al año, válida en 10 comunidades)" : ""}.`,
+    "Consulta en su normativa la temporada, las tallas y cupos, los cebos permitidos y los tramos vedados o sin muerte.",
+    "Horario habitual: de 1 h antes de que salga el sol a 1 h después de que se ponga (compruébalo en su normativa).",
+  ];
   const zs = zonesNow().sort(state.sort === "dist" ? (a, b) => a.dist - b.dist : (a, b) => b.nNow - a.nNow);
   const shown = zs.slice(0, state.showAll ? 40 : 12);
   $("view").innerHTML = `
     <section class="season">
-      <h2>Qué se pesca en ${MESES_L[m]}</h2>
+      <h2>Qué se pesca en ${MESES_L[m]}${reg ? ` <span class="hint">en ${esc(reg.nombre)}</span>` : ""}</h2>
       <div class="pills">${season.map((s) => `<button type="button" class="pill l${s.meses[m]}${s.id === sp.id ? " on" : ""}" data-sp="${s.id}">${esc(s.nombre)}</button>`).join("")}</div>
       <p class="pkey"><i class="l2"></i>buena época <i class="l1"></i>se puede</p>
     </section>
     <section class="card">
-      <div class="crow"><h2>${esc(sp.nombre)}</h2><span class="reg r-${sp.regla}">${esc(sp.regimen)}</span></div>
+      <div class="crow"><h2>${esc(sp.nombre)}</h2>${rule ? `<span class="reg r-${rule.regla}">${esc(rule.regimen)}</span>` : ""}</div>
       <p class="lvl"><b class="t${lvl}">${LEVEL[lvl]}</b> en ${MESES_L[m]}</p>
       <div class="cal" aria-label="Actividad por meses">${MESES.map((x, i) => `<span class="a${sp.meses[i]}${i === m ? " cur" : ""}" title="${MESES_L[i]}: ${LEVEL[sp.meses[i]].toLowerCase()}${sp.freza.includes(i + 1) ? " (freza)" : ""}">${x}</span>`).join("")}</div>
       <p>${esc(sp.corto)}</p>
       <ul class="chips">${sp.cebos.map((c, i) => `<li><button type="button" class="cebo" data-i="${i}" aria-expanded="false">${esc(c)}</button></li>`).join("")}</ul>
       <p id="gl" class="gl" hidden></p>
+      ${reg && !reg.detalle ? `<p class="normline">Normas de ${esc(reg.nombre)}: ${normLinks(R) || "consulta a su consejería de medio ambiente"}</p>` : ""}
       <details class="more"><summary>Más info</summary>
-        <ul>${sp.mas.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
-        <h4>Normas que se aplican siempre</h4>
-        <ul>${RULES_GENERAL.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+        <ul>${[...sp.mas, ...(rule?.notas || []), ...(star ? [rule || reg?.detalle ? NOTA_CEBO_CV : NOTA_CEBO] : [])].map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+        ${reg?.detalle ? `<h4>Normas que se aplican siempre en ${esc(reg.nombre)}</h4>
+        <ul>${REGLAS_CV.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : `<h4>Antes de pescar</h4>
+        <ul>${before.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>${reg?.nota ? `<p class="small">${esc(reg.nota)}</p>` : ""}`}
       </details>
     </section>
     <section class="zones">
@@ -216,7 +275,7 @@ function homeView() {
       <ol class="zlist">${shown.length ? shown.map((z, i) => `<li><button type="button" data-i="${i}">
           <span class="zn">${esc(zoneName(z))}</span><span class="zd">${fmtKm(z.dist)}</span>
           <span class="zm">${esc(z.mun || z.comarca)}</span>${listBadges(zoneRules(z, sp))}</button></li>`).join("")
-        : `<li class="empty">No hay registros de esta especie.</li>`}</ol>
+        : `<li class="empty">No hay registros de esta especie cerca. Prueba con otra especie o mueve el mapa.</li>`}</ol>
       ${zs.length > shown.length && !state.showAll ? `<button type="button" id="more" class="link">Ver más zonas</button>` : ""}
     </section>`;
   $("view").querySelectorAll(".cebo").forEach((b) => b.addEventListener("click", () => {
@@ -256,17 +315,19 @@ function speciesHere(z, r) {
   const ok = [], no = [];
   for (const s of SPECIES) {
     if (!presentHere(z, s.id)) continue;
-    if (s.regla === "restringida") { no.push([s, "casi siempre prohibida"]); continue; }
-    if (s.regla === "invasora") {
+    const ru = ruleOf(s, z.r);
+    if (!ru) { ok.push([s, "", ""]); continue; } // sin normativa detallada: solo decimos que hay registros
+    if (ru.regla === "restringida") { no.push([s, "casi siempre prohibida"]); continue; }
+    if (ru.regla === "invasora") {
       const ri = zoneRules(z, s);
       if (ri.inv) ok.push([s, "área permitida", "ok"]);
       else if (ri.invNear != null) ok.push([s, "revisa el límite", "warn"]);
       else no.push([s, "fuera de su área"]);
       continue;
     }
-    ok.push([s, s.regla === "sin-muerte" ? "sin muerte" : s.regimen.toLowerCase(), ""]);
+    ok.push([s, ru.regla === "sin-muerte" ? "sin muerte" : ru.regimen.toLowerCase(), ""]);
   }
-  return { ok, no };
+  return { ok, no, plain: !regOf(z.r)?.detalle };
 }
 
 function openZone(z) {
@@ -287,16 +348,17 @@ function openZone(z) {
     ? `<p class="st free">Pesca libre: tramo ${esc(r.tramo.cod)}, ${esc(r.tramo.inicio)} → ${esc(r.tramo.fin)}.</p>`
     : `<p class="st bad">Vedado: tramo ${esc(r.tramo.cod)}, ${esc(r.tramo.inicio)} → ${esc(r.tramo.fin)}.</p>`);
   if (r.zpc.length) status.push(`<p class="st zpc">Es un coto: necesitas permiso de ${esc(r.zpc[0].adjudicatario || "su gestor")}.</p>`);
+  if (!regOf(z.r)?.detalle) status.push(`<p class="st info">Antes de ir, mira las normas de ${esc(regName(z.r))}: ${normLinks(z.r) || "consulta a su consejería de medio ambiente"}.</p>`);
   const blocked = r.res.length || r.tramo?.aprov === "VP";
   const sh = blocked ? null : speciesHere(z, r);
   $("view").innerHTML = `
     <button type="button" class="back" id="back">← Zonas</button>
     <section class="card zone">
       <h2>${esc(zoneName(z))}</h2>
-      <p class="zm">${esc([z.mun, z.comarca].filter(Boolean).join(" · "))} · ${fmtKm(z.dist)}</p>
+      <p class="zm">${esc([z.mun, z.comarca, regOf(z.r)?.nombre].filter(Boolean).join(" · "))} · ${fmtKm(z.dist)}</p>
       ${status.join("")}
-      ${sh ? `<div class="here"><h3>Se puede pescar aquí <span class="hint" title="Especies con registros en esta misma agua o a menos de 2,5 km. Puede haber otras.">según registros</span></h3>
-        ${sh.ok.length ? `<div class="spl">${sh.ok.map(([s, tag, cls]) => `<button type="button" class="spc${s.id === sp.id ? " on" : ""}" data-sp="${s.id}"><b>${esc(s.nombre)}</b><span class="${cls}">${esc(tag)}</span></button>`).join("")}</div>`
+      ${sh ? `<div class="here"><h3>${sh.plain ? "Especies con registros aquí" : "Se puede pescar aquí"} <span class="hint" title="Especies con registros en esta misma agua o a menos de 2,5 km. Puede haber otras.">según registros</span></h3>
+        ${sh.ok.length ? `<div class="spl">${sh.ok.map(([s, tag, cls]) => `<button type="button" class="spc${s.id === sp.id ? " on" : ""}" data-sp="${s.id}"><b>${esc(s.nombre)}</b>${tag ? `<span class="${cls}">${esc(tag)}</span>` : ""}</button>`).join("")}</div>`
           : `<p class="muted small">Ninguna de las especies con registros en esta agua.</p>`}
         ${sh.no.length ? `<p class="small muted">No permitido aquí: ${sh.no.map(([s, why]) => `${esc(s.nombre.toLowerCase())} (${esc(why)})`).join(", ")}.</p>` : ""}
 </div>` : ""}
@@ -380,7 +442,7 @@ function routeView(dest) {
     const res = $("rres");
     res.innerHTML = `<p class="muted">Calculando…</p>`;
     try {
-      if (!fromObj) fromObj = await geocode($("from").value.trim(), false);
+      if (!fromObj) fromObj = await geocode($("from").value.trim());
       state.routeFrom = fromObj;
       await route(fromObj, dest, res);
     } catch (e) {
@@ -422,17 +484,34 @@ function setSpecies(id) {
   drawZones(); homeView();
 }
 
-function setWhere(w, fly = true) {
+async function setWhere(w, fly = true) {
   state.where = w; state.routeFrom = null; store.set("where", w);
+  state.region = regionAt(w.lat, w.lon);
   $("place").value = w.name;
   if (fly) map.setView([w.lat, w.lon], 10);
-  drawZones(); drawMe(); homeView();
+  drawMe();
+  try { await ensureRegions(regionsNear(w.lat, w.lon)); } catch { showMsg("No se pudieron cargar las zonas de esta comunidad (¿sin conexión?)."); }
+  if (state.where !== w) return;
+  drawZones(); homeView();
 }
 
-async function geocode(qs, onlyCV = true) {
-  if (!qs) throw new Error("Escribe desde dónde sales.");
-  const box = onlyCV ? "&viewbox=-1.6,40.85,0.6,37.8&bounded=1" : "";
-  const u = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=es${box}&q=${encodeURIComponent(qs)}`;
+// la leyenda de tramos, cotos y reservas solo tiene sentido si se ve la Comunitat (son sus capas)
+function legendCv() {
+  const b = state.data?.idx.regions.cv?.bbox, m = map.getBounds();
+  const on = !!b && !(b[0] > m.getEast() || b[2] < m.getWest() || b[1] > m.getNorth() || b[3] < m.getSouth());
+  document.querySelectorAll(".leg-cv").forEach((e) => { e.hidden = !on; });
+}
+
+// al mover el mapa, carga las comunidades que se ven (solo dibuja: el panel no cambia)
+map.on("moveend", async () => {
+  if (!state.data) return;
+  legendCv();
+  try { if (await ensureRegions(regionsInView())) drawZones(); } catch { /* sin conexión: se queda lo que hay */ }
+});
+
+async function geocode(qs) {
+  if (!qs) throw new Error("Escribe un pueblo o una dirección.");
+  const u = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=es&q=${encodeURIComponent(qs)}`;
   const r = await fetch(u, { headers: { "Accept-Language": "es" } }).then((x) => x.json());
   if (!r.length) throw new Error(`No encuentro «${qs}».`);
   return { lat: +r[0].lat, lon: +r[0].lon, name: r[0].name || qs };
@@ -491,6 +570,6 @@ addEventListener("online", () => netState(true)); addEventListener("offline", ()
 
 $("panel").append(document.querySelector(".foot"));
 
-load().then(() => { drawZones(); drawMe(); homeView(); map.setView([state.where.lat, state.where.lon], 9); window.__ready = true; })
+load().then(async () => { map.setView([state.where.lat, state.where.lon], 9); await setWhere(state.where, false); legendCv(); window.__ready = true; })
   .catch((e) => showMsg("No se pudieron cargar los datos: " + e.message));
 }

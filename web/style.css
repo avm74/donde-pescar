@@ -111,6 +111,9 @@ section+section{margin-top:18px}
 .st{border-radius:8px;padding:8px 12px;font-size:15px;margin:6px 0}
 .st.ok{background:light-dark(#dcf3e7,#123a29)}.st.bad{background:light-dark(#fde2e5,#3d1219)}
 .st.warn{background:light-dark(#fff1d6,#3a2a0c)}.st.zpc{background:light-dark(#ffe6d4,#3d220d)}
+.st.info{background:light-dark(#eaf3ff,#132b45);color:light-dark(#173e6b,#cfe3ff)}
+.st.info a,.normline a{color:inherit;font-weight:600}
+.normline{font-size:14px;margin:10px 0 0;padding:8px 10px;border-radius:8px;background:light-dark(#eaf3ff,#132b45);color:light-dark(#173e6b,#cfe3ff)}
 .here{margin:12px 0 4px}
 .here h3{font-family:Outfit,Inter,sans-serif;font-size:16px;margin:0 0 6px}
 .hint{font-family:Inter,sans-serif;font-size:12px;font-weight:400;color:var(--muted);margin-left:6px}

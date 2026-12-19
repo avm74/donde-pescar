@@ -1,8 +1,12 @@
-# Dónde pescar · Comunitat Valenciana (prototipo)
+# Dónde pescar (España)
 
-App web estática: eliges especie, época y lugar. Muestra qué se pesca ese mes, las zonas cercanas con
-registros reales, si están en coto, reserva o área permitida, el horario y el tiempo, y la ruta en coche
-desde donde digas (o hasta cualquier punto que pulses en el mapa).
+App web estática: eliges especie, época y lugar en cualquier parte de España. Muestra qué se pesca ese mes
+en esa comunidad, las zonas cercanas con registros reales, el horario y el tiempo, y la ruta en coche desde
+donde digas (o hasta cualquier punto que pulses en el mapa).
+
+**Normativa:** con detalle solo en la Comunitat Valenciana (cotos, reservas, áreas de invasoras, tramos libres
+y vedados, sin muerte). En el resto de comunidades la app enlaza a su normativa oficial (`web/regions.js`).
+Siguientes con detalle, por este orden: Madrid, Extremadura, Castilla-La Mancha y Castilla y León.
 
 ## Uso
 
@@ -15,17 +19,24 @@ npm run serve          # http://localhost:8765
 ```bash
 npm install
 npm run tramos         # PDF del DOGV 2020/9220 -> cache/tramos_raw.json
-npm run data           # GBIF + OSM + capas ICV -> web/data/
+npm run data           # GBIF (toda España) + OSM + capas ICV -> web/data/
 npm run tramos-geo     # sitúa en el mapa los tramos libres/vedados (añade --check para validar)
 ```
 Overpass: por defecto usa el espejo de maps.mail.ru (variable `OVERPASS` para cambiarlo).
 Las descargas se guardan en `cache/`: borra la carpeta para forzar datos nuevos.
 
+- Observaciones: una por comunidad en `web/data/obs/<id>.json`; índice en `web/data/regiones.json`.
+  La app solo carga las comunidades cercanas al lugar elegido y las que se ven en el mapa.
+- Nombres de río o embalse de cada zona: se calculan una vez con OSM (teselas de 1°) y se guardan en
+  `scripts/data/nombres_zonas.json`; luego solo se buscan los de zonas nuevas.
+
 ## Fuentes
 
 | Qué | De dónde | Cuándo |
 |---|---|---|
-| Observaciones por especie | API de GBIF (`gadmGid=ESP.10_1`) | al generar |
+| Observaciones por especie | API de GBIF (`country=ES`, desde 2005; comunidad según GADM) | al generar |
+| Límites de comunidades | Eurostat GISCO, NUTS 2 1:3M (© EuroGeographics) | al generar |
+| Enlaces a la normativa de cada comunidad | páginas oficiales, revisadas a mano (`web/regions.js`) | a mano |
 | Nombre del río/embalse de cada zona | OpenStreetMap (Overpass) | al generar |
 | Cotos, reservas, cuadrículas de invasoras (anexo III) | WFS ICV `0504_CazaPesca` | al generar |
 | Tramos de ríos (anexo I) | PDF DOGV 2020/9220, extraído con pdf.js | al generar |

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dónde pescar en la Comunitat Valenciana</title>
+<title>Dónde pescar</title>
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -43,9 +43,9 @@
     <div id="map" aria-label="Mapa"></div>
     <div class="legend">
       <span><i class="dot"></i>Registros</span>
-      <span><i class="ln free"></i>Pesca libre</span>
-      <span><i class="sw zpc"></i>Coto</span>
-      <span><i class="ln ved"></i>Vedado / reserva</span>
+      <span class="leg-cv"><i class="ln free"></i>Pesca libre</span>
+      <span class="leg-cv"><i class="sw zpc"></i>Coto</span>
+      <span class="leg-cv"><i class="ln ved"></i>Vedado / reserva</span>
       <span id="leg-inv" hidden><i class="sw inv"></i>Área permitida</span>
     </div>
   </section>
@@ -60,8 +60,9 @@
   <details>
     <summary>Fuentes y avisos</summary>
     Observaciones: <a href="https://www.gbif.org" target="_blank" rel="noopener">GBIF</a>.
-    Cotos, reservas y áreas de invasoras: <a href="https://visor.gva.es" target="_blank" rel="noopener">ICV/Generalitat</a>.
-    Tramos: <a href="https://dogv.gva.es/datos/2020/11/06/pdf/2020_9220.pdf" target="_blank" rel="noopener">Orden 30/2016 (mod. 2020)</a>.
+    Comunitat Valenciana: cotos, reservas y áreas de invasoras del <a href="https://visor.gva.es" target="_blank" rel="noopener">ICV/Generalitat</a>; tramos de la <a href="https://dogv.gva.es/datos/2020/11/06/pdf/2020_9220.pdf" target="_blank" rel="noopener">Orden 30/2016 (mod. 2020)</a>.
+    En el resto de comunidades la app solo enlaza a su normativa oficial: consúltala antes de pescar.
+    Límites de comunidades: © EuroGeographics (Eurostat GISCO).
     Tiempo y caudal: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>. Rutas: OSRM. Mapa © OpenStreetMap.
     Los tramos libres y vedados se han situado en el mapa a partir del texto de la orden: son aproximados y faltan algunos; manda siempre la descripción oficial. La normativa se modificó también en 2024: confirma en el DOGV antes de pescar. Temporadas y cebos son orientativos.
     <span id="gen"></span>
@@ -70,6 +71,7 @@
 
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="species.js"></script>
+<script src="regions.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -1,5 +1,6 @@
 // Service worker de "Dónde pescar".
 // - La app y los datos se guardan al instalar: funciona sin conexión (zonas, fichas, cotos, tramos).
+//   Las observaciones de otras comunidades se guardan cuando se consultan.
 // - Archivos propios: primero la red (para tener siempre lo último) y, si no hay conexión, la copia guardada.
 // - Teselas del mapa y fuentes: primero la copia guardada; se guardan las que vas viendo (con límite).
 // - Tiempo, caudal, rutas y búsqueda: solo con conexión.
@@ -9,11 +10,11 @@ const TILES = "pescacv-tiles"; // las teselas guardadas se conservan entre versi
 const MAX_TILES = 2000;
 
 const PRECACHE = [
-  "./", "index.html", "style.css", "app.js", "species.js", "manifest.webmanifest",
+  "./", "index.html", "style.css", "app.js", "species.js", "regions.js", "manifest.webmanifest",
   "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css",
   "vendor/leaflet/images/layers.png", "vendor/leaflet/images/layers-2x.png",
   "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png", "icons/icon.svg",
-  "data/observaciones.json", "data/zonas_controladas.geojson", "data/reservas.geojson", "data/invasoras_anexo3.geojson",
+  "data/regiones.json", "data/ccaa.geojson", "data/obs/cv.json", "data/zonas_controladas.geojson", "data/reservas.geojson", "data/invasoras_anexo3.geojson",
   "data/tramos.json", "data/tramos_geo.geojson", "data/meta.json",
 ];
 
