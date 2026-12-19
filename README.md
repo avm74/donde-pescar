@@ -4,9 +4,13 @@ App web estática: eliges especie, época y lugar en cualquier parte de España.
 en esa comunidad, las zonas cercanas con registros reales, el horario y el tiempo, y la ruta en coche desde
 donde digas (o hasta cualquier punto que pulses en el mapa).
 
-**Normativa:** con detalle solo en la Comunitat Valenciana (cotos, reservas, áreas de invasoras, tramos libres
-y vedados, sin muerte). En el resto de comunidades la app enlaza a su normativa oficial (`web/regions.js`).
-Siguientes con detalle, por este orden: Madrid, Extremadura, Castilla-La Mancha y Castilla y León.
+**Normativa con detalle** (cotos, vedados, tramos libres y sin muerte, tallas y cupos por especie):
+- Comunitat Valenciana: `web/species.js` (campo `cv`) y capas del ICV.
+- Comunidad de Madrid: `web/normas.js` y capas oficiales de la IDEM (`scripts/normas.py` -> `web/data/normas/mad.geojson`),
+  según la Orden 815/2026. Incluye la zona truchera y su temporada.
+
+En el resto de comunidades la app enlaza a su normativa oficial (`web/regions.js`).
+Siguientes con detalle: Extremadura y Castilla-La Mancha.
 
 ## Uso
 
@@ -21,6 +25,7 @@ npm install
 npm run tramos         # PDF del DOGV 2020/9220 -> cache/tramos_raw.json
 npm run data           # GBIF (toda España) + OSM + capas ICV -> web/data/
 npm run tramos-geo     # sitúa en el mapa los tramos libres/vedados (añade --check para validar)
+python3 scripts/normas.py   # solo las capas de normativa de otras comunidades (también lo hace npm run data)
 ```
 Overpass: por defecto usa el espejo de maps.mail.ru (variable `OVERPASS` para cambiarlo).
 Las descargas se guardan en `cache/`: borra la carpeta para forzar datos nuevos.
@@ -36,6 +41,8 @@ Las descargas se guardan en `cache/`: borra la carpeta para forzar datos nuevos.
 |---|---|---|
 | Observaciones por especie | API de GBIF (`country=ES`, desde 2005; comunidad según GADM) | al generar |
 | Límites de comunidades | Eurostat GISCO, NUTS 2 1:3M (© EuroGeographics) | al generar |
+| Cotos, sin muerte, vedados y zona truchera de Madrid | WFS IDEM `geoidem/Zonas` (capas `IDEM_MA_PESCA_*`) | al generar |
+| Tallas, cupos y especies de Madrid | Orden 815/2026 (BOCM 9-4-2026), a mano en `web/normas.js` | a mano |
 | Enlaces a la normativa de cada comunidad | páginas oficiales, revisadas a mano (`web/regions.js`) | a mano |
 | Nombre del río/embalse de cada zona | OpenStreetMap (Overpass) | al generar |
 | Cotos, reservas, cuadrículas de invasoras (anexo III) | WFS ICV `0504_CazaPesca` | al generar |

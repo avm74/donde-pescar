@@ -10,7 +10,7 @@ const TILES = "pescacv-tiles"; // las teselas guardadas se conservan entre versi
 const MAX_TILES = 2000;
 
 const PRECACHE = [
-  "./", "index.html", "style.css", "app.js", "species.js", "regions.js", "manifest.webmanifest",
+  "./", "index.html", "style.css", "app.js", "species.js", "regions.js", "normas.js", "manifest.webmanifest",
   "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css",
   "vendor/leaflet/images/layers.png", "vendor/leaflet/images/layers-2x.png",
   "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png", "icons/icon.svg",

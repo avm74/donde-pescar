@@ -399,6 +399,11 @@ def main():
     else:
         print("  AVISO: falta cache/tramos_raw.json (ejecuta scripts/tramos.mjs)")
 
+    # normativa oficial de otras comunidades (cotos, sin muerte, vedados, zona truchera)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import normas
+    normas.main()
+
     json.dump({"generado": time.strftime("%Y-%m-%d")}, open(os.path.join(OUT, "meta.json"), "w"))
 
 

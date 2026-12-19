@@ -50,6 +50,14 @@ for f in ["zonas_controladas", "reservas", "invasoras_anexo3"]:
     prev = old(p)
     check(f, len(new(p)["features"]), len(prev["features"]) if prev else None, 0.9)
 
+# Normativa de otras comunidades (scripts/normas.py)
+for p in sorted(os.listdir("web/data/normas")) if os.path.isdir("web/data/normas") else []:
+    prev = old(f"web/data/normas/{p}")
+    cur = new(f"web/data/normas/{p}")
+    check(f"normas {p}", len(cur["features"]), len(prev["features"]) if prev else None, 0.9)
+    if not cur["features"]:
+        errors.append(f"normas {p} vacía")
+
 if errors:
     print("\nDatos sospechosos, no se publican:", ", ".join(errors)); sys.exit(1)
 print("\nDatos correctos.")

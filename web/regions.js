@@ -1,5 +1,5 @@
 // Comunidades autónomas: nombre, enlace a la normativa oficial de pesca continental y licencia.
-// detalle: la app tiene su normativa con detalle (cotos, vedados, áreas de invasoras, sin muerte).
+// detalle: la app tiene su normativa con detalle (cv en species.js; el resto en normas.js).
 // interauto: firmante del convenio de licencia interautonómica de pesca continental (BOJA, marzo de 2026).
 // Enlaces comprobados en diciembre de 2026: las páginas oficiales cambian, revisar al actualizar.
 const REGIONES = {
@@ -17,7 +17,7 @@ const REGIONES = {
   ext: { nombre: "Extremadura", interauto: true, normativa: [{ t: "Licencia y orden de vedas (Junta de Extremadura)", u: "https://www.juntaex.es/w/1489" }] },
   gal: { nombre: "Galicia", interauto: true, normativa: [{ t: "Normas de pesca 2026 (DOG)", u: "https://www.xunta.gal/dog/Publicados/2025/20251222/AnuncioG0760-111225-0005_es.html" }] },
   rio: { nombre: "La Rioja", normativa: [{ t: "Normas para el ejercicio de la pesca (Gobierno de La Rioja)", u: "https://www.larioja.org/medio-ambiente/es/caza-pesca/pesca-rioja/normas-ejercicio-pesca" }] },
-  mad: { nombre: "Comunidad de Madrid", interauto: true, normativa: [{ t: "Especies y normas de pesca (Comunidad de Madrid)", u: "https://www.comunidad.madrid/medio-ambiente/especies-normas-pesca" }] },
+  mad: { nombre: "Comunidad de Madrid", detalle: true, interauto: true, normativa: [{ t: "Orden 815/2026 de pesca (BOCM)", u: "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/04/09/BOCM-20260409-43.PDF" }, { t: "Especies y normas de pesca (Comunidad de Madrid)", u: "https://www.comunidad.madrid/medio-ambiente/especies-normas-pesca" }] },
   mur: { nombre: "Región de Murcia", interauto: true, normativa: [{ t: "Requisitos para pescar (Caza y Pesca Fluvial, CARM)", u: "https://cazaypesca.carm.es/requisitos-para-pescar" }] },
   nav: { nombre: "Navarra", normativa: [{ t: "Disposición general de vedas de pesca (Gobierno de Navarra)", u: "https://www.navarra.es/es/-/nota-prensa/aprobada-la-disposicion-general-de-vedas-de-pesca-para-este-ano" }] },
   pv: { nombre: "País Vasco", nota: "Cada territorio (Álava, Bizkaia, Gipuzkoa) tiene su propia orden foral.", normativa: [{ t: "Pesca fluvial en Bizkaia (Diputación Foral)", u: "https://www.bizkaia.eus/es/tema-detalle/-/edukia/dt/4342" }, { t: "Orden foral de pesca 2026-2027 de Álava (BOTHA)", u: "https://www.araba.eus/botha/Boletines/2026/029/2026_029_00621_C.pdf" }] },
