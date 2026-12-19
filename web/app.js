@@ -1,0 +1,494 @@
+{
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const norm = (s) => (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+  .replace(/^(rio|riu|embalse de|embalse del|embassament de|pantano de|barranco de|barranc de) /, "").trim();
+const ALIAS = { millars: "mijares", xuquer: "jucar", cabriol: "cabriel" };
+const km = (a, b, c, d) => { const x = (d - b) * Math.PI / 180 * Math.cos((a + c) / 2 * Math.PI / 180), y = (c - a) * Math.PI / 180; return 6371 * Math.hypot(x, y); };
+const fmtKm = (d) => (d < 10 ? d.toFixed(1) : Math.round(d)) + " km";
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem("pescacv." + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem("pescacv." + k, JSON.stringify(v)); } catch {} } };
+const SINCE = 2005; // solo registros desde este año
+const LEVEL = ["Poco activo", "Se puede", "Buena época"];
+
+const state = {
+  sp: store.get("sp", "barbo-mediterraneo"),
+  where: store.get("where", { lat: 39.4699, lon: -0.3763, name: "València" }),
+  month: new Date().getMonth(),
+  sort: "dist", showAll: false,
+  zone: null, dest: null, routeFrom: null, data: null,
+};
+
+// ---------- mapa ----------
+const map = L.map("map", { preferCanvas: true }).setView([39.45, -0.6], 8);
+const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "© OpenStreetMap" }).addTo(map);
+const ign = L.tileLayer("https://www.ign.es/wmts/mapa-raster?layer=MTN&style=default&tilematrixset=GoogleMapsCompatible&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image/jpeg&TileMatrix={z}&TileCol={x}&TileRow={y}", { maxZoom: 17, attribution: "© IGN" });
+const pnoa = L.tileLayer("https://www.ign.es/wmts/pnoa-ma?layer=OI.OrthoimageCoverage&style=default&tilematrixset=GoogleMapsCompatible&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image/jpeg&TileMatrix={z}&TileCol={x}&TileRow={y}", { maxZoom: 19, attribution: "PNOA © IGN" });
+const lyrZpc = L.geoJSON(null, { style: { color: "#ff7a1a", weight: 3, fillColor: "#ff7a1a", fillOpacity: 0.35 } });
+const lyrRes = L.geoJSON(null, { style: { color: "#d62839", weight: 3, fillColor: "#d62839", fillOpacity: 0.35 } });
+const lyrInv = L.geoJSON(null);
+const TR_STYLE = {
+  ZPL: { color: "#17a34a", weight: 6, opacity: 0.9, fillColor: "#17a34a", fillOpacity: 0.3 },
+  VP: { color: "#d62839", weight: 4, opacity: 0.85, dashArray: "6 6", fillColor: "#d62839", fillOpacity: 0.25 },
+};
+const lyrTramos = L.geoJSON(null, { style: (f) => TR_STYLE[f.properties.aprov], filter: (f) => !!TR_STYLE[f.properties.aprov] });
+lyrTramos.addTo(map); lyrZpc.addTo(map); lyrRes.addTo(map);
+const lyrZones = L.layerGroup().addTo(map);
+const lyrMe = L.layerGroup().addTo(map);
+const lyrRoute = L.layerGroup().addTo(map);
+L.control.layers({ "Mapa": osm, "Topográfico IGN": ign, "Satélite": pnoa },
+  { "Pesca libre y vedados": lyrTramos, "Cotos": lyrZpc, "Reservas (prohibido)": lyrRes, "Área permitida invasoras": lyrInv, "Zonas": lyrZones }).addTo(map);
+
+// ---------- geometría ----------
+function inRing(pt, ring) {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i], [xj, yj] = ring[j];
+    if ((yi > pt[1]) !== (yj > pt[1]) && pt[0] < (xj - xi) * (pt[1] - yi) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+const polysOf = (g) => (g.type === "Polygon" ? [g.coordinates] : g.coordinates);
+const inGeom = (pt, g) => polysOf(g).some((p) => inRing(pt, p[0]) && !p.slice(1).some((h) => inRing(pt, h)));
+function distGeom(lat, lon, g) {
+  let best = Infinity;
+  for (const p of polysOf(g)) for (const c of p[0]) best = Math.min(best, km(lat, lon, c[1], c[0]));
+  return best;
+}
+function bboxOf(g) {
+  const a = [180, 90, -180, -90];
+  for (const p of polysOf(g)) for (const [x, y] of p[0]) { a[0] = Math.min(a[0], x); a[1] = Math.min(a[1], y); a[2] = Math.max(a[2], x); a[3] = Math.max(a[3], y); }
+  return a;
+}
+const lineBox = (cs) => cs.reduce((a, [x, y]) => [Math.min(a[0], x), Math.min(a[1], y), Math.max(a[2], x), Math.max(a[3], y)], [180, 90, -180, -90]);
+// distancia (km) de un punto a una polilínea [[lon,lat],…]
+function distLine(lat, lon, cs) {
+  const kx = 111.32 * Math.cos(lat * Math.PI / 180), ky = 110.57;
+  let best = Infinity;
+  for (let i = 1; i < cs.length; i++) {
+    const ax = (cs[i - 1][0] - lon) * kx, ay = (cs[i - 1][1] - lat) * ky, bx = (cs[i][0] - lon) * kx, by = (cs[i][1] - lat) * ky;
+    const dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy;
+    const t = L2 ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / L2)) : 0;
+    best = Math.min(best, Math.hypot(ax + t * dx, ay + t * dy));
+  }
+  return best;
+}
+// tramo de la orden (libre o vedado) en el que cae un punto, si lo hay
+function tramoAt(lat, lon) {
+  let best = null, bd = 0.35;
+  for (const f of state.data.tgeo.features) {
+    const b = f.bbox;
+    if (lon < b[0] - 0.01 || lon > b[2] + 0.01 || lat < b[1] - 0.01 || lat > b[3] + 0.01) continue;
+    const d = f.geometry.type === "LineString" ? distLine(lat, lon, f.geometry.coordinates) : (inGeom([lon, lat], f.geometry) ? 0 : distGeom(lat, lon, f.geometry));
+    if (d < bd) { bd = d; best = f.properties; }
+  }
+  return best;
+}
+const hit = (fc, lat, lon) => fc.features.filter((f) => lon >= f.bbox[0] - 0.002 && lon <= f.bbox[2] + 0.002 && lat >= f.bbox[1] - 0.002 && lat <= f.bbox[3] + 0.002 && inGeom([lon, lat], f.geometry));
+
+// ---------- carga ----------
+async function load() {
+  const files = ["observaciones.json", "zonas_controladas.geojson", "reservas.geojson", "invasoras_anexo3.geojson", "tramos.json", "meta.json", "tramos_geo.geojson"];
+  const [obs, zpc, res, inv, tramos, meta, tgeo] = await Promise.all(files.map((f) => fetch("data/" + f).then((r) => { if (!r.ok) throw new Error(f); return r.json(); })));
+  for (const fc of [zpc, res, inv]) for (const f of fc.features) f.bbox = bboxOf(f.geometry);
+  tgeo.features = tgeo.features.filter((f) => TR_STYLE[f.properties.aprov]);
+  for (const f of tgeo.features) f.bbox = f.geometry.type === "LineString" ? lineBox(f.geometry.coordinates) : bboxOf(f.geometry);
+  state.data = { obs, zpc, res, inv, tramos, tgeo };
+  lyrZpc.addData(zpc); lyrRes.addData(res); lyrInv.addData(inv); lyrTramos.addData(tgeo);
+  lyrTramos.eachLayer((l) => {
+    const p = l.feature.properties;
+    l.bindTooltip(`<b>${p.aprov === "ZPL" ? "Pesca libre" : "Vedado"}</b> · ${esc(p.masa)} (${esc(p.cod)})<br>${esc(p.inicio)} → ${esc(p.fin)}<br><span class="tt">${p.precision === "alta" ? "Trazado según la orden" : "Trazado aproximado"}: manda la descripción oficial</span>`, { sticky: true });
+  });
+  lyrZpc.eachLayer((l) => l.bindTooltip("Coto " + esc(l.feature.properties.denominacion)));
+  lyrRes.eachLayer((l) => l.bindTooltip("Reserva " + esc(l.feature.properties.denom_zona_reserva) + ": prohibido pescar"));
+  $("gen").textContent = "Datos del " + meta.generado + ".";
+}
+
+// ---------- estado legal ----------
+const spOf = (id = state.sp) => SPECIES.find((s) => s.id === id) || SPECIES[0];
+
+function zoneRules(z, sp) {
+  const d = state.data, out = { zpc: [], zpcNear: [], res: [], inv: null, invNear: null, tramos: [] };
+  out.zpc = hit(d.zpc, z.lat, z.lon).map((f) => f.properties);
+  out.zpcNear = d.zpc.features.filter((f) => !out.zpc.includes(f.properties) && distGeom(z.lat, z.lon, f.geometry) < 1.5).map((f) => f.properties);
+  out.res = hit(d.res, z.lat, z.lon).map((f) => f.properties);
+  out.tramo = out.zpc.length || out.res.length ? null : tramoAt(z.lat, z.lon);
+  if (sp.regla === "invasora") {
+    const nm = INVASORA_NOMBRE[sp.id];
+    const cell = hit(d.inv, z.lat, z.lon)[0];
+    out.inv = !!(cell && cell.properties.especies.includes(nm));
+    if (!out.inv) {
+      let best = Infinity;
+      for (const f of d.inv.features) if (f.properties.especies.includes(nm) && Math.abs(f.bbox[1] - z.lat) < 0.05 && Math.abs(f.bbox[0] - z.lon) < 0.06) best = Math.min(best, distGeom(z.lat, z.lon, f.geometry));
+      out.invNear = best < 1.5 ? best : null;
+    }
+  }
+  if (z.waterKey) {
+    const k = ALIAS[z.waterKey] || z.waterKey;
+    out.tramos = d.tramos.filter((t) => (ALIAS[t.masaKey] || t.masaKey) === k || (k.length >= 4 && (norm(t.nombre + " " + t.inicio + " " + t.fin).includes(k) || norm(t.masa).includes(k))));
+  }
+  return out;
+}
+
+// Etiquetas de una zona en la lista: el tipo de agua (libre o vedado) y la situación de la especie
+function listBadges(r) {
+  if (r.res.length) return `<span class="zb"><span class="b bad">Prohibido: reserva</span></span>`;
+  const b = [];
+  if (r.tramo?.aprov === "ZPL") b.push(`<span class="b free">Pesca libre</span>`);
+  if (r.tramo?.aprov === "VP") b.push(`<span class="b bad">Vedado</span>`);
+  if (r.inv === false && r.invNear == null) b.push(`<span class="b bad">Fuera del área permitida</span>`);
+  else if (r.inv === false) b.push(`<span class="b warn">Revisa el límite</span>`);
+  else if (r.inv === true) b.push(`<span class="b ok">Área permitida</span>`);
+  if (r.zpc.length) b.push(`<span class="b zpc">Coto: pide permiso</span>`);
+  else if (r.zpcNear.length && !r.tramo) b.push(`<span class="b zpc soft">Coto cerca</span>`);
+  return b.length ? `<span class="zb">${b.join("")}</span>` : "";
+}
+
+// ---------- vistas ----------
+const zoneName = (z) => z.water || z.locality || (z.mun ? "Zona de " + z.mun : "Zona en " + (z.comarca || "la comarca"));
+
+function zonesNow() {
+  const out = [];
+  for (const z of state.data.obs[state.sp]?.zones || []) {
+    const pts = z.pts.filter((p) => p[2] >= SINCE);
+    if (pts.length) out.push({ ...z, nNow: pts.length, dist: km(state.where.lat, state.where.lon, z.lat, z.lon) });
+  }
+  return out;
+}
+
+function drawZones() {
+  lyrZones.clearLayers();
+  const yr = new Date().getFullYear();
+  for (const z of zonesNow()) {
+    L.circleMarker([z.lat, z.lon], {
+      radius: Math.min(14, 4 + Math.sqrt(z.nNow) * 1.8), color: "#fff", weight: 1.5,
+      fillColor: z.last >= yr - 8 ? "#0aa2c0" : "#8a9aa5", fillOpacity: 0.9, bubblingMouseEvents: false,
+    }).bindTooltip(esc(zoneName(z))).on("click", () => openZone(z)).addTo(lyrZones);
+  }
+  const sp = spOf();
+  $("leg-inv").hidden = sp.regla !== "invasora";
+  if (sp.regla === "invasora") {
+    const nm = INVASORA_NOMBRE[sp.id];
+    lyrInv.setStyle((f) => f.properties.especies.includes(nm) ? { color: "#7a5cff", weight: 0.6, fillColor: "#7a5cff", fillOpacity: 0.3 } : { opacity: 0, fillOpacity: 0 });
+    lyrInv.addTo(map);
+  } else map.removeLayer(lyrInv);
+}
+
+function drawMe() {
+  lyrMe.clearLayers();
+  L.circleMarker([state.where.lat, state.where.lon], { radius: 8, color: "#fff", weight: 3, fillColor: "#e63b2e", fillOpacity: 1, bubblingMouseEvents: false })
+    .bindTooltip(esc(state.where.name)).addTo(lyrMe);
+}
+
+function homeView() {
+  state.zone = null; state.dest = null;
+  lyrRoute.clearLayers();
+  const sp = spOf(), m = state.month, lvl = sp.meses[m];
+  const season = SPECIES.filter((s) => s.meses[m] > 0 && s.regla !== "restringida").sort((a, b) => b.meses[m] - a.meses[m]);
+  const zs = zonesNow().sort(state.sort === "dist" ? (a, b) => a.dist - b.dist : (a, b) => b.nNow - a.nNow);
+  const shown = zs.slice(0, state.showAll ? 40 : 12);
+  $("view").innerHTML = `
+    <section class="season">
+      <h2>Qué se pesca en ${MESES_L[m]}</h2>
+      <div class="pills">${season.map((s) => `<button type="button" class="pill l${s.meses[m]}${s.id === sp.id ? " on" : ""}" data-sp="${s.id}">${esc(s.nombre)}</button>`).join("")}</div>
+      <p class="pkey"><i class="l2"></i>buena época <i class="l1"></i>se puede</p>
+    </section>
+    <section class="card">
+      <div class="crow"><h2>${esc(sp.nombre)}</h2><span class="reg r-${sp.regla}">${esc(sp.regimen)}</span></div>
+      <p class="lvl"><b class="t${lvl}">${LEVEL[lvl]}</b> en ${MESES_L[m]}</p>
+      <div class="cal" aria-label="Actividad por meses">${MESES.map((x, i) => `<span class="a${sp.meses[i]}${i === m ? " cur" : ""}" title="${MESES_L[i]}: ${LEVEL[sp.meses[i]].toLowerCase()}${sp.freza.includes(i + 1) ? " (freza)" : ""}">${x}</span>`).join("")}</div>
+      <p>${esc(sp.corto)}</p>
+      <ul class="chips">${sp.cebos.map((c, i) => `<li><button type="button" class="cebo" data-i="${i}" aria-expanded="false">${esc(c)}</button></li>`).join("")}</ul>
+      <p id="gl" class="gl" hidden></p>
+      <details class="more"><summary>Más info</summary>
+        <ul>${sp.mas.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+        <h4>Normas que se aplican siempre</h4>
+        <ul>${RULES_GENERAL.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+      </details>
+    </section>
+    <section class="zones">
+      <div class="zhead">
+        <h2>Zonas cerca de ${esc(state.where.name)}</h2>
+        <div class="seg" role="group" aria-label="Ordenar">
+          <button type="button" id="sort-dist" class="${state.sort === "dist" ? "on" : ""}">Cerca</button>
+          <button type="button" id="sort-n" class="${state.sort === "n" ? "on" : ""}">Más registros</button>
+        </div>
+      </div>
+      <ol class="zlist">${shown.length ? shown.map((z, i) => `<li><button type="button" data-i="${i}">
+          <span class="zn">${esc(zoneName(z))}</span><span class="zd">${fmtKm(z.dist)}</span>
+          <span class="zm">${esc(z.mun || z.comarca)}</span>${listBadges(zoneRules(z, sp))}</button></li>`).join("")
+        : `<li class="empty">No hay registros de esta especie.</li>`}</ol>
+      ${zs.length > shown.length && !state.showAll ? `<button type="button" id="more" class="link">Ver más zonas</button>` : ""}
+    </section>`;
+  $("view").querySelectorAll(".cebo").forEach((b) => b.addEventListener("click", () => {
+    const gl = $("gl"), was = b.getAttribute("aria-expanded") === "true";
+    $("view").querySelectorAll(".cebo").forEach((x) => x.setAttribute("aria-expanded", "false"));
+    const key = norm(b.textContent.replace(/[*()]/g, "").replace(/\s+/g, " "));
+    gl.textContent = GLOSARIO[key] || "";
+    gl.hidden = was || !gl.textContent;
+    if (!gl.hidden) b.setAttribute("aria-expanded", "true");
+  }));
+  $("view").querySelectorAll(".pill").forEach((b) => b.addEventListener("click", () => setSpecies(b.dataset.sp)));
+  $("view").querySelectorAll(".zlist button").forEach((b) => b.addEventListener("click", () => openZone(shown[+b.dataset.i])));
+  $("sort-dist").addEventListener("click", () => { state.sort = "dist"; homeView(); });
+  $("sort-n").addEventListener("click", () => { state.sort = "n"; homeView(); });
+  $("more")?.addEventListener("click", () => { state.showAll = true; homeView(); });
+  window.__zones = shown; // para pruebas
+}
+
+// ---------- zona ----------
+const APROV = { VP: "Vedado", ZPL: "Libre", ZPC: "Coto", ZRA: "Reserva anguila", ZRTC: "Reserva trucha", ZPPVR: "Privada", "ZPPF Angula": "Profesional", "ZPPF Anguila y otras sp.": "Profesional" };
+const TR_CLASS = { VP: "bad", ZRA: "bad", ZRTC: "bad", ZPL: "ok", ZPC: "zpc" };
+
+function near(t, z) {
+  const txt = norm(t.nombre + " " + t.inicio + " " + t.fin);
+  const keys = [z.mun, z.waterKind === "embalse" ? z.water : ""].flatMap((s) => norm(s).split("/")).map((s) => s.trim()).filter((s) => s.length > 3);
+  return keys.some((k) => txt.includes(k));
+}
+
+// Especies con registros en esta misma agua (mismo río o embalse, o a menos de 2,5 km)
+function presentHere(z, spId) {
+  return (state.data.obs[spId]?.zones || []).some((o) => o.pts.some((p) => p[2] >= SINCE) &&
+    ((z.waterKey && o.waterKey === z.waterKey && km(z.lat, z.lon, o.lat, o.lon) < 15) || km(z.lat, z.lon, o.lat, o.lon) < 2.5));
+}
+
+// Qué especies se pueden pescar en una zona y cuáles no (de las que hay registros)
+function speciesHere(z, r) {
+  const ok = [], no = [];
+  for (const s of SPECIES) {
+    if (!presentHere(z, s.id)) continue;
+    if (s.regla === "restringida") { no.push([s, "casi siempre prohibida"]); continue; }
+    if (s.regla === "invasora") {
+      const ri = zoneRules(z, s);
+      if (ri.inv) ok.push([s, "área permitida", "ok"]);
+      else if (ri.invNear != null) ok.push([s, "revisa el límite", "warn"]);
+      else no.push([s, "fuera de su área"]);
+      continue;
+    }
+    ok.push([s, s.regla === "sin-muerte" ? "sin muerte" : s.regimen.toLowerCase(), ""]);
+  }
+  return { ok, no };
+}
+
+function openZone(z) {
+  state.zone = z;
+  lyrRoute.clearLayers();
+  const sp = spOf(), r = zoneRules(z, sp);
+  map.setView([z.lat, z.lon], Math.max(map.getZoom(), 12));
+  const tr = r.tramos.map((t) => ({ ...t, hl: near(t, z) })).sort((a, b) => b.hl - a.hl);
+  const vp = r.tramos.filter((t) => t.regimen === "No pescable").length;
+  const cotos = [...r.zpc, ...r.zpcNear];
+  const status = [];
+  if (r.res.length) status.push(`<p class="st bad">Prohibido: reserva de ${esc(r.res[0].especie.toLowerCase())} (${esc(r.res[0].denom_zona_reserva)}).</p>`);
+  if (r.inv === true) status.push(`<p class="st ok">Dentro del área donde se permite pescar ${esc(sp.nombre.toLowerCase())}.</p>`);
+  if (r.inv === false) status.push(r.invNear != null
+    ? `<p class="st warn">A ${Math.round(r.invNear * 1000)} m del área permitida: comprueba en el mapa que tu sitio está dentro (morado).</p>`
+    : `<p class="st bad">Fuera del área permitida para ${esc(sp.nombre.toLowerCase())}.</p>`);
+  if (r.tramo) status.push(r.tramo.aprov === "ZPL"
+    ? `<p class="st free">Pesca libre: tramo ${esc(r.tramo.cod)}, ${esc(r.tramo.inicio)} → ${esc(r.tramo.fin)}.</p>`
+    : `<p class="st bad">Vedado: tramo ${esc(r.tramo.cod)}, ${esc(r.tramo.inicio)} → ${esc(r.tramo.fin)}.</p>`);
+  if (r.zpc.length) status.push(`<p class="st zpc">Es un coto: necesitas permiso de ${esc(r.zpc[0].adjudicatario || "su gestor")}.</p>`);
+  const blocked = r.res.length || r.tramo?.aprov === "VP";
+  const sh = blocked ? null : speciesHere(z, r);
+  $("view").innerHTML = `
+    <button type="button" class="back" id="back">← Zonas</button>
+    <section class="card zone">
+      <h2>${esc(zoneName(z))}</h2>
+      <p class="zm">${esc([z.mun, z.comarca].filter(Boolean).join(" · "))} · ${fmtKm(z.dist)}</p>
+      ${status.join("")}
+      ${sh ? `<div class="here"><h3>Se puede pescar aquí <span class="hint" title="Especies con registros en esta misma agua o a menos de 2,5 km. Puede haber otras.">según registros</span></h3>
+        ${sh.ok.length ? `<div class="spl">${sh.ok.map(([s, tag, cls]) => `<button type="button" class="spc${s.id === sp.id ? " on" : ""}" data-sp="${s.id}"><b>${esc(s.nombre)}</b><span class="${cls}">${esc(tag)}</span></button>`).join("")}</div>`
+          : `<p class="muted small">Ninguna de las especies con registros en esta agua.</p>`}
+        ${sh.no.length ? `<p class="small muted">No permitido aquí: ${sh.no.map(([s, why]) => `${esc(s.nombre.toLowerCase())} (${esc(why)})`).join(", ")}.</p>` : ""}
+</div>` : ""}
+      <button type="button" class="primary" id="go">Cómo llegar</button>
+      <div id="wx" class="wx"><p class="muted">Cargando el tiempo…</p></div>
+      <details class="more"><summary>Previsión y caudal</summary><div id="wx-more"></div></details>
+      ${cotos.length ? `<details class="more"${r.zpc.length ? " open" : ""}><summary>Cotos ${r.zpc.length ? "aquí" : "cerca"} (${cotos.length})</summary>
+        <ul class="plain">${cotos.map((p) => `<li><b>${esc(p.denominacion)}</b> · ${esc(p.vocacion.toLowerCase())}${p.adjudicatario ? `<br>${esc(p.adjudicatario)}${p.contacto ? ` · <span class="mono">${esc(p.contacto)}</span>` : ""}` : ""}</li>`).join("")}</ul></details>` : ""}
+      ${tr.length ? `<details class="more"><summary>Tramos del río (${tr.length}${vp ? `, ${vp} vedados` : ""})</summary>
+        <ul class="tramos">${tr.map((t) => `<li class="${t.hl ? "hl" : ""}"><span class="b ${TR_CLASS[t.aprov] || ""}">${esc(APROV[t.aprov] || t.aprov)}</span>
+          <span>${esc(t.inicio)} → ${esc(t.fin)}</span></li>`).join("")}</ul>
+        <p class="muted small">Primero, los tramos que mencionan ${esc(z.mun || "el municipio")}. Fuente: anexo I de la orden.</p></details>` : ""}
+      <p class="small muted">${z.nNow} ${z.nNow === 1 ? "registro" : "registros"} desde ${SINCE}, el último en ${z.last ?? "?"} ·
+        <a href="https://www.gbif.org/occurrence/search?taxon_key=${state.data.obs[sp.id].gbifKey}&geometry=${encodeURIComponent(`POLYGON((${z.lon - 0.02} ${z.lat - 0.02},${z.lon + 0.02} ${z.lat - 0.02},${z.lon + 0.02} ${z.lat + 0.02},${z.lon - 0.02} ${z.lat + 0.02},${z.lon - 0.02} ${z.lat - 0.02}))`)}" target="_blank" rel="noopener">ver en GBIF</a></p>
+    </section>`;
+  $("back").addEventListener("click", homeView);
+  $("view").querySelectorAll(".spc").forEach((b) => b.addEventListener("click", () => {
+    state.sp = b.dataset.sp; store.set("sp", state.sp); $("species").value = state.sp; drawZones(); openZone(z);
+  }));
+  $("go").addEventListener("click", () => routeView({ lat: z.lat, lon: z.lon, name: zoneName(z), isZone: true }));
+  toPanel();
+  loadWeather(z, sp);
+}
+
+async function loadWeather(z, sp) {
+  try {
+    const u = `https://api.open-meteo.com/v1/forecast?latitude=${z.lat}&longitude=${z.lon}&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max,sunrise,sunset&forecast_days=4&timezone=Europe%2FMadrid`;
+    const f = `https://flood-api.open-meteo.com/v1/flood?latitude=${z.lat}&longitude=${z.lon}&daily=river_discharge&past_days=10&forecast_days=4`;
+    const [w, q] = await Promise.all([fetch(u).then((r) => r.json()), fetch(f).then((r) => r.json()).catch(() => null)]);
+    if (state.zone !== z) return;
+    const d = w.daily;
+    const shift = (s, h) => { const [H, M] = s.slice(11, 16).split(":").map(Number); const t = H * 60 + M + h * 60; return `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`; };
+    const rain = d.precipitation_sum[0];
+    let note = "";
+    if (sp.id.startsWith("barbo") && d.temperature_2m_max[0] < 12) note = "Hace frío: el barbo estará poco activo.";
+    if (rain > 10) note = "Mucha lluvia: el río puede bajar turbio.";
+    $("wx").innerHTML = `<p class="today"><b>Hoy ${Math.round(d.temperature_2m_max[0])}°</b> · ${rain > 0.2 ? rain.toFixed(1) + " mm" : "sin lluvia"} · se puede pescar de <b>${shift(d.sunrise[0], -1)} a ${shift(d.sunset[0], 1)}</b></p>${note ? `<p class="small">${esc(note)}</p>` : ""}`;
+    const dn = (t) => new Date(t + "T12:00").toLocaleDateString("es", { weekday: "short", day: "numeric" });
+    let flow = "";
+    if (q?.daily?.river_discharge) {
+      const qs = q.daily.river_discharge, qt = q.daily.time, qi = Math.max(0, qt.indexOf(d.time[0]));
+      const qmax = Math.max(0.01, ...qs.filter((v) => v != null));
+      const prev = qs[Math.max(0, qi - 3)], cur = qs[qi], tr = prev ? (cur - prev) / prev : 0;
+      flow = `<p class="small"><b>Caudal estimado:</b> ${cur != null ? cur.toFixed(1) + " m³/s" : "sin dato"}, ${tr > 0.3 ? "subiendo mucho" : tr > 0.08 ? "subiendo" : tr < -0.08 ? "bajando" : "estable"}</p>
+        <div class="bars">${qs.map((v, i) => `<i class="${i === qi ? "cur" : i > qi ? "fut" : ""}" style="height:${v == null ? 0 : Math.max(3, Math.round(v / qmax * 100))}%" title="${esc(qt[i])}: ${v == null ? "?" : v.toFixed(1)} m³/s"></i>`).join("")}</div>
+        <p class="muted small">10 días atrás y 4 de previsión. Modelo GloFAS, orientativo.</p>`;
+    }
+    $("wx-more").innerHTML = `<div class="days">${d.time.map((t, i) => `<div><span>${i ? dn(t) : "Hoy"}</span><b>${Math.round(d.temperature_2m_max[i])}°<small> ${Math.round(d.temperature_2m_min[i])}°</small></b><span>${d.precipitation_sum[i] > 0.2 ? d.precipitation_sum[i].toFixed(1) + " mm" : "seco"} · ${Math.round(d.wind_speed_10m_max[i])} km/h</span></div>`).join("")}</div>${flow}`;
+  } catch (e) {
+    if (!$("wx")) return;
+    if (!navigator.onLine || e instanceof TypeError) { netState(false); $("wx").innerHTML = `<p class="muted">Sin conexión: el tiempo se verá cuando tengas cobertura.</p>`; }
+    else $("wx").innerHTML = `<p class="muted">No se pudo cargar el tiempo.</p>`;
+  }
+}
+
+// ---------- cómo llegar ----------
+const PIN_SVG = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
+
+function routeView(dest) {
+  state.dest = dest;
+  const from = state.routeFrom || state.where;
+  $("view").innerHTML = `
+    <button type="button" class="back" id="back">← ${state.zone ? esc(zoneName(state.zone)) : "Zonas"}</button>
+    <section class="card">
+      <h2>Cómo llegar</h2>
+      <form id="rt" class="rt" autocomplete="off">
+        <label class="lab" for="from">Desde</label>
+        <span class="where light"><input id="from" type="search" value="${esc(from.name)}" placeholder="Pueblo o dirección">
+          <button id="from-geo" type="button" class="icon" title="Desde mi ubicación" aria-label="Desde mi ubicación">${PIN_SVG}</button></span>
+        <span class="lab">Hasta</span>
+        <p class="dest">${esc(dest.name)}</p>
+        <button type="submit" class="primary">Calcular ruta</button>
+      </form>
+      <div id="rres"></div>
+    </section>`;
+  let fromObj = from;
+  $("back").addEventListener("click", () => (state.zone ? openZone(state.zone) : homeView()));
+  $("from").addEventListener("input", () => { fromObj = null; });
+  $("from-geo").addEventListener("click", () => locate((p) => { fromObj = { ...p, name: "Mi ubicación" }; $("from").value = "Mi ubicación"; calc(); }));
+  async function calc() {
+    const res = $("rres");
+    res.innerHTML = `<p class="muted">Calculando…</p>`;
+    try {
+      if (!fromObj) fromObj = await geocode($("from").value.trim(), false);
+      state.routeFrom = fromObj;
+      await route(fromObj, dest, res);
+    } catch (e) {
+      const off = !navigator.onLine || e instanceof TypeError;
+      if (off) netState(false);
+      res.innerHTML = `<p class="st bad">${off ? "Sin conexión: la ruta se puede calcular cuando tengas cobertura." : esc(e.message)}</p>`;
+    }
+  }
+  $("rt").addEventListener("submit", (e) => { e.preventDefault(); calc(); });
+  toPanel();
+  if (innerWidth > 860) { $("from").focus(); $("from").select(); }
+}
+
+async function route(a, b, box) {
+  const u = `https://router.project-osrm.org/route/v1/driving/${a.lon},${a.lat};${b.lon},${b.lat}?overview=full&geometries=geojson`;
+  const r = await fetch(u).then((x) => x.json());
+  if (r.code !== "Ok" || !r.routes?.length) throw new Error("No he encontrado ruta en coche entre esos dos puntos.");
+  const rt = r.routes[0], walk = r.waypoints[1]?.distance ?? 0;
+  const h = Math.floor(rt.duration / 3600), m = Math.round((rt.duration % 3600) / 60);
+  lyrRoute.clearLayers();
+  const line = L.geoJSON(rt.geometry, { style: { color: "#e63b2e", weight: 5, opacity: 0.85 } }).addTo(lyrRoute);
+  L.circleMarker([a.lat, a.lon], { radius: 7, color: "#fff", weight: 2, fillColor: "#0d3446", fillOpacity: 1 }).bindTooltip("Salida").addTo(lyrRoute);
+  L.circleMarker([b.lat, b.lon], { radius: 8, color: "#fff", weight: 2, fillColor: "#e63b2e", fillOpacity: 1 }).bindTooltip(esc(b.name)).addTo(lyrRoute);
+  map.fitBounds(line.getBounds(), { padding: [30, 30] });
+  const gm = `https://www.google.com/maps/dir/?api=1&origin=${a.lat},${a.lon}&destination=${b.lat},${b.lon}&travelmode=driving`;
+  const om = `https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route=${a.lat}%2C${a.lon}%3B${b.lat}%2C${b.lon}`;
+  box.innerHTML = `
+    <div class="figs"><div><b>${Math.round(rt.distance / 1000)} km</b><span>en coche</span></div><div><b>${h ? h + " h " : ""}${m} min</b><span>aprox.</span></div></div>
+    ${walk > 150 ? `<p class="st warn">La carretera más cercana queda a unos ${walk >= 1000 ? (walk / 1000).toFixed(1) + " km" : Math.round(walk / 10) * 10 + " m"} ${b.isZone ? "del agua" : "del punto"}: el último tramo, a pie o por pista.</p>` : ""}
+    <p class="links"><a href="${gm}" target="_blank" rel="noopener">Abrir en Google Maps</a><a href="${om}" target="_blank" rel="noopener">Abrir en OpenStreetMap</a></p>`;
+  window.__route = { km: rt.distance / 1000, min: rt.duration / 60 }; // para pruebas
+}
+
+// ---------- controles ----------
+function toPanel() { if (innerWidth <= 860) $("panel").scrollIntoView({ behavior: "smooth", block: "start" }); else $("panel").scrollTop = 0; }
+
+function setSpecies(id) {
+  state.sp = id; store.set("sp", id); $("species").value = id;
+  drawZones(); homeView();
+}
+
+function setWhere(w, fly = true) {
+  state.where = w; state.routeFrom = null; store.set("where", w);
+  $("place").value = w.name;
+  if (fly) map.setView([w.lat, w.lon], 10);
+  drawZones(); drawMe(); homeView();
+}
+
+async function geocode(qs, onlyCV = true) {
+  if (!qs) throw new Error("Escribe desde dónde sales.");
+  const box = onlyCV ? "&viewbox=-1.6,40.85,0.6,37.8&bounded=1" : "";
+  const u = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=es${box}&q=${encodeURIComponent(qs)}`;
+  const r = await fetch(u, { headers: { "Accept-Language": "es" } }).then((x) => x.json());
+  if (!r.length) throw new Error(`No encuentro «${qs}».`);
+  return { lat: +r[0].lat, lon: +r[0].lon, name: r[0].name || qs };
+}
+
+function locate(ok) {
+  if (!navigator.geolocation) return showMsg("Tu navegador no permite obtener la ubicación.");
+  navigator.geolocation.getCurrentPosition((p) => { showMsg(""); ok({ lat: p.coords.latitude, lon: p.coords.longitude }); },
+    () => showMsg("No he podido obtener tu ubicación."), { timeout: 10000 });
+}
+
+function showMsg(t) { const m = $("msg"); m.textContent = t; m.hidden = !t; }
+
+$("species").innerHTML = SPECIES.map((s) => `<option value="${s.id}">${esc(s.nombre)}</option>`).join("");
+$("month").innerHTML = MESES_L.map((m, i) => `<option value="${i}">${m[0].toUpperCase() + m.slice(1)}${i === new Date().getMonth() ? " (ahora)" : ""}</option>`).join("");
+$("species").value = state.sp;
+$("month").value = String(state.month);
+$("place").value = state.where.name;
+$("species").addEventListener("change", (e) => setSpecies(e.target.value));
+$("month").addEventListener("change", (e) => { state.month = +e.target.value; homeView(); });
+$("q").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  showMsg("");
+  try { setWhere(await geocode($("place").value.trim())); } catch (err) {
+    const off = !navigator.onLine || err instanceof TypeError;
+    if (off) netState(false);
+    showMsg(off ? "Sin conexión: para buscar un pueblo hace falta cobertura. Puedes tocar el mapa o usar tu ubicación." : err.message);
+  }
+});
+$("geo").addEventListener("click", () => locate((p) => setWhere({ ...p, name: "tu ubicación" })));
+
+// clic en el mapa: ruta hasta ese punto o buscar desde ahí
+map.on("click", (e) => {
+  const { lat, lng } = e.latlng;
+  const div = document.createElement("div");
+  div.className = "pop";
+  div.innerHTML = `<button type="button" data-a="go">Cómo llegar aquí</button><button type="button" data-a="here">Buscar zonas cerca de aquí</button>`;
+  const pop = L.popup({ closeButton: false }).setLatLng(e.latlng).setContent(div).openOn(map);
+  div.querySelector('[data-a="go"]').addEventListener("click", () => { map.closePopup(pop); state.zone = null; routeView({ lat, lon: lng, name: "Punto elegido en el mapa" }); });
+  div.querySelector('[data-a="here"]').addEventListener("click", () => { map.closePopup(pop); setWhere({ lat, lon: lng, name: "el punto elegido" }, false); });
+});
+
+// ---------- PWA: instalación, sin conexión ----------
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+let installEv = null;
+addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEv = e; $("install").hidden = false; });
+addEventListener("appinstalled", () => { $("install").hidden = true; installEv = null; });
+$("install").addEventListener("click", async () => {
+  if (!installEv) return;
+  installEv.prompt();
+  await installEv.userChoice.catch(() => {});
+  installEv = null; $("install").hidden = true;
+});
+function netState(on = navigator.onLine) { $("offline").hidden = on !== false; }
+addEventListener("online", () => netState(true)); addEventListener("offline", () => netState(false)); netState();
+
+load().then(() => { drawZones(); drawMe(); homeView(); map.setView([state.where.lat, state.where.lon], 9); window.__ready = true; })
+  .catch((e) => showMsg("No se pudieron cargar los datos: " + e.message));
+}

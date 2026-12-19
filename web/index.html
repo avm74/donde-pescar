@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dónde pescar en la Comunitat Valenciana</title>
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d3446">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dónde pescar">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><path d="M3 32c4-3 8 3 12 0s8 3 12 0 8 3 10 1" stroke="#8fd3e0" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect x="18.6" y="2" width="2.8" height="10" rx="1.4" fill="#fff"/><circle cx="20" cy="21" r="10" fill="#fff"/><path d="M10 21a10 10 0 0 1 20 0z" fill="#e63b2e"/></svg>
+    <h1>Dónde pescar</h1>
+  </div>
+  <form id="q" class="query" autocomplete="off">
+    <label class="fld"><span>Especie</span><select id="species"></select></label>
+    <label class="fld"><span>Época</span><select id="month"></select></label>
+    <label class="fld grow"><span>Cerca de</span>
+      <span class="where">
+        <input id="place" type="search" placeholder="Pueblo, p. ej. Llíria">
+        <button id="geo" type="button" class="icon" title="Usar mi ubicación" aria-label="Usar mi ubicación"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+      </span>
+    </label>
+  </form>
+  <button id="install" type="button" class="installbtn" hidden>Instalar app</button>
+</header>
+<div id="offline" class="offline" hidden>Sin conexión: el tiempo, las rutas y la búsqueda de pueblos no están disponibles.</div>
+
+<main class="app">
+  <section id="mapwrap">
+    <div id="map" aria-label="Mapa"></div>
+    <div class="legend">
+      <span><i class="dot"></i>Zona con registros</span>
+      <span><i class="ln free"></i>Pesca libre</span>
+      <span><i class="sw zpc"></i>Coto</span>
+      <span><i class="ln ved"></i>Vedado o reserva</span>
+      <span id="leg-inv" hidden><i class="sw inv"></i>Área permitida</span>
+    </div>
+  </section>
+
+  <aside id="panel">
+    <div id="msg" class="msg" hidden></div>
+    <div id="view"></div>
+  </aside>
+</main>
+
+<footer class="foot">
+  <details>
+    <summary>Fuentes y avisos</summary>
+    Observaciones: <a href="https://www.gbif.org" target="_blank" rel="noopener">GBIF</a>.
+    Cotos, reservas y áreas de invasoras: <a href="https://visor.gva.es" target="_blank" rel="noopener">ICV/Generalitat</a>.
+    Tramos: <a href="https://dogv.gva.es/datos/2020/11/06/pdf/2020_9220.pdf" target="_blank" rel="noopener">Orden 30/2016 (mod. 2020)</a>.
+    Tiempo y caudal: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>. Rutas: OSRM. Mapa © OpenStreetMap.
+    Los tramos libres y vedados se han situado en el mapa a partir del texto de la orden: son aproximados y faltan algunos; manda siempre la descripción oficial. La normativa se modificó también en 2024: confirma en el DOGV antes de pescar. Temporadas y cebos son orientativos.
+    <span id="gen"></span>
+  </details>
+</footer>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="species.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

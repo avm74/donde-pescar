@@ -1,0 +1,18 @@
+{
+  "name": "pesca-cv",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "tramos": "node scripts/tramos.mjs cache/dogv_2020_9220.pdf cache/tramos_raw.json",
+    "data": "python3 scripts/build_data.py",
+    "tramos-geo": "python3 scripts/tramos_geo.py",
+    "publish": "git push origin main && git subtree push --prefix web origin gh-pages",
+    "serve": "python3 -m http.server 8765 --directory web"
+  },
+  "devDependencies": {
+    "pdfjs-dist": "4.10.38"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Dónde pescar · Comunitat Valenciana",
+  "short_name": "Dónde pescar",
+  "description": "Qué pescar, dónde y cuándo en las aguas continentales de la Comunitat Valenciana: zonas, tramos libres, cotos, vedas, cebos, tiempo y rutas.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0d3446",
+  "theme_color": "#0d3446",
+  "categories": ["sports", "travel", "navigation"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
