@@ -415,7 +415,7 @@ async function route(a, b, box) {
 }
 
 // ---------- controles ----------
-function toPanel() { if (innerWidth <= 860) $("panel").scrollIntoView({ behavior: "smooth", block: "start" }); else $("panel").scrollTop = 0; }
+function toPanel() { $("panel").scrollTop = 0; }
 
 function setSpecies(id) {
   state.sp = id; store.set("sp", id); $("species").value = id;
@@ -447,7 +447,7 @@ function locate(ok) {
 function showMsg(t) { const m = $("msg"); m.textContent = t; m.hidden = !t; }
 
 $("species").innerHTML = SPECIES.map((s) => `<option value="${s.id}">${esc(s.nombre)}</option>`).join("");
-$("month").innerHTML = MESES_L.map((m, i) => `<option value="${i}">${m[0].toUpperCase() + m.slice(1)}${i === new Date().getMonth() ? " (ahora)" : ""}</option>`).join("");
+$("month").innerHTML = MESES_L.map((m, i) => `<option value="${i}">${m[0].toUpperCase() + m.slice(1)}${i === new Date().getMonth() ? " · hoy" : ""}</option>`).join("");
 $("species").value = state.sp;
 $("month").value = String(state.month);
 $("place").value = state.where.name;
@@ -488,6 +488,8 @@ $("install").addEventListener("click", async () => {
 });
 function netState(on = navigator.onLine) { $("offline").hidden = on !== false; }
 addEventListener("online", () => netState(true)); addEventListener("offline", () => netState(false)); netState();
+
+$("panel").append(document.querySelector(".foot"));
 
 load().then(() => { drawZones(); drawMe(); homeView(); map.setView([state.where.lat, state.where.lon], 9); window.__ready = true; })
   .catch((e) => showMsg("No se pudieron cargar los datos: " + e.message));

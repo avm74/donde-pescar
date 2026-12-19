@@ -23,12 +23,12 @@ p{margin:8px 0}
 .fld.grow{flex:1;min-width:220px;max-width:560px}
 .where{display:flex;gap:6px}
 .where input{flex:1}
-select,input{height:44px;border-radius:8px;border:1px solid #2c5a6e;background:#123f53;color:#fff;padding:0 12px;font-size:16px}
+select,input:not([type=radio],[type=checkbox]){height:44px;border-radius:8px;border:1px solid #2c5a6e;background:#123f53;color:#fff;padding:0 12px;font-size:16px}
 .light input{background:var(--bg);color:var(--ink);border-color:var(--line)}
 :focus-visible{outline:3px solid var(--water);outline-offset:1px}
 .icon{width:44px;height:44px;flex:none;border-radius:8px;border:1px solid #3d7186;background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center}
 .icon:hover{background:#174b61}
-.light .icon{color:var(--deep);border-color:var(--line)}
+.light .icon{color:light-dark(var(--deep),#cfe9f0);border-color:var(--line)}
 .light .icon:hover{background:var(--soft)}
 
 .app{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,400px);min-height:0}
@@ -152,16 +152,36 @@ ul.tramos{list-style:none;padding:0}
 .foot summary{cursor:pointer;min-height:28px;display:flex;align-items:center}
 .leaflet-container{font:inherit}
 
+.leaflet-control-layers{font-size:14px;line-height:1.3;color-scheme:light;color:#14232b}
+.leaflet-control-layers label{display:flex;align-items:center;gap:8px;padding:4px 2px;cursor:pointer}
+.leaflet-control-layers input{margin:0;width:18px;height:18px;flex:none;accent-color:var(--water)}
+.leaflet-control-layers-separator{margin:5px 0}
+.foot{border-top:1px solid var(--line);margin:24px -18px -28px;padding:12px 18px 20px}
 @media(max-width:860px){
-  body{display:block}
-  .app{display:block}
-  #map{position:relative;height:50vh}
-  .legend{position:static;box-shadow:none;border-radius:0;padding:6px 16px;border-bottom:1px solid var(--line)}
-  #panel{border-left:0;overflow:visible}
-  .brand{width:100%}
-  .brand svg{width:30px;height:30px}
-  .top h1{font-size:22px}
-  .fld.grow{max-width:none}
-  .fld:not(.grow){flex:1 1 40%}
+  body{height:100dvh;overflow:hidden}
+  .top{flex:none;gap:8px 10px;padding:calc(8px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 10px max(12px,env(safe-area-inset-left,0px))}
+  .brand{gap:8px}
+  .brand svg{width:24px;height:24px}
+  .top h1{font-size:18px}
+  .installbtn{height:34px;padding:0 12px;font-size:14px;order:1}
+  .query{order:2;flex:1 1 100%}
+  .brand{flex:1 1 auto}
+  .query{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:8px;width:100%}
+  .fld{gap:0}
+  .fld > span:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .fld.grow{grid-column:1/-1;min-width:0;max-width:none}
+  select,input:not([type=radio],[type=checkbox]){height:42px;font-size:15px;padding:0 10px}
+  .where .icon{width:42px;height:42px}
+  .app{display:flex;flex-direction:column;flex:1;min-height:0}
+  #mapwrap{flex:none;height:40dvh;min-height:200px;border-bottom:1px solid var(--line)}
+  .legend{top:8px;left:8px;bottom:auto;right:62px;width:max-content;max-width:calc(100% - 70px);font-size:12px;padding:3px 8px;gap:0 10px}
+  #panel{flex:1;min-height:0;border-left:0;overflow-y:auto;overscroll-behavior:contain;padding:14px 14px calc(24px + env(safe-area-inset-bottom,0px))}
+  .foot{margin:24px -14px -24px;padding:12px 14px calc(20px + env(safe-area-inset-bottom,0px))}
 }
+@media(max-width:374px){
+  select,input:not([type=radio],[type=checkbox]){font-size:14px;padding:0 8px}
+  #mapwrap{height:36dvh}
+}
+@media(max-width:860px) and (pointer:coarse){.leaflet-control-zoom{display:none}}
+@media(max-width:860px) and (display-mode:standalone){.brand{display:none}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
