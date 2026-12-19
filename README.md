@@ -8,9 +8,12 @@ donde digas (o hasta cualquier punto que pulses en el mapa).
 - Comunitat Valenciana: `web/species.js` (campo `cv`) y capas del ICV.
 - Comunidad de Madrid: `web/normas.js` y capas oficiales de la IDEM (`scripts/normas.py` -> `web/data/normas/mad.geojson`),
   según la Orden 815/2026. Incluye la zona truchera y su temporada.
+- Extremadura y Castilla-La Mancha: `web/normas.js` y tramos de sus órdenes (`scripts/normas.py` -> `web/data/normas/ext.geojson` y `clm.geojson`).
+  Sus órdenes no publican el trazado de los tramos, solo el río, los límites y los municipios: la app los sitúa por el nombre del agua
+  y la cercanía (10 km) a esos municipios, y lo marca como aproximado («Posible vedado», «Sin vedado conocido»).
 
 En el resto de comunidades la app enlaza a su normativa oficial (`web/regions.js`).
-Siguientes con detalle: Extremadura y Castilla-La Mancha.
+Siguiente con detalle: Castilla y León.
 
 ## Uso
 
@@ -43,6 +46,12 @@ Las descargas se guardan en `cache/`: borra la carpeta para forzar datos nuevos.
 | Límites de comunidades | Eurostat GISCO, NUTS 2 1:3M (© EuroGeographics) | al generar |
 | Cotos, sin muerte, vedados y zona truchera de Madrid | WFS IDEM `geoidem/Zonas` (capas `IDEM_MA_PESCA_*`) | al generar |
 | Tallas, cupos y especies de Madrid | Orden 815/2026 (BOCM 9-4-2026), a mano en `web/normas.js` | a mano |
+| Tramos de Extremadura (vedados, sin muerte de trucha, charcas de pesca tradicional) | Resoluciones de 2024, 2025 y 2026 (DOE), a mano en `scripts/data/ext_tramos.json` | a mano |
+| Cotos de Extremadura | Junta de Extremadura, `Cotos_Pesca.ods` | al generar |
+| Tallas, cupos y especies de Extremadura | Orden de 7-11-2022 y Resolución de 14-1-2025 (DOE 18), a mano en `web/normas.js` | a mano |
+| Vedados, sin muerte y cotos de Castilla-La Mancha | Orden 20/2026 (DOCM 12-2-2026), anexo II, sacados del PDF con `scripts/pdf/extract_clm.py` -> `scripts/data/clm_tramos.json` | con cada orden nueva |
+| Tallas, cupos y aguas de exóticas de Castilla-La Mancha | Orden 20/2026, anexos I y III y artículo 7, a mano en `web/normas.js` | a mano |
+| Municipios de los tramos | Nominatim, caché en `scripts/data/municipios.json` | al generar |
 | Enlaces a la normativa de cada comunidad | páginas oficiales, revisadas a mano (`web/regions.js`) | a mano |
 | Nombre del río/embalse de cada zona | OpenStreetMap (Overpass) | al generar |
 | Cotos, reservas, cuadrículas de invasoras (anexo III) | WFS ICV `0504_CazaPesca` | al generar |

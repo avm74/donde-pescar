@@ -1,0 +1,3326 @@
+{
+ "fuente": "Orden 20/2026 de vedas de pesca de Castilla-La Mancha (DOCM 12-2-2026), anexo II",
+ "tramos": [
+  {
+   "prov": "Albacete",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Valdemembra-Charco Azul",
+   "keys": [
+    "valdemembra"
+   ],
+   "lim": "Nacimiento / Dique",
+   "long": "0,5ha",
+   "munis": [
+    "Mahora",
+    "Valdeganga"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Albacete",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Arroyo Masegoso",
+   "keys": [
+    "masegoso"
+   ],
+   "lim": "Casa Molina / Puente de Masegoso",
+   "long": "4,1km",
+   "munis": [
+    "Masegoso"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Albacete",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Casas de Lázaro y afluentes",
+   "keys": [
+    "casas"
+   ],
+   "lim": "Nacimiento / San Pedro",
+   "long": "29,4km",
+   "munis": [
+    "Casas de Lázaro",
+    "Paterna del Madera",
+    "Peñascosa",
+    "San Pedro"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Albacete",
+   "t": "vedado",
+   "parcial": true,
+   "rio": "Embalse de Almansa",
+   "keys": [
+    "almansa"
+   ],
+   "lim": "Parte no acotada",
+   "long": "2,3km",
+   "munis": [
+    "Almansa"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Albacete",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Jardín",
+   "keys": [
+    "jardin"
+   ],
+   "lim": "Piscifactoría Zarzalejo / Balazote (cruce del río con la carretera N-322) (VEDADO TEMPORAL)",
+   "long": "5,9km",
+   "munis": [
+    "Yeste"
+   ],
+   "temporal": true,
+   "refugio": false
+  },
+  {
+   "prov": "Albacete",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Endrinales",
+   "keys": [
+    "endrinales"
+   ],
+   "lim": "Nacimiento / confluencia con arroyo de las Hoyas (REFUGIO DE PESCA)",
+   "long": "13,6km",
+   "munis": [
+    "Bogarra",
+    "Paterna del Madera"
+   ],
+   "temporal": false,
+   "refugio": true
+  },
+  {
+   "prov": "Albacete",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Los Chorros del río Mundo",
+   "keys": [
+    "chorros"
+   ],
+   "lim": "Nacimiento / azud de toma de la piscifactoría “Río Mundo S.L.U”. en las coordenadas (X: 551427, Y: 4259357). Incluidas todas las aguas afluentes a este tramo. Quedan exceptuados un tramo de 50 m de longitud medidos aguas arriba a partir del antiguo aforo de la Confederación Hidrográfica del Segura (X: 551145, Y: 4259100), que se mantendrá como vedado de pesca, y el arroyo de Roblellano en todo su recorrido (REFUGIO DE PESCA)",
+   "long": "5,4km",
+   "munis": [
+    "Riópar",
+    "Vianos"
+   ],
+   "temporal": false,
+   "refugio": true
+  },
+  {
+   "prov": "Albacete",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Mundo",
+   "keys": [
+    "mundo"
+   ],
+   "lim": "Presa de los Cárcavos-Poza “Benidorm de Aýna”",
+   "long": "6km",
+   "munis": [
+    "Ayna"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Albacete",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Laguna de los Patos",
+   "keys": [
+    "patos"
+   ],
+   "lim": "Toda la masa de agua",
+   "long": "1ha",
+   "munis": [
+    "Hellín"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Albacete",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Rambla de Peñarrubia",
+   "keys": [
+    "penarrubia"
+   ],
+   "lim": "500m aguas arriba de la Rambla de Peñarrubia / 300m aguas abajo de la Rambla de Peñarrubia",
+   "long": "0,8km",
+   "munis": [
+    "Elche de la Sierra",
+    "Yeste"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Albacete",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Tus",
+   "keys": [
+    "tus"
+   ],
+   "lim": "Molino de La Molata(Cruce con el camino de Majadacarrasca)-Azud de Rala",
+   "long": "3,8 km",
+   "munis": [
+    "Yeste (Tus)"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Albacete",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Zumeta",
+   "keys": [
+    "zumeta"
+   ],
+   "lim": "Presa de la Vieja /Confluencia con el río Segura (Las Juntas)",
+   "long": "5,9km",
+   "munis": [
+    "Yeste"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Albacete",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Acedas",
+   "keys": [
+    "acedas"
+   ],
+   "lim": "Nacimiento (Molino de las Fuentes) / Río Taibilla",
+   "long": "3,2km",
+   "munis": [
+    "Nerpio"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Albacete",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Laguna de Alboraj",
+   "keys": [
+    "alboraj"
+   ],
+   "lim": "Toda la masa de agua",
+   "long": "1,4ha",
+   "munis": [
+    "Tobarra"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Albacete",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Segura",
+   "keys": [
+    "segura"
+   ],
+   "lim": "1500m aguas arriba del puente del Almazarán/ Puente del Almazarán",
+   "long": "1,5km",
+   "munis": [
+    "Elche de la Sierra",
+    "Letur"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Albacete",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Segura",
+   "keys": [
+    "segura"
+   ],
+   "lim": "Azud de derivación del embalse (558547; 4241351) / Puente de los Vizcainos(VEDADO TEMPORAL)",
+   "long": "5,1km",
+   "munis": [
+    "Yeste"
+   ],
+   "temporal": true,
+   "refugio": false
+  },
+  {
+   "prov": "Albacete",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "P.N.Lagunas de Ruidera",
+   "keys": [
+    "ruidera"
+   ],
+   "lim": "Lagunas Conceja, Tomilla y Batana.",
+   "long": "17,8 km",
+   "munis": [
+    "Alhambra",
+    "Ossa de Montiel",
+    "Ruidera",
+    "Villahermosa"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Albacete",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "P.N.Lagunas de Ruidera",
+   "keys": [
+    "ruidera"
+   ],
+   "lim": "Río Vado Blanco desde la Laguna Blanca hasta su desembocadura en la laguna Concejay en los cauces y manantiales del Osero y fuentes de la Puerca y de la Cagurria.",
+   "long": "17,8 km",
+   "munis": [
+    "Alhambra",
+    "Ossa de Montiel",
+    "Ruidera",
+    "Villahermosa"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Albacete",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "P.N.Lagunas de Ruidera",
+   "keys": [
+    "ruidera"
+   ],
+   "lim": "Riberas y márgenes de las lagunas y cursos de agua colindantes al Refugio de Fauna de Hazadillas y Era Vieja.",
+   "long": "17,8 km",
+   "munis": [
+    "Alhambra",
+    "Ossa de Montiel",
+    "Ruidera",
+    "Villahermosa"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Albacete",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "P.N.Lagunas de Ruidera",
+   "keys": [
+    "ruidera"
+   ],
+   "lim": "Lugares debidamente señalizados donde se practique laactividad del baño, solamente durante la temporada de baño (establecida del 1 de junio al 30 de septiembre).",
+   "long": "17,8 km",
+   "munis": [
+    "Alhambra",
+    "Ossa de Montiel",
+    "Ruidera",
+    "Villahermosa"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Albacete",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Arroyo del Sabinar",
+   "keys": [
+    "sabinar"
+   ],
+   "lim": "T.M.Ossa de Montiel / Río Vado Blanco o Pinilla",
+   "long": "9,4km",
+   "munis": [
+    "El Bonillo",
+    "Villahermosa",
+    "Ossa de Montiel"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Albacete",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río del Escorial",
+   "keys": [
+    "escorial"
+   ],
+   "lim": "Nacimiento / Río de La Mesta",
+   "long": "10,6km",
+   "munis": [
+    "Alcaraz",
+    "Vianos"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Albacete",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río del Barrancazo",
+   "keys": [
+    "barrancazo"
+   ],
+   "lim": "Nacimiento / Puente Ctra.del Escorial",
+   "long": "5,4km",
+   "munis": [
+    "Alcaraz"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Albacete",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río de Cortes",
+   "keys": [
+    "cortes"
+   ],
+   "lim": "Nacimiento / Puente de la N-322",
+   "long": "15,3km",
+   "munis": [
+    "Alcaraz",
+    "Peñascosa"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Albacete",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río de la Mesta",
+   "keys": [
+    "mesta"
+   ],
+   "lim": "Nacimiento / confluencia conel río Escorial",
+   "long": "6,1km",
+   "munis": [
+    "Alcaraz"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Albacete",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río de la Mesta",
+   "keys": [
+    "mesta"
+   ],
+   "lim": "Nacimiento / Puente del Vaillo",
+   "long": "12,6km",
+   "munis": [
+    "Bienservida",
+    "Villapalacios"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Albacete",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Turruchel",
+   "keys": [
+    "turruchel"
+   ],
+   "lim": "Nacimiento / Área recreativa de Migarria",
+   "long": "3,6km",
+   "munis": [
+    "Bienservida"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Albacete",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Salobre",
+   "keys": [
+    "salobre"
+   ],
+   "lim": "300m a ambos lados del puente de Salobre",
+   "long": "0,6km",
+   "munis": [
+    "Salobre"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Albacete",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río de Zapateros",
+   "keys": [
+    "zapateros"
+   ],
+   "lim": "Nacimiento / Puente de las Parideras",
+   "long": "7,5km",
+   "munis": [
+    "Salobre",
+    "Vianos"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Albacete",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Angorrilla",
+   "keys": [
+    "angorrilla"
+   ],
+   "lim": "Nacimiento / Puente Ctra.CM-412",
+   "long": "14,3km",
+   "munis": [
+    "Salobre",
+    "Vianos"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Albacete",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Sotillos",
+   "keys": [
+    "sotillos"
+   ],
+   "lim": "Nacimiento / Puente de la Ctra.CM-412",
+   "long": "1,3km",
+   "munis": [
+    "Vianos",
+    "Vianos"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Albacete",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Arroyo Río Frío",
+   "keys": [
+    "frio"
+   ],
+   "lim": "Nacimiento / Confluencia con el R.Guadalimar",
+   "long": "4,5km",
+   "munis": [
+    "Dehesa de Santiago",
+    "Riópar"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Albacete",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Guadalimar",
+   "keys": [
+    "guadalimar"
+   ],
+   "lim": "Confluencia con el arroyo Frío / salida de provincia",
+   "long": "2,8km",
+   "munis": [
+    "Dehesa de Santiago"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Albacete",
+   "t": "cys",
+   "parcial": false,
+   "rio": "Río Júcar",
+   "keys": [
+    "jucar"
+   ],
+   "lim": "700m aguas arrriba de la Presa de la Marmota / 600m aguas abajo de la Presa de la Marmota",
+   "long": "1,3km",
+   "munis": [
+    "Albacete",
+    "Tarazona de la Mancha"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Albacete",
+   "t": "cys",
+   "parcial": false,
+   "rio": "Río Mundo",
+   "keys": [
+    "mundo"
+   ],
+   "lim": "Central hidráulica Hijar / Puente Ctra. Liétor-Elche de la Sierra",
+   "long": "8,5km",
+   "munis": [
+    "Liétor"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Albacete",
+   "t": "cys",
+   "parcial": false,
+   "rio": "Río Mundo",
+   "keys": [
+    "mundo"
+   ],
+   "lim": "Arroyo Fuente de la Plata / Arroyo de la Cañada",
+   "long": "1,9km",
+   "munis": [
+    "Molinicos"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Albacete",
+   "t": "cys",
+   "parcial": false,
+   "rio": "Río Zumeta",
+   "keys": [
+    "zumeta"
+   ],
+   "lim": "Puente de la Fonseca / Presa de Palomares",
+   "long": "4km",
+   "munis": [
+    "Nerpio"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Albacete",
+   "t": "coto",
+   "sm": false,
+   "rio": "Embalse Taibilla",
+   "keys": [
+    "taibilla"
+   ],
+   "n": "Taibilla",
+   "periodo": "1 Fe al 15 N",
+   "dias": "J, V, S, D y F",
+   "cebos": "Moscaartificial, cucharilla y señuelos artificiales con anzuelo simple. Se prohíbe el uso de anzuelos con arponcillo",
+   "lim": "Puente del Robledo/pie de presa del Embalse del Taibilla",
+   "long": "50 ha",
+   "obs": ""
+  },
+  {
+   "prov": "Albacete",
+   "t": "coto",
+   "sm": false,
+   "rio": "Segura",
+   "keys": [
+    "segura"
+   ],
+   "n": "El Gallego",
+   "periodo": "Todo el año, excepto Jl y Ag",
+   "dias": "L, M, V, S, D y F",
+   "cebos": "Moscaartificial, cucharilla y señuelos artificiales con anzuelo simple. Se prohíbe el uso de anzuelos con arponcillo",
+   "lim": "1000 m aguas arriba del Puente del Gallego/1500 m aguas abajodel Puente del Gallego",
+   "long": "2,5 km",
+   "obs": ""
+  },
+  {
+   "prov": "Albacete",
+   "t": "coto",
+   "sm": false,
+   "rio": "Segura",
+   "keys": [
+    "segura"
+   ],
+   "n": "Liétor",
+   "periodo": "Todo el año,",
+   "dias": "L, M, X, J, S, D y F",
+   "cebos": "Mosca artificial, cucharilla y señuelos artificiales con anzuelo simple. Se prohíbe el uso de anzuelos conarponcillo.",
+   "lim": "Presa Bermeja (X: 590490–Y: 4266367)/ Azud del Canal de Hellín (X: 591822–Y: 4265732).",
+   "long": "1,8 km",
+   "obs": ""
+  },
+  {
+   "prov": "Albacete",
+   "t": "coto",
+   "sm": false,
+   "rio": "Júcar",
+   "keys": [
+    "jucar"
+   ],
+   "n": "Valdeganga",
+   "periodo": "Todo el año, excepto Jl",
+   "dias": "Todos",
+   "cebos": "Todos los",
+   "lim": "1.000 metros aguas arriba de la estación de aforos/ 1.200 metros aguas abajo de la estación de aforos",
+   "long": "2,2 km",
+   "obs": ""
+  },
+  {
+   "prov": "Albacete",
+   "t": "coto",
+   "sm": false,
+   "rio": "Júcar",
+   "keys": [
+    "jucar"
+   ],
+   "n": "Alcozarejos",
+   "periodo": "Todo el año, excepto Jl",
+   "dias": "De V a M y F",
+   "cebos": "Todos los",
+   "lim": "Central de Moranchel/ 200 metros aguas debajo de la central de Alcozarejos",
+   "long": "2 ha",
+   "obs": ""
+  },
+  {
+   "prov": "Albacete",
+   "t": "coto",
+   "sm": false,
+   "rio": "Embalse El Talave",
+   "keys": [
+    "talave"
+   ],
+   "n": "El Talave",
+   "periodo": "Todo el año año",
+   "dias": "De S a X y F X y F",
+   "cebos": "legales",
+   "lim": "Casa de los Majales y último cuenco del trasvase Tajo-Segura incluido/Pie de la presa El Talave.",
+   "long": "200 ha",
+   "obs": ""
+  },
+  {
+   "prov": "Albacete",
+   "t": "coto",
+   "sm": false,
+   "rio": "Embalse El Talave",
+   "keys": [
+    "talave"
+   ],
+   "n": "El Talave",
+   "periodo": "Todo el año año",
+   "dias": "De S a X y F X y F",
+   "cebos": "legales",
+   "lim": "Casa de los Majales y último cuenco del trasvase Tajo-Segura incluido/Pie de la presa El Talave.",
+   "long": "200 ha",
+   "obs": ""
+  },
+  {
+   "prov": "Albacete",
+   "t": "coto",
+   "sm": false,
+   "rio": "Segura",
+   "keys": [
+    "segura"
+   ],
+   "n": "Cenajo",
+   "periodo": "",
+   "dias": "",
+   "cebos": "Coto Intensivo gestionado por la región de Murcia",
+   "lim": "Presa del Cenajo/Casa del Hondón",
+   "long": "8 km",
+   "obs": ""
+  },
+  {
+   "prov": "Albacete",
+   "t": "coto",
+   "sm": true,
+   "rio": "Embalse de Almansa",
+   "keys": [
+    "almansa"
+   ],
+   "n": "Embalse de Almansa",
+   "periodo": "1 Jn a 30 de A",
+   "dias": "Todos excepto lunessino festivo",
+   "cebos": "Sin muerte",
+   "lim": "6 M, X, J 10 V, S,D, F",
+   "long": "Masa de agua situada entre elembarcaderoylos siguientespuntos:Punto1 (659294, 4304107) y Punto 2 (659224, 4304313)",
+   "obs": ""
+  },
+  {
+   "prov": "Albacete",
+   "t": "coto",
+   "sm": true,
+   "rio": "Mundo",
+   "keys": [
+    "mundo"
+   ],
+   "n": "Riópar",
+   "periodo": "1 de My a 15 Oc",
+   "dias": "Todos",
+   "cebos": "Mosca artificial o cucharilla.",
+   "lim": "Presa El Laminador/ desembocadura del arroyo Fuente de la Plata",
+   "long": "7,8 Km",
+   "obs": ""
+  },
+  {
+   "prov": "Albacete",
+   "t": "coto",
+   "sm": true,
+   "rio": "Mundo",
+   "keys": [
+    "mundo"
+   ],
+   "n": "Los Alejos",
+   "periodo": "1 de My a 15 Oc",
+   "dias": "Todos",
+   "cebos": "Mosca artificial o cucharilla.",
+   "lim": "Arroyo de la Cañada/ Puente de los Alejos",
+   "long": "7,9 Km",
+   "obs": ""
+  },
+  {
+   "prov": "Albacete",
+   "t": "coto",
+   "sm": true,
+   "rio": "Segura",
+   "keys": [
+    "segura"
+   ],
+   "n": "Yeste",
+   "periodo": "1 de A a 30 Sp",
+   "dias": "Todos",
+   "cebos": "Moscaartificial o cucharilla.",
+   "lim": "Desembocadura arroyo Espinea (Parolis)/Molino Domingo (cruce de Paules)",
+   "long": "6,3 Km",
+   "obs": ""
+  },
+  {
+   "prov": "Albacete",
+   "t": "coto",
+   "sm": true,
+   "rio": "Tus",
+   "keys": [
+    "tus"
+   ],
+   "n": "Tus",
+   "periodo": "1 de My a 30 Sp",
+   "dias": "Todos",
+   "cebos": "Mosca artificial.",
+   "lim": "Entrada en la provincia/Baños de Tus",
+   "long": "7,3 Km",
+   "obs": ""
+  },
+  {
+   "prov": "Albacete",
+   "t": "coto",
+   "sm": true,
+   "rio": "Guadalimar",
+   "keys": [
+    "guadalimar"
+   ],
+   "n": "Villaverde",
+   "periodo": "1 de A a 30 Sp",
+   "dias": "Todos",
+   "cebos": "Mosca artificial o cucharilla.",
+   "lim": "Puente de Arroyo del Tejo, Fuente del Saz y de la Alameda/Confluencia del arroyo Frío con el río Guadalimar",
+   "long": "5,6 Km",
+   "obs": ""
+  },
+  {
+   "prov": "Albacete",
+   "t": "coto",
+   "sm": true,
+   "rio": "Zumeta",
+   "keys": [
+    "zumeta"
+   ],
+   "n": "Cortijo del Vado",
+   "periodo": "1 de My a 30 Sp",
+   "dias": "Todos",
+   "cebos": "Mosca artificial",
+   "lim": "Presa de Palomares/Cortijo del Vado",
+   "long": "3,7 Km",
+   "obs": ""
+  },
+  {
+   "prov": "Albacete",
+   "t": "coto",
+   "sm": true,
+   "rio": "Zumeta",
+   "keys": [
+    "zumeta"
+   ],
+   "n": "Tobos",
+   "periodo": "1 de A a 31 Ag",
+   "dias": "Todos",
+   "cebos": "Mosca artificial",
+   "lim": "Cortijo del Vado/ cota máxima del embalse de la Vieja en la desembocadura del río",
+   "long": "8,5 Km",
+   "obs": ""
+  },
+  {
+   "prov": "Albacete",
+   "t": "coto",
+   "sm": true,
+   "rio": "Zumeta",
+   "keys": [
+    "zumeta"
+   ],
+   "n": "La Vieja",
+   "periodo": "1 de A a 31 Ag",
+   "dias": "Todos",
+   "cebos": "Mosca artificial, cucharillao señuelos artificiales",
+   "lim": "Cota máxima embalse de la desembocadura del río/muro de la Presa Vieja",
+   "long": "0,6 Km",
+   "obs": ""
+  },
+  {
+   "prov": "Ciudad Real",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "P.N.Lagunas de Ruidera",
+   "keys": [
+    "ruidera"
+   ],
+   "lim": "Río Vado Blanco desde la Laguna Blanca hasta su desembocadura en la laguna Concejay en los cauces y manantiales del Osero y fuentes de la Puerca y de la Cagurria.",
+   "long": "10,9 km",
+   "munis": [
+    "Alhambra",
+    "Ossa de Montiel",
+    "Ruidera",
+    "Villahermosa"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Ciudad Real",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "P.N.Lagunas de Ruidera",
+   "keys": [
+    "ruidera"
+   ],
+   "lim": "Riberas y márgenes de las lagunas y cursos de agua colindantes al Refugio de Fauna de Hazadillas y Era Vieja.",
+   "long": "10,9 km",
+   "munis": [
+    "Alhambra",
+    "Ossa de Montiel",
+    "Ruidera",
+    "Villahermosa"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Ciudad Real",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "P.N.Lagunas de Ruidera",
+   "keys": [
+    "ruidera"
+   ],
+   "lim": "Lugares debidamente señalizados donde se practiquela actividad del baño, solamente durante la temporada de baño (establecida del 1 de junio al 30 de septiembre).",
+   "long": "10,9 km",
+   "munis": [
+    "Alhambra",
+    "Ossa de Montiel",
+    "Ruidera",
+    "Villahermosa"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Ciudad Real",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Guadalmez",
+   "keys": [
+    "guadalmez"
+   ],
+   "lim": "Reserva fluvial:desembocadura delarroyo de Las Buenas Hierbas/desembocadura del arroyo del Sotillo",
+   "long": "58,5km",
+   "munis": [
+    "Almodóvar del Campo",
+    "Fuencaliente",
+    "Brazotortas"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Ciudad Real",
+   "t": "vedado",
+   "parcial": true,
+   "rio": "Embalse de abastecimiento a Abenójar",
+   "keys": [
+    "abastecimiento"
+   ],
+   "lim": "Arroyo de la Virgen",
+   "long": "3,4ha",
+   "munis": [
+    "Abenójar",
+    "Almodóvar del Campo"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Ciudad Real",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Bullaque",
+   "keys": [
+    "bullaque"
+   ],
+   "lim": "P.N. Cabañeros: Presa de la Torre de Abraham/mitad de la tabla de Los Perros",
+   "long": "3,1km",
+   "munis": [
+    "Retuerta del Bullaque"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Ciudad Real",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Bullaque",
+   "keys": [
+    "bullaque"
+   ],
+   "lim": "Faja de 25 metros de anchura a cada lado de la línea eléctrica que atraviesa el río junto a la pasarela flotante del paraje Tabla de la Yedra (coordenadas de la pasarela X: 394288, Y: 4321750).",
+   "long": "0,05km",
+   "munis": [
+    "Piedrabuena"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Ciudad Real",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "P.N.Tablasde Daimiel",
+   "keys": [
+    "tablasde"
+   ],
+   "lim": "Todas las aguas incluidas dentro del Parque y de su Zona de Protección",
+   "long": "",
+   "munis": [
+    "Daimiel",
+    "Villarrubia de los Ojos"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Ciudad Real",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Estena",
+   "keys": [
+    "estena"
+   ],
+   "lim": "PN Cabañeros. Paraje La Naciente del Estena/salida del Parque (X: 359444, Y: 4362634)",
+   "long": "35,9km",
+   "munis": [
+    "Horcajo de los Montes",
+    "Navas de Estena"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Ciudad Real",
+   "t": "vedado",
+   "parcial": true,
+   "rio": "Embalse de abastecimiento a Retuerta del Bullaque",
+   "keys": [
+    "abastecimiento"
+   ],
+   "lim": "Cabecera del río Bullaque junto al Km. 71,4 de la carretera CM-4017 (de Retuerta del Bullaque a Horcajo de los Montes). Presa localizada en X:376465, Y:4365475",
+   "long": "0,66km",
+   "munis": [
+    "Retuerta del Bullaque"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Ciudad Real",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Alcudia",
+   "keys": [
+    "alcudia"
+   ],
+   "lim": "Cabecera / Salida del P.N. del Valle de Alcudia y Sierra Madrona (y cauces tributarios)",
+   "long": "98,3km",
+   "munis": [
+    "Almadén",
+    "Almodóvar del Campo"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Ciudad Real",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Arroyo del Lanchero o Linchero",
+   "keys": [
+    "lanchero"
+   ],
+   "lim": "Nacimiento / Río Estenilla",
+   "long": "14,5km",
+   "munis": [
+    "Anchuras",
+    "Robledo del Mazo"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Ciudad Real",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Tablillas",
+   "keys": [
+    "tablillas"
+   ],
+   "lim": "Nacimiento / Cola del embalse de Tablillas",
+   "long": "30,1km",
+   "munis": [
+    "Almodóvar del Campo",
+    "Brazatortas",
+    "Cabezarrubias del Puerto",
+    "Hinojosas de Calatrava"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Ciudad Real",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Montoro",
+   "keys": [
+    "montoro"
+   ],
+   "lim": "Aguas arriba del Embalse de Montoro II",
+   "long": "37,7km",
+   "munis": [
+    "Almodóvar del Campo",
+    "Brazatortas",
+    "Cabezarrubias del Puerto",
+    "Fuencaliente",
+    "Hinojosas de Calatrava",
+    "Solana del Pino"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Ciudad Real",
+   "t": "vedado",
+   "parcial": true,
+   "rio": "Embalse del arroyo de Carboneras",
+   "keys": [
+    "carboneras"
+   ],
+   "lim": "Sólo margen izquierda comprendida entre el camino de los Contrabandistas y el estribo de la presa",
+   "long": "1,3km",
+   "munis": [
+    "Brazatortas"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Ciudad Real",
+   "t": "cys",
+   "parcial": false,
+   "rio": "Río Guadiana",
+   "keys": [
+    "guadiana"
+   ],
+   "lim": "Inicio Estrecho de las Hoces / TM Arroba de los Montes",
+   "long": "3,7km",
+   "munis": [
+    "Puebla de Don Rodrigo"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Ciudad Real",
+   "t": "cys",
+   "parcial": false,
+   "rio": "Río Valdeazogues",
+   "keys": [
+    "valdeazogues"
+   ],
+   "lim": "Cruce Ctra.CR-424 / Río Guadalmez (incluido embalse de Castilseras)",
+   "long": "27km",
+   "munis": [
+    "Chillón",
+    "Almadén"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Ciudad Real",
+   "t": "cys",
+   "parcial": false,
+   "rio": "Río Guadalmez",
+   "keys": [
+    "guadalmez"
+   ],
+   "lim": "Confluencia Valdeazogues / Embalse Serena",
+   "long": "5,4km",
+   "munis": [
+    "Guadalmez",
+    "Chillón"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Ciudad Real",
+   "t": "cys",
+   "parcial": false,
+   "rio": "Embalse de la Serena",
+   "keys": [
+    "serena"
+   ],
+   "lim": "Toda la masa de agua de la provincia",
+   "long": "186ha",
+   "munis": [
+    "Guadalmez"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Ciudad Real",
+   "t": "cys",
+   "parcial": false,
+   "rio": "Embalse de los Álamos",
+   "keys": [
+    "alamos"
+   ],
+   "lim": "Toda la masa de agua",
+   "long": "20ha",
+   "munis": [
+    "Almadén"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Ciudad Real",
+   "t": "cys",
+   "parcial": false,
+   "rio": "Embalse del Cerro de los Ladrillos",
+   "keys": [
+    "cerro"
+   ],
+   "lim": "Toda la masa de agua",
+   "long": "5,7ha",
+   "munis": [
+    "Almadén"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Cuenca",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Guadiela",
+   "keys": [
+    "guadiela"
+   ],
+   "lim": "Nacimiento / Ctra CM-210",
+   "long": "8,7km",
+   "munis": [
+    "Beteta",
+    "Cueva del Hierro"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Cuenca",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Arroyo Pontezuelas",
+   "keys": [
+    "pontezuelas"
+   ],
+   "lim": "Nacimiento / Río Guadiela",
+   "long": "10,2km",
+   "munis": [
+    "Beteta",
+    "Valsalobre"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Cuenca",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Arroyo del Pozuelo o del Hocinillo",
+   "keys": [
+    "pozuelo"
+   ],
+   "lim": "Nacimiento / Río Guadiela",
+   "long": "6,4km",
+   "munis": [
+    "Carrascosa",
+    "El Pozuelo"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Cuenca",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Arroyode Palomaresodela Vega",
+   "keys": [
+    "arroyode"
+   ],
+   "lim": "Nacimiento / Río Guadiela",
+   "long": "13,5km",
+   "munis": [
+    "Cañizares"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Cuenca",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Alcantud y afluentes",
+   "keys": [
+    "alcantud"
+   ],
+   "lim": "Límite provincia / Río Guadiela",
+   "long": "8,4km",
+   "munis": [
+    "Alcantud"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Cuenca",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Vindel y afluentesl",
+   "keys": [
+    "vindel"
+   ],
+   "lim": "Entrada en la provincia / desembocadura en el rio Guadiela",
+   "long": "17,5km",
+   "munis": [
+    "Vindel",
+    "Alcantudy Arandilladel Arroyo"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Cuenca",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Cuervo",
+   "keys": [
+    "cuervo"
+   ],
+   "lim": "Nacimiento / Puente de Ctra.Tragacete / Masegosa",
+   "long": "3,1km",
+   "munis": [
+    "Cuenca"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Cuenca",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Arroyo de Vaquerizas",
+   "keys": [
+    "vaquerizas"
+   ],
+   "lim": "Nacimiento / Río Cuervo",
+   "long": "7,3km",
+   "munis": [
+    "Cuenca",
+    "Vega del Codorno"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Cuenca",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Arroyo de los Migueletes",
+   "keys": [
+    "migueletes"
+   ],
+   "lim": "Nacimiento / Río Cuervo",
+   "long": "5km",
+   "munis": [
+    "Cuenca",
+    "Vega del Codorno"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Cuenca",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Escabas y afluentes",
+   "keys": [
+    "escabas"
+   ],
+   "lim": "Parque del Hosquillo",
+   "long": "5,1km",
+   "munis": [
+    "Cuenca"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Cuenca",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Arroyo del Peral",
+   "keys": [
+    "peral"
+   ],
+   "lim": "Nacimiento / Río Escabas",
+   "long": "12,3km",
+   "munis": [
+    "Cuenca",
+    "Fuertescusa"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Cuenca",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Arroyodela Herreríadelos Chorros o Almagrero",
+   "keys": [
+    "arroyodela"
+   ],
+   "lim": "Nacimiento/desembocaduraenelrío Júcar (REFUGIO DE PESCA)",
+   "long": "12,1km",
+   "munis": [
+    "Cuenca",
+    "Zafrilla",
+    "Huélamo"
+   ],
+   "temporal": false,
+   "refugio": true
+  },
+  {
+   "prov": "Cuenca",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Júcar",
+   "keys": [
+    "jucar"
+   ],
+   "lim": "Nacimiento /confluencia con el arroyo Salado, y todas las aguas afluentes a este tramo (exceptuado el arroyo Salado) (REFUGIO DE PESCA)",
+   "long": "7,5km",
+   "munis": [
+    "Tragacete"
+   ],
+   "temporal": false,
+   "refugio": true
+  },
+  {
+   "prov": "Cuenca",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Arroyo Salado",
+   "keys": [
+    "salado"
+   ],
+   "lim": "Nacimiento / Río Júcar",
+   "long": "5,7km",
+   "munis": [
+    "Tragacete"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Cuenca",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Arroyo del Cambrón",
+   "keys": [
+    "cambron"
+   ],
+   "lim": "Nacimiento / Río Júcar",
+   "long": "12,5km",
+   "munis": [
+    "Cuenca",
+    "Villalba de la Sierra"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Cuenca",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Huécar",
+   "keys": [
+    "huecar"
+   ],
+   "lim": "Nacimiento / puente de las Tablas o fuente del Castillejo",
+   "long": "3km",
+   "munis": [
+    "Palomera"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Cuenca",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Huécar",
+   "keys": [
+    "huecar"
+   ],
+   "lim": "Puente de San Pablo / Río Júcar",
+   "long": "1,3km",
+   "munis": [
+    "Cuenca"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Cuenca",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Complejolagunardel Río Moscas",
+   "keys": [
+    "complejolagunardel"
+   ],
+   "lim": "Lagunas y acequias de la Microrreserva",
+   "long": "3,3 ha",
+   "munis": [
+    "Arcas",
+    "Fuentes"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Cuenca",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Lagunas de Ballesteros",
+   "keys": [
+    "ballesteros"
+   ],
+   "lim": "Todas las lagunas incluidas en la Reserva Natural",
+   "long": "6,3 ha",
+   "munis": [
+    "Arcas",
+    "Villar de Olalla",
+    "Valdetórtola"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Cuenca",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Arroyo del Egidillo",
+   "keys": [
+    "egidillo"
+   ],
+   "lim": "Nacimiento / Río Júcar",
+   "long": "12,9km",
+   "munis": [
+    "Cuenca",
+    "Villar de Olalla"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Cuenca",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Cabriel",
+   "keys": [
+    "cabriel"
+   ],
+   "lim": "Entrada provincia / 2km aguas arriba del puente de la Ctra. CUV-5003 a El Cañigraly todas las aguas vertientes a este tramo, incluyendo el río Zafrilla y el arroyo Masegosillo",
+   "long": "22,4km",
+   "munis": [
+    "Salvacañete",
+    "Zafrilla"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Cuenca",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Mayor o de la Laguna o del Soto",
+   "keys": [
+    "mayor"
+   ],
+   "lim": "Nacimiento / Laguna del Marquesado",
+   "long": "3,3km",
+   "munis": [
+    "Laguna del Marquesado"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Cuenca",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Mayor o de la Laguna",
+   "keys": [
+    "mayor"
+   ],
+   "lim": "Salida del río desde la laguna del Marquesado / Puente Ctra.CM-2106 a Huerta del Marquesado",
+   "long": "2,3km",
+   "munis": [
+    "Laguna del Marquesado"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Cuenca",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Tejadillos",
+   "keys": [
+    "tejadillos"
+   ],
+   "lim": "Nacimiento / Río Campillos, incluidos el arroyo del Puerto y el arroyo del Riacho",
+   "long": "23km",
+   "munis": [
+    "Campillos-Sierra",
+    "Cañete",
+    "Laguna del Marquesado",
+    "Tejadillos"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Cuenca",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Salinasdel Manzanoo Henarrubia",
+   "keys": [
+    "salinasdel"
+   ],
+   "lim": "Nacimiento / Arroyo de la Fuente del Pino",
+   "long": "10,3km",
+   "munis": [
+    "Cañete",
+    "Tejadillos",
+    "Salinasdel Manzano"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Cuenca",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Arroyodela Virgenodelas Fuentes",
+   "keys": [
+    "arroyodela"
+   ],
+   "lim": "Nacimiento / Río Mayor del Molinillo",
+   "long": "5,8km",
+   "munis": [
+    "Cañete"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Cuenca",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Guadazaón",
+   "keys": [
+    "guadazaon"
+   ],
+   "lim": "Nacimiento / Río Guadarroyo (y aguas vertientes)",
+   "long": "26,2km",
+   "munis": [
+    "Beamud",
+    "Valdemoro-Sierra"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Cuenca",
+   "t": "vedado",
+   "parcial": true,
+   "rio": "Lagunas de Cañada del Hoyo",
+   "keys": [
+    "canada"
+   ],
+   "lim": "Todaslaslagunasincluidasenel Monumento Natural de las Lagunas de Cañada del Hoyo",
+   "long": "6 ha",
+   "munis": [
+    "Cañada del Hoyo"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Cuenca",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Ojosde Moyaodelas Olmedillas",
+   "keys": [
+    "ojosde"
+   ],
+   "lim": "Nacimiento / Puente CUV-5003 en Huertos de Moya (y aguas vertientes)",
+   "long": "25,4km",
+   "munis": [
+    "Fuentelespinode Moya",
+    "Moya",
+    "Landete"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Cuenca",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Ojos de Moya",
+   "keys": [
+    "ojos"
+   ],
+   "lim": "Puente del Ladrillo de Mira / Puente de Hierro de Mira",
+   "long": "0,5km",
+   "munis": [
+    "Mira"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Cuenca",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Arroyo Rincón de Uña",
+   "keys": [
+    "rincon"
+   ],
+   "lim": "Nacimiento / Salidapiscifactoría del Rincón de Uña",
+   "long": "0,8km",
+   "munis": [
+    "Uña"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Cuenca",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río de Arcos",
+   "keys": [
+    "arcos"
+   ],
+   "lim": "Entrada en la provincia / desembocadura en el río Turia",
+   "long": "7,3km",
+   "munis": [
+    "Santa Cruz de Moya"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Cuenca",
+   "t": "vedado",
+   "parcial": true,
+   "rio": "Laguna de Talayuelas",
+   "keys": [
+    "talayuelas"
+   ],
+   "lim": "Laguna incluida dentro de la microreserva",
+   "long": "7,9 ha",
+   "munis": [
+    "Talayuelas"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Cuenca",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Complejo lagunar de Casalonga",
+   "keys": [
+    "complejo"
+   ],
+   "lim": "Toda la masa de agua",
+   "long": "4,05ha",
+   "munis": [
+    "Villar de Cañas"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Cuenca",
+   "t": "coto",
+   "sm": false,
+   "rio": "Júcar",
+   "keys": [
+    "jucar"
+   ],
+   "n": "Puente Romano",
+   "periodo": "Todo el año",
+   "dias": "M, X, S, D y F",
+   "cebos": "Todos los legales.",
+   "lim": "",
+   "long": "2,4 km",
+   "obs": ""
+  },
+  {
+   "prov": "Cuenca",
+   "t": "coto",
+   "sm": false,
+   "rio": "Júcar",
+   "keys": [
+    "jucar"
+   ],
+   "n": "El Chantre",
+   "periodo": "Todo el año",
+   "dias": "Todos",
+   "cebos": "Cebos artificiales con anzuelo simple sin arponcillo",
+   "lim": "",
+   "long": "1,8 km",
+   "obs": ""
+  },
+  {
+   "prov": "Cuenca",
+   "t": "coto",
+   "sm": false,
+   "rio": "Júcar",
+   "keys": [
+    "jucar"
+   ],
+   "n": "La Torre",
+   "periodo": "Desde el 1er. S de Mz hasta el último. D de N",
+   "dias": "X,J, S, D y F",
+   "cebos": "Todos los legales.",
+   "lim": "",
+   "long": "1,8 km",
+   "obs": ""
+  },
+  {
+   "prov": "Cuenca",
+   "t": "coto",
+   "sm": false,
+   "rio": "Cabriel",
+   "keys": [
+    "cabriel"
+   ],
+   "n": "Vadocañas",
+   "periodo": "Desde 1 de Fe hasta 15 de N",
+   "dias": "V, S, D y F",
+   "cebos": "Mosca artificial, cucharilla y señuelos artificiales con anzuelo simple sin arponcillo",
+   "lim": "",
+   "long": "1,6 km",
+   "obs": ""
+  },
+  {
+   "prov": "Cuenca",
+   "t": "coto",
+   "sm": true,
+   "rio": "Cuervo",
+   "keys": [
+    "cuervo"
+   ],
+   "n": "Alto Cuervo",
+   "periodo": "1 de Jn a 31 Jl",
+   "dias": "L,M,X,S,D y F",
+   "cebos": "Mosca artificial",
+   "lim": "Puentedel Barriodelas Cuevas/Puentedelas Chorretas",
+   "long": "4,2 km",
+   "obs": ""
+  },
+  {
+   "prov": "Cuenca",
+   "t": "coto",
+   "sm": true,
+   "rio": "Escabas",
+   "keys": [
+    "escabas"
+   ],
+   "n": "Tejadillos",
+   "periodo": "1 de Jn a 31 Jl",
+   "dias": "L,M,X,S,D y F",
+   "cebos": "Mosca artificial",
+   "lim": "Desembocadura del arroyo de Valquemado/ Desembocadura arroyodela Toba,dela Dehesa o Barbazoso",
+   "long": "5,7 km",
+   "obs": ""
+  },
+  {
+   "prov": "Cuenca",
+   "t": "coto",
+   "sm": true,
+   "rio": "Escabas",
+   "keys": [
+    "escabas"
+   ],
+   "n": "Priego",
+   "periodo": "1 de A a 15 Sp",
+   "dias": "L,M,X,S,D y F",
+   "cebos": "Mosca artificial o cucharilla",
+   "lim": "Puente del estrecho de Priego/ Desembocaduradelrío Trabaque",
+   "long": "9 km",
+   "obs": ""
+  },
+  {
+   "prov": "Cuenca",
+   "t": "coto",
+   "sm": true,
+   "rio": "Cabriel",
+   "keys": [
+    "cabriel"
+   ],
+   "n": "Cristinas",
+   "periodo": "1 de A a 15 Sp",
+   "dias": "L,M,X,S,D y F",
+   "cebos": "Mosca artificial o cucharilla",
+   "lim": "Puente de la Resinera/ Presa de Cristinas",
+   "long": "6,5 km",
+   "obs": ""
+  },
+  {
+   "prov": "Cuenca",
+   "t": "coto",
+   "sm": true,
+   "rio": "Júcar",
+   "keys": [
+    "jucar"
+   ],
+   "n": "Huélamo Superior",
+   "periodo": "1 de My a 30 Sp",
+   "dias": "L,M,X,S,D y F",
+   "cebos": "Mosca artificial o cucharilla",
+   "lim": "desembocadura del arroyo de la Herreríadelos Chorros/ Refugiodepescadoresde Huélamo",
+   "long": "9,5 km",
+   "obs": ""
+  },
+  {
+   "prov": "Cuenca",
+   "t": "coto",
+   "sm": true,
+   "rio": "Júcar",
+   "keys": [
+    "jucar"
+   ],
+   "n": "Huélamo inferior",
+   "periodo": "1 de My a 30 Sp",
+   "dias": "L,M,X,S,D y F",
+   "cebos": "Mosca artificial",
+   "lim": "Refugiodepescadoresde Huélamo/ puente de la Venta de Juan Romero",
+   "long": "3,4 km",
+   "obs": ""
+  },
+  {
+   "prov": "Cuenca",
+   "t": "coto",
+   "sm": true,
+   "rio": "Arroyo Rincón de Uña",
+   "keys": [
+    "rincon"
+   ],
+   "n": "Cotodela Escuelade Pesca",
+   "periodo": "Todo el año",
+   "dias": "Todos",
+   "cebos": "Mosca artificial o cucharilla",
+   "lim": "Salida del recinto cercado de la Piscifactoríade Uña/ desembocadura en la Laguna de Uña",
+   "long": "0,5 km",
+   "obs": ""
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Berbellido y afluentes",
+   "keys": [
+    "berbellido"
+   ],
+   "lim": "Nacimiento/confluenciaconelrío Jarama (REFUGIO DE PESCA)",
+   "long": "17,3km",
+   "munis": [
+    "El Cardoso de la Sierra"
+   ],
+   "temporal": false,
+   "refugio": true
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Jarama",
+   "keys": [
+    "jarama"
+   ],
+   "lim": "Nacimiento / puente de carretera de Montejo de la Sierra (Madrid) a El Cardoso de la Sierra",
+   "long": "6,5km",
+   "munis": [
+    "El Cardoso de la Sierra"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Arroyo Horcajo",
+   "keys": [
+    "horcajo"
+   ],
+   "lim": "Nacimiento / Río Jarama",
+   "long": "3,2km",
+   "munis": [
+    "El Cardoso de la Sierra"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Arroyo Ermito",
+   "keys": [
+    "ermito"
+   ],
+   "lim": "Nacimiento / Río Jarama",
+   "long": "7,4km",
+   "munis": [
+    "El Cardoso de la Sierra"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Arroyo de las Huelgas",
+   "keys": [
+    "huelgas"
+   ],
+   "lim": "Nacimiento / Río Jarama",
+   "long": "4,6km",
+   "munis": [
+    "El Cardoso de la Sierra"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Arroyo Vallosera",
+   "keys": [
+    "vallosera"
+   ],
+   "lim": "Nacimiento / Embalse del Vado",
+   "long": "12,1km",
+   "munis": [
+    "Campillo de Ranas",
+    "El Cardoso de la Sierra"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Arroyo del Palancar",
+   "keys": [
+    "palancar"
+   ],
+   "lim": "Nacimiento / Río Jarama",
+   "long": "8,8km",
+   "munis": [
+    "Tortuero",
+    "Valdesotos"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Lozoya",
+   "keys": [
+    "lozoya"
+   ],
+   "lim": "Confluencia con el barranco de Reduvia / presa del Pontón de la Oliva",
+   "long": "1,8km",
+   "munis": [
+    "Uceda",
+    "Valdepeñas de la Sierra"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Navajosylagunas temporales",
+   "keys": [
+    "navajosylagunas"
+   ],
+   "lim": "Lasexistentesenlostérminosmunicipales indicados",
+   "long": "",
+   "munis": [
+    "Casade Uceda",
+    "El Cubillode Uceda",
+    "El Casar"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Estanque",
+   "keys": [
+    "estanque"
+   ],
+   "lim": "X: 460331, Y: 4551203",
+   "long": "",
+   "munis": [
+    "El Cardoso de la Sierra"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Navajo ganadero",
+   "keys": [
+    "navajo"
+   ],
+   "lim": "X: 467296,Y: 4530264",
+   "long": "",
+   "munis": [
+    "Valdepeñas de la Sierra"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Jaramilla",
+   "keys": [
+    "jaramilla"
+   ],
+   "lim": "Nacimiento/confluenciaconelrío Cañamar (REFUGIO DE PESCA)",
+   "long": "12,7km",
+   "munis": [
+    "Cantalojas",
+    "Majaelrayo",
+    "El Cardoso de la Sierra"
+   ],
+   "temporal": false,
+   "refugio": true
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Arroyo Cañamar",
+   "keys": [
+    "canamar"
+   ],
+   "lim": "Nacimiento / Río Jaramilla (REFUGIO DE PESCA)",
+   "long": "6,4km",
+   "munis": [
+    "El Cardoso dela Sierra"
+   ],
+   "temporal": false,
+   "refugio": true
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río de las Veguillas",
+   "keys": [
+    "veguillas"
+   ],
+   "lim": "Nacimiento / Río Jaramilla (REFUGIO DE PESCA)",
+   "long": "9,1km",
+   "munis": [
+    "El Cardoso de la Sierra"
+   ],
+   "temporal": false,
+   "refugio": true
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": true,
+   "rio": "Lagunasde Pueblade Beleña",
+   "keys": [
+    "lagunasde"
+   ],
+   "lim": "Laguna Grandey Chica.Limitessegún Decreto 186/2001, de declaración de la Reserva Natural",
+   "long": "46,5ha",
+   "munis": [
+    "Puebla de Beleña"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": true,
+   "rio": "Lagunasartificiales Graverasdel Arroyodel Tejar Barbatona",
+   "keys": [
+    "lagunasartificiales"
+   ],
+   "lim": "En Pol 513 Par 13 de Sigüenza (X: 535494, Y: 4546860)",
+   "long": "",
+   "munis": [
+    "Sigüenza"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": true,
+   "rio": "Lagunasartificialesde graveras del Acierto",
+   "keys": [
+    "lagunasartificialesde"
+   ],
+   "lim": "Lagunas artificiales de graveras",
+   "long": "",
+   "munis": [
+    "Sigüenza"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Navajodela Dehesay Charcadeláreade descanso de autovía",
+   "keys": [
+    "navajodela"
+   ],
+   "lim": "(X:530635, Y:4535398) y (X:530720, Y:4535114)",
+   "long": "",
+   "munis": [
+    "Torremocha del Campo"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Navajosylagunas temporales",
+   "keys": [
+    "navajosylagunas"
+   ],
+   "lim": "Lasexistentesenlostérminosmunicipales indicados",
+   "long": "",
+   "munis": [
+    "Fuentelahiguerade Albatages",
+    "Guadalajara",
+    "Valdenuño Fernández",
+    "Villasecade Uceda",
+    "Viñuelas"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": true,
+   "rio": "Lagunas de Fuensaviñán",
+   "keys": [
+    "fuensavinan"
+   ],
+   "lim": "Las existentes en el término municipal",
+   "long": "",
+   "munis": [
+    "Torremocha del Campo"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": true,
+   "rio": "Laguna de las canteras de Cubillas del Pinar",
+   "keys": [
+    "canteras"
+   ],
+   "lim": "X: 538907, Y: 4549158",
+   "long": "",
+   "munis": [
+    "Sigüenza"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Pelagallinas",
+   "keys": [
+    "pelagallinas"
+   ],
+   "lim": "Nacimiento / Río Bornova (REFUGIO DE PESCA)",
+   "long": "15,7km",
+   "munis": [
+    "Condemiosde Abajo",
+    "Condemios de Arriba",
+    "Prádenade Atienza",
+    "Gascueña de Bornova"
+   ],
+   "temporal": false,
+   "refugio": true
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Manadero o Bornova (exceptola Lagunade Somolinos)",
+   "keys": [
+    "manadero"
+   ],
+   "lim": "Nacimiento / Río Condemios",
+   "long": "7,4km",
+   "munis": [
+    "Albendiego",
+    "Somolinos",
+    "Campisábalos"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Condemios",
+   "keys": [
+    "condemios"
+   ],
+   "lim": "Nacimiento, aguas arriba de la presa de Poyato / Río Bornova (y aguas vertientes)",
+   "long": "14,6km",
+   "munis": [
+    "Albendiego",
+    "Condemios de Arriba",
+    "Condemios de Abajo"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Balsadela Graverade Semillas",
+   "keys": [
+    "balsadela"
+   ],
+   "lim": "X: 491733, Y: 4545209",
+   "long": "",
+   "munis": [
+    "Semillas"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Balsa de la Calongía",
+   "keys": [
+    "balsa"
+   ],
+   "lim": "X: 492973, Y:4550337",
+   "long": "",
+   "munis": [
+    "Las Navas de Jadraque"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Charca Grande de las Eras",
+   "keys": [
+    "charca"
+   ],
+   "lim": "X: 493614, Y: 4553848",
+   "long": "",
+   "munis": [
+    "Bustares"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Balsa de incendios",
+   "keys": [
+    "balsa"
+   ],
+   "lim": "X: 496209, Y: 4554395",
+   "long": "",
+   "munis": [
+    "Bustares"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Balsa de Alto Rey",
+   "keys": [
+    "balsa"
+   ],
+   "lim": "X: 492593, Y: 4555243",
+   "long": "",
+   "munis": [
+    "Bustares"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Balsa de incendios",
+   "keys": [
+    "balsa"
+   ],
+   "lim": "X: 488292, Y: 4561411",
+   "long": "",
+   "munis": [
+    "Condemios de Arriba"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Aliendre",
+   "keys": [
+    "aliendre"
+   ],
+   "lim": "Nacimiento/Cruceconlacarretera CM-1001 Cogolludo-Atienza",
+   "long": "8,4km",
+   "munis": [
+    "Monasterio",
+    "Cogolludo"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Lillas",
+   "keys": [
+    "lillas"
+   ],
+   "lim": "Nacimiento / Arroyo de La Tonda",
+   "long": "9,5km",
+   "munis": [
+    "Cantalojas"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Zarza",
+   "keys": [
+    "zarza"
+   ],
+   "lim": "Nacimiento / Arroyo del Manzano",
+   "long": "8,5km",
+   "munis": [
+    "Cantalojas"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Sonsaz",
+   "keys": [
+    "sonsaz"
+   ],
+   "lim": "Nacimiento / Arroyo del Prado de la Venta",
+   "long": "10,2km",
+   "munis": [
+    "Cantalojas",
+    "Valverde de los Arroyos"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": true,
+   "rio": "Laguna de Tamajón",
+   "keys": [
+    "tamajon"
+   ],
+   "lim": "X: 479763, Y: 4538953",
+   "long": "",
+   "munis": [
+    "Tamajón"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Graveras de la Raña",
+   "keys": [
+    "graveras"
+   ],
+   "lim": "X: 477889, Y: 4534169",
+   "long": "",
+   "munis": [
+    "Retiendas"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Navajo ganadero",
+   "keys": [
+    "navajo"
+   ],
+   "lim": "X: 489415, Y: 4548210",
+   "long": "",
+   "munis": [
+    "Arroyo de Fraguas"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Tajuelo o de la Hoz",
+   "keys": [
+    "tajuelo"
+   ],
+   "lim": "Nacimiento / Río Tajo",
+   "long": "8,6km",
+   "munis": [
+    "Poveda de la Sierra",
+    "Taravilla"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Cabrillas",
+   "keys": [
+    "cabrillas"
+   ],
+   "lim": "Nacimiento / Arroyo de Checa",
+   "long": "12,7km",
+   "munis": [
+    "Checa",
+    "Orea"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Arroyo de Checa",
+   "keys": [
+    "checa"
+   ],
+   "lim": "Nacimiento / Río Cabrillas",
+   "long": "4km",
+   "munis": [
+    "Checa"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Ablanquejo",
+   "keys": [
+    "ablanquejo"
+   ],
+   "lim": "Nacimiento / Río Linares o Salado",
+   "long": "27,4km",
+   "munis": [
+    "Ablanque",
+    "Mazarete",
+    "Ciruelosdel Pinar",
+    "Huertahernando"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Linares o Salado",
+   "keys": [
+    "linares"
+   ],
+   "lim": "Nacimiento / Río Ablanquejo",
+   "long": "21,6km",
+   "munis": [
+    "Anguita",
+    "Ribade Saelices",
+    "Huertahernando"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Ompolveda",
+   "keys": [
+    "ompolveda"
+   ],
+   "lim": "Nacimiento /confluencia del arroyo de la Hozcon el arroyo de los Barrancos.",
+   "long": "6,4km",
+   "munis": [
+    "Escamilla",
+    "Peralveche"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Ompolveda",
+   "keys": [
+    "ompolveda"
+   ],
+   "lim": "Confluencia del arroyo de la Hoz con el arroyo de los Barrancos./confluenciaconelbarrancode Córcoles(excluido).Incluidastodaslasaguas vertientes a este tramo. (REFUGIO DE PESCA)",
+   "long": "7,3km",
+   "munis": [
+    "Escamilla",
+    "Pareja"
+   ],
+   "temporal": false,
+   "refugio": true
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Ompolveda",
+   "keys": [
+    "ompolveda"
+   ],
+   "lim": "Confluencia con el barranco de Córcoles / Embalse de Entrepeñas, con excepción de lo especificado para el control de poblaciones delcangrejo rojo en el Anexo III.1.d",
+   "long": "2,3km",
+   "munis": [
+    "Pareja"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Laguna de Taravilla",
+   "keys": [
+    "taravilla"
+   ],
+   "lim": "Toda la laguna",
+   "long": "1,8ha",
+   "munis": [
+    "Taravilla"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": true,
+   "rio": "Laguna de \"Los Navajos\"",
+   "keys": [
+    "navajos"
+   ],
+   "lim": "X:603608, Y:4499787",
+   "long": "1ha",
+   "munis": [
+    "Alcoroches"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": true,
+   "rio": "Laguna de Sacecorbo",
+   "keys": [
+    "sacecorbo"
+   ],
+   "lim": "X: 548300, Y:4520740",
+   "long": "0,1ha",
+   "munis": [
+    "Sacecorbo"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Arroyo Viejo",
+   "keys": [
+    "viejo"
+   ],
+   "lim": "Nacimiento/Arroyo del Saúco o de la Herrería, y aguas vertientes al mismo",
+   "long": "8,2km",
+   "munis": [
+    "Rillo de Gallo"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Bullones",
+   "keys": [
+    "bullones"
+   ],
+   "lim": "Puente Ctra.Fuembellida / Río Gallo",
+   "long": "12,4km",
+   "munis": [
+    "Corduente",
+    "Valhermoso",
+    "Tierzo",
+    "Fuembellina"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Arandilla",
+   "keys": [
+    "arandilla"
+   ],
+   "lim": "Nacimiento / Río Gallo",
+   "long": "22,7km",
+   "munis": [
+    "Cobeta",
+    "Zaorejas",
+    "Corduente Torremocha del Pinar"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Gallo",
+   "keys": [
+    "gallo"
+   ],
+   "lim": "Límite con la C. Autónoma de Aragón / Puente de la carreterade Prados Redondos(X:600999,Y: 4516620).",
+   "long": "49,5km",
+   "munis": [
+    "Adobes",
+    "Alustante",
+    "Morenilla",
+    "Prados Redondos",
+    "Tordellego"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Arroyo de la Vega",
+   "keys": [
+    "vega"
+   ],
+   "lim": "Cruceconcaminode La Vegaode San Sebastián/Límite entre los TTMM de El Recuenco y Alcantud",
+   "long": "5,9km",
+   "munis": [
+    "El Recuenco"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Arroyo de la Hoz",
+   "keys": [
+    "hoz"
+   ],
+   "lim": "Nacimiento / Salida provincia de Guadalajara",
+   "long": "6,6km",
+   "munis": [
+    "El Pobo de Dueñas"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "coto",
+   "sm": false,
+   "rio": "Henares",
+   "keys": [
+    "henares"
+   ],
+   "n": "Cerezo de Mohernando",
+   "periodo": "Del 1 de A al 30 de Sp",
+   "dias": "Todos",
+   "cebos": "",
+   "lim": "Presa antigua fábrica de harinas/ 3 km. aguas abajo de dicha presa",
+   "long": "3 km",
+   "obs": ""
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "coto",
+   "sm": false,
+   "rio": "Tajuña",
+   "keys": [
+    "tajuna"
+   ],
+   "n": "La Tajera",
+   "periodo": "Del 1 de A al 30 de Sp",
+   "dias": "De M a D",
+   "cebos": "Mosca artificial, cucharilla, maíz y masilla de origen vegetal, con anzuelo simple desprovisto de arponcillo",
+   "lim": "Línea de términos municipales de Las Inviernas con Moranchel. Lím. inf.: 4 km. aguas abajo de la línea de términos municipales de Las Inviernas con Moranchel.",
+   "long": "4 km",
+   "obs": ""
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "coto",
+   "sm": false,
+   "rio": "Tajuña",
+   "keys": [
+    "tajuna"
+   ],
+   "n": "Masegoso",
+   "periodo": "Del 1 de A al 30 de Sp",
+   "dias": "De M a D",
+   "cebos": "Mosca artificial, cucharilla, maíz y masilla de origen vegetal, con anzuelo simple desprovisto de arponcillo",
+   "lim": "500 m. aguas arriba del puente de Masegoso/ límite de T.m. de Masegoso y Valderrebollo",
+   "long": "2,4 km",
+   "obs": ""
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "coto",
+   "sm": false,
+   "rio": "Tajo",
+   "keys": [
+    "tajo"
+   ],
+   "n": "Puente de Trillo",
+   "periodo": "Del 1 de A al 30 de Sp",
+   "dias": "De M a D",
+   "cebos": "Mosca artificial, cucharilla, maíz y masilla de origen vegetal, con anzuelo simple desprovisto de arponcillo",
+   "lim": "1.000 m. aguas arriba del Puente Romano de Trillo/ 250 m. aguas abajo del Puente Romano de Trillo",
+   "long": "1,25 km",
+   "obs": ""
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "coto",
+   "sm": false,
+   "rio": "Cifuentes",
+   "keys": [
+    "cifuentes"
+   ],
+   "n": "Cifuentes",
+   "periodo": "Del 1 de A al 30 de Sp",
+   "dias": "De S a J",
+   "cebos": "Mosca artificial, cucharilla, maíz y masilla de origen vegetal, con anzuelo simple desprovisto de arponcillo",
+   "lim": "Población de Cifuentes/ 300 m. aguas abajo del puente existente en la",
+   "long": "5 km",
+   "obs": ""
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "coto",
+   "sm": true,
+   "rio": "Jarama",
+   "keys": [
+    "jarama"
+   ],
+   "n": "Montes Claros",
+   "periodo": "1 de My a 31 Jl",
+   "dias": "Todos",
+   "cebos": "Mosca artificial",
+   "lim": "Confluencia con elarroyo de las Huelgas/Caminode Colmenardela Sierraa Matallana",
+   "long": "5,7 km",
+   "obs": ""
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "coto",
+   "sm": true,
+   "rio": "Dulce",
+   "keys": [
+    "dulce"
+   ],
+   "n": "Aragosa",
+   "periodo": "1 de A a 31 Jl",
+   "dias": "Todos",
+   "cebos": "Mosca artificial",
+   "lim": "Puente de la Cabrera/ puente de la carretera de Sigüenza",
+   "long": "9,5 km",
+   "obs": ""
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "coto",
+   "sm": true,
+   "rio": "Tajo",
+   "keys": [
+    "tajo"
+   ],
+   "n": "Peralejos inferior",
+   "periodo": "1 de My a 30 Sp",
+   "dias": "Todos",
+   "cebos": "Moscaartificialo cucharilla",
+   "lim": "Puente Martinete sobre el río Tajo, en la carretera de Molina a Peralejos/ lugar denominado Heredadde Pedro Benito,1 km. aguas abajo de la línea de términosmunicipalesde Peralejos y Taravilla",
+   "long": "6,3 km",
+   "obs": ""
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "coto",
+   "sm": true,
+   "rio": "Tajo",
+   "keys": [
+    "tajo"
+   ],
+   "n": "Peralejos superior",
+   "periodo": "1 de My a 30 Sp",
+   "dias": "Todos",
+   "cebos": "Mosca artificial",
+   "lim": "2 km. aguas arriba del puente de Martinetesobreel Tajo/ Puente del Martinete sobre el Tajo",
+   "long": "2 km",
+   "obs": ""
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "coto",
+   "sm": true,
+   "rio": "Tajo",
+   "keys": [
+    "tajo"
+   ],
+   "n": "Poveda de la Sierra",
+   "periodo": "1 de A a 30 Sp",
+   "dias": "Todos",
+   "cebos": "Moscaartificialo cucharilla",
+   "lim": "Presade la central eléctrica de Poveda/ confluencia con el río Tajuelo (o de la Hoz)",
+   "long": "5,9 km",
+   "obs": ""
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "coto",
+   "sm": true,
+   "rio": "Cabrillas",
+   "keys": [
+    "cabrillas"
+   ],
+   "n": "Taravilla",
+   "periodo": "1 de A a 31 Jl",
+   "dias": "Todos",
+   "cebos": "Moscaartificialo cucharilla",
+   "lim": "Puente de la pista forestal a la lagunade Taravilla/ confluencia con el río Tajo",
+   "long": "10,9 km",
+   "obs": ""
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "coto",
+   "sm": true,
+   "rio": "Gallo",
+   "keys": [
+    "gallo"
+   ],
+   "n": "Ventosa",
+   "periodo": "1 de A a 30 Sp",
+   "dias": "Todos",
+   "cebos": "Moscaartificialo cucharilla",
+   "lim": "Ermita de Ntra. Sra. de la Hoz/ confluencia con el río Bullones en su margen izquierda",
+   "long": "6 km",
+   "obs": ""
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "coto",
+   "sm": true,
+   "rio": "Lozoya",
+   "keys": [
+    "lozoya"
+   ],
+   "n": "Patones I",
+   "periodo": "",
+   "dias": "",
+   "cebos": "",
+   "lim": "Presa de la Parra/ Confluencia con el Barranco de Reduvia",
+   "long": "6 km",
+   "obs": ""
+  },
+  {
+   "prov": "Guadalajara",
+   "t": "coto",
+   "sm": true,
+   "rio": "Lozoya",
+   "keys": [
+    "lozoya"
+   ],
+   "n": "Patones II",
+   "periodo": "",
+   "dias": "",
+   "cebos": "",
+   "lim": "Presa del Pontón de la Oliva/ Confluencia con el río Jarama",
+   "long": "6 km",
+   "obs": ""
+  },
+  {
+   "prov": "Toledo",
+   "t": "vedado",
+   "parcial": true,
+   "rio": "Embalse de Cazalegas (entre el 1 de junio y el 30 de septiembre, ambos inclusive)",
+   "keys": [
+    "cazalegas"
+   ],
+   "lim": "1km en la orilla sur a 300m aproximadamente de la presa, entre coordenadas (X:354620, Y:4430460) y (X:355517, Y:4430773)",
+   "long": "1,0km",
+   "munis": [
+    "Cazalegas"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Toledo",
+   "t": "vedado",
+   "parcial": true,
+   "rio": "Embalse de Cazalegas",
+   "keys": [
+    "cazalegas"
+   ],
+   "lim": "3500m junto al vivero forestal de la CH Tajo, entre coordenadas (X:355517, Y:4430773) y (X:357281, Y:4432286)",
+   "long": "3,5km",
+   "munis": [
+    "Cazalegas"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Toledo",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Embalse de Castrejón",
+   "keys": [
+    "castrejon"
+   ],
+   "lim": "Embalse incluido tramo embalsado de arroyo Alcubillete, excepto tramo de margen derecha entre derivación del canal y 600 m aguas arriba de dicha derivación",
+   "long": "25,9km",
+   "munis": [
+    "Burujón",
+    "Polán",
+    "La Puebla de Montalbán"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Toledo",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Tajo (margen derecha)",
+   "keys": [
+    "tajo"
+   ],
+   "lim": "Casa del Diamantista /Torre del Hierro",
+   "long": "0,1km",
+   "munis": [
+    "Toledo"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Toledo",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Torcón",
+   "keys": [
+    "torcon"
+   ],
+   "lim": "Nacimiento / Embalse del Torcón",
+   "long": "14km",
+   "munis": [
+    "Menasalbas"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Toledo",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Arroyo del Chorro",
+   "keys": [
+    "chorro"
+   ],
+   "lim": "Nacimiento / Río Pusa (REFUGIO DE PESCA)",
+   "long": "13,1km",
+   "munis": [
+    "Los Navalucillos"
+   ],
+   "temporal": false,
+   "refugio": true
+  },
+  {
+   "prov": "Toledo",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Pusa",
+   "keys": [
+    "pusa"
+   ],
+   "lim": "Arroyo del Chorro / Embalse de Los Navalucillos",
+   "long": "1,5km",
+   "munis": [
+    "Los Navalucillos"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Toledo",
+   "t": "vedado",
+   "parcial": true,
+   "rio": "Embalse de Finisterre",
+   "keys": [
+    "finisterre"
+   ],
+   "lim": "1600 m del margen izquierdo en el paraje de La Isla, entre los puntos: Punto 1 (X:442004, Y:4387328) y Punto 2 (X:442598, Y:4387698)",
+   "long": "1,6km",
+   "munis": [
+    "Mora"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Toledo",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Río Estena",
+   "keys": [
+    "estena"
+   ],
+   "lim": "PN Cabañeros. Nacimiento / Salida de laprovincia",
+   "long": "35,9km",
+   "munis": [
+    "Horcajo de los Montes",
+    "Navas de Estena"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Toledo",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Arroyo del Lanchero o Linchero",
+   "keys": [
+    "lanchero"
+   ],
+   "lim": "Nacimiento / Río Estenilla",
+   "long": "14,5km",
+   "munis": [
+    "Anchuras",
+    "Robledo del Mazo"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Toledo",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Laguna Chica de Villafranca de los Caballeros",
+   "keys": [
+    "chica"
+   ],
+   "lim": "Toda la masa de agua",
+   "long": "40ha",
+   "munis": [
+    "Villafranca delos Caballeros"
+   ],
+   "temporal": false,
+   "refugio": false
+  },
+  {
+   "prov": "Toledo",
+   "t": "vedado",
+   "parcial": false,
+   "rio": "Laguna Grande de Villafranca de los Caballeros",
+   "keys": [
+    "grande"
+   ],
+   "lim": "Toda la laguna excepto tres puestos de pesca habilitados y zonas de playa entre aula de la naturaleza y puesto de pesca de orilla orientalque no se podrán pescar en la época de bañodel15 de junioal15 de septiembre(ambos inclusive).",
+   "long": "3,7km",
+   "munis": [
+    "Villafranca de los Caballeros"
+   ],
+   "temporal": false,
+   "refugio": false
+  }
+ ]
+}

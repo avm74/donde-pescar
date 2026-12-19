@@ -54,8 +54,9 @@ for f in ["zonas_controladas", "reservas", "invasoras_anexo3"]:
 for p in sorted(os.listdir("web/data/normas")) if os.path.isdir("web/data/normas") else []:
     prev = old(f"web/data/normas/{p}")
     cur = new(f"web/data/normas/{p}")
-    check(f"normas {p}", len(cur["features"]), len(prev["features"]) if prev else None, 0.9)
-    if not cur["features"]:
+    size = lambda d: len(d["features"]) + len(d.get("tramos", [])) + len(d.get("cotos", []))
+    check(f"normas {p}", size(cur), size(prev) if prev else None, 0.9)
+    if not size(cur):
         errors.append(f"normas {p} vacía")
 
 if errors:
