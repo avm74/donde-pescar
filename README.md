@@ -13,7 +13,7 @@ donde digas (o hasta cualquier punto que pulses en el mapa).
   y la cercanía (10 km) a esos municipios, y lo marca como aproximado («Posible vedado», «Sin vedado conocido»).
 
 En el resto de comunidades la app enlaza a su normativa oficial (`web/regions.js`).
-Siguiente con detalle: Castilla y León.
+- Castilla y León: `web/normas.js` y la capa oficial de tramos de la IDECyL con fechas, días, cupos y cebos de cada tramo (`scripts/normas.py` -> `web/data/normas/cyl.geojson`), más las aguas delimitadas de carpa y black bass.
 
 ## Uso
 
@@ -51,6 +51,9 @@ Las descargas se guardan en `cache/`: borra la carpeta para forzar datos nuevos.
 | Tallas, cupos y especies de Extremadura | Orden de 7-11-2022 y Resolución de 14-1-2025 (DOE 18), a mano en `web/normas.js` | a mano |
 | Vedados, sin muerte y cotos de Castilla-La Mancha | Orden 20/2026 (DOCM 12-2-2026), anexo II, sacados del PDF con `scripts/pdf/extract_clm.py` -> `scripts/data/clm_tramos.json` | con cada orden nueva |
 | Tallas, cupos y aguas de exóticas de Castilla-La Mancha | Orden 20/2026, anexos I y III y artículo 7, a mano en `web/normas.js` | a mano |
+| Tramos de Castilla y León (libres, sin muerte, refugios, cotos, régimen especial, escenarios deportivo-sociales) con sus fechas, días, cupos y cebos | IDECyL, WFS `pesca:pesca_cyl_tramos_v` | al generar |
+| Aguas de carpa y black bass de Castilla y León (Orden FYM/339/2019) | IDECyL, WFS `pesca:pesca_cyl_espec_v_carpa` y `_bbass` | al generar |
+| Especies, tallas y cupos generales de Castilla y León | Orden MAV/1570/2024 (BOCYL 31-12-2024), a mano en `web/normas.js` | a mano |
 | Municipios de los tramos | Nominatim, caché en `scripts/data/municipios.json` | al generar |
 | Enlaces a la normativa de cada comunidad | páginas oficiales, revisadas a mano (`web/regions.js`) | a mano |
 | Nombre del río/embalse de cada zona | OpenStreetMap (Overpass) | al generar |

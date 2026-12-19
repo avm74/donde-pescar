@@ -284,7 +284,87 @@ def castilla_la_mancha():
     return {"type": "FeatureCollection", "fuente": src["fuente"], "features": [], "tramos": tramos, "cotos": cotos}
 
 
-REGIONS = {"mad": madrid, "ext": extremadura, "clm": castilla_la_mancha}
+
+# ---------- Castilla y León (Orden MAV/1570/2024 y planes de pesca: capas oficiales de la IDECyL) ----------
+CYL_WFS = "https://idecyl.jcyl.es/geoserver/ows"
+CYL_T = {"AAL": None, "AAL_E": None, "REFUG": "vedado", "COTOP": "coto", "EDS": "eds", "AREC": "arec", "ARE": "are", "APP": "priv"}
+MES = {m: i for i, m in enumerate("enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split())}
+CYL_TOL = 0.0005  # unos 50 m: la capa trae casi un millón de vértices
+
+
+def cyl_wfs(layer, sort):
+    q = urllib.parse.urlencode({"service": "WFS", "version": "2.0.0", "request": "GetFeature", "typeNames": "pesca:" + layer,
+                                "outputFormat": "application/json", "srsName": "CRS:84", "sortBy": sort})
+    return fetch_json(CYL_WFS + "?" + q)["features"]
+
+
+def cyl_simplify(c):
+    if isinstance(c[0][0], list):
+        return [cyl_simplify(x) for x in c]
+    return [[round(q[0], 4), round(q[1], 4)] for q in dp([q[:2] for q in c], CYL_TOL)]
+
+
+def mes_of(txt):
+    m = re.search(r"de (\w+)$", (txt or "").strip())
+    return MES.get(m.group(1).lower()) if m else None
+
+
+def nv(v):
+    v = " ".join(str(v if v is not None else "").split())
+    return "" if v in ("None", "0", "0.0", "Sin dato") else v
+
+
+def castilla_y_leon():
+    feats, otras, counts = [], [], {}
+    for f in cyl_wfs("pesca_cyl_tramos_v", "fid"):
+        g, p = f.get("geometry"), f["properties"]
+        if not g:
+            continue
+        mod = p.get("modalidad") or ""
+        t = CYL_T.get(p.get("carfo"), None)
+        if t is None:  # aguas de acceso libre
+            t = "cys" if mod == "Sin Muerte" else "libre"
+        counts[t] = counts.get(t, 0) + 1
+        per = [(p.get("per1_pec_i"), p.get("per1_pec_f")), (p.get("per2_pec_i"), p.get("per2_pec_f"))]
+        per = [(a, b) for a, b in per if nv(a) and nv(b)]
+        mm = [[mes_of(a), mes_of(b)] for a, b in per]
+        if not mm or mm == [[0, 11]] or any(None in x for x in mm):
+            mm = None
+        def tx(v):  # textos largos repetidos: van una vez en fc.otras y cada tramo guarda su número
+            v = nv(v)
+            if not v:
+                return None
+            if v not in otras:
+                otras.append(v)
+            return otras.index(v)
+        props = {"t": t, "n": " ".join(str(p.get("etiqueta") or p.get("nombr_tram") or "").split()), "cod": p.get("codigo") or "",
+                 "d": " → ".join(x for x in (nv(p.get("lim_superi")), nv(p.get("lim_inferi"))) if x),
+                 "rio": nv(p.get("rio_mas_a")), "tru": p.get("truchera") == "Aguas trucheras", "mod": mod,
+                 "per": " y ".join(f"{a} – {b}" for a, b in per), "mm": mm,
+                 "dsm": nv(p.get("dp1_pec_sm")), "dcm": nv(p.get("dp1_pec_cm")),
+                 "trc": f"Mín. {p['truch_cm']} cm · {p['truch_cup_']} al día" if nv(p.get("truch_cup_")) else "",
+                 "canas": p.get("n_canas") or 0,
+                 "csm": tx(p.get("cebos_sm")), "cpe": tx(p.get("cys_dcm_pe")), "cpr": tx(p.get("cys_dcm_pr")),
+                 "o": tx(p.get("otras_limi")), "flota": p.get("apar_flota") == "Permitido"}
+        if mm is None:
+            props.pop("mm")
+        feats.append({"type": "Feature", "geometry": {"type": g["type"], "coordinates": cyl_simplify(g["coordinates"])},
+                      "properties": {k: v for k, v in props.items() if not (v is None or v == "" or v is False)}})
+    # aguas donde la carpa y el black bass se pueden pescar en todas sus modalidades (Orden FYM/339/2019)
+    exo = []
+    for layer, sp in (("pesca_cyl_espec_v_carpa", "carpa"), ("pesca_cyl_espec_v_bbass", "black-bass")):
+        fs = cyl_wfs(layer, "zona")
+        counts[sp] = len(fs)
+        for f in fs:
+            if f.get("geometry"):
+                exo.append({"type": "Feature", "geometry": {"type": f["geometry"]["type"], "coordinates": cyl_simplify(f["geometry"]["coordinates"])},
+                            "properties": {"t": "exo", "sp": sp, "n": f["properties"].get("zona") or "", "prov": f["properties"].get("provincia") or ""}})
+    print("  Castilla y León:", ", ".join(f"{k} {v}" for k, v in counts.items()))
+    return {"type": "FeatureCollection", "fuente": "IDECyL (Junta de Castilla y León) · Orden MAV/1570/2024 y planes de pesca",
+            "otras": otras, "features": feats, "exo": exo}
+
+
+REGIONS = {"mad": madrid, "ext": extremadura, "clm": castilla_la_mancha, "cyl": castilla_y_leon}
 
 
 def main(only=None):

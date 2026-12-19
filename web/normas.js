@@ -157,3 +157,41 @@ NORMAS.clm = {
   otras: { regla: "prohibida", regimen: "No pescable aquí",
     notas: ["No está entre las especies que se pueden pescar en Castilla-La Mancha (anexo I de la orden)."] },
 };
+
+// ---------- Castilla y León ----------
+// Orden MAV/1570/2024 (normas reguladoras, en vigor desde 2025) y la capa oficial de tramos de la IDECyL,
+// que trae para cada tramo su categoría, fechas, días, cupos de trucha y cebos.
+// cero: meses (0 = enero) con cupo cero; julio cuenta entero aunque el cupo vuelva el día 16
+const CIPR_CYL = (talla) => ({ regla: "talla", regimen: `Mín. ${talla} cm · 2 al día`, cero: [4, 6],
+  notas: ["Del 1 de mayo al 15 de julio, cupo cero: solo sin muerte.", "En cotos, escenarios deportivo-sociales y aguas en régimen especial, según su plan de pesca."] });
+const EXOTICA_CYL = (extra) => ({ regla: "exotica", regimen: "Sin talla ni cupo",
+  notas: ["Especie exótica invasora: sin talla ni cupo, y no se puede devolver al agua.", ...(extra || [])] });
+const CARPA_CYL = { ...EXOTICA_CYL(["Excepción: en las aguas delimitadas por la Orden FYM/339/2019 (sobre todo embalses y los grandes ríos de la meseta) se pesca en todas sus modalidades, también devolviéndola."]), geo: true };
+NORMAS.cyl = {
+  fuente: "Capa oficial de tramos de pesca de la IDECyL y Orden MAV/1570/2024 de normas reguladoras de la pesca",
+  permisos: "https://www.pescacastillayleon.es/",
+  capa: true,
+  reglas: [
+    "Aguas no trucheras de acceso libre: se pesca todo el año.",
+    "Aguas trucheras de acceso libre: del último sábado de marzo (tercer sábado en Ávila, Salamanca, Segovia y Valladolid) al 31 de julio, con excepciones por tramo.",
+    "Trucha común: sin muerte en todas las aguas de acceso libre. Solo se puede sacar en cotos y aguas en régimen especial, los días con muerte.",
+    "Barbos, bogas, bordallo, cacho y madrilla: cupo cero del 1 de mayo al 15 de julio.",
+    "Las especies exóticas invasoras no se devuelven al agua, salvo la carpa y el black bass en sus aguas delimitadas.",
+    "Refugios de pesca: vedados todo el año.",
+    "En cotos necesitas permiso; en escenarios deportivo-sociales y en régimen especial controlado, pase de control.",
+    "Cada tramo tiene sus fechas, días, cupos y cebos: los ves en «Normas del tramo».",
+  ],
+  especies: {
+    "barbo-comun": CIPR_CYL(24), "barbo-ebro": CIPR_CYL(24), "barbo-colirrojo": CIPR_CYL(24),
+    "boga": CIPR_CYL(18),
+    "tenca": { regla: "talla", regimen: "Mín. 25 cm · 2 al día", notas: ["En cotos y aguas en régimen especial, según su plan de pesca."] },
+    "trucha-comun": { regla: "sin-muerte", regimen: "Sin muerte",
+      notas: ["Cupo cero en las aguas de acceso libre. En cotos y aguas en régimen especial, los días con muerte, la talla y el cupo de cada tramo."] },
+    "carpa": CARPA_CYL,
+    "black-bass": CARPA_CYL,
+    "lucio": EXOTICA_CYL(), "lucioperca": EXOTICA_CYL(), "perca": EXOTICA_CYL(), "siluro": EXOTICA_CYL(),
+    "trucha-arcoiris": EXOTICA_CYL(["En los cotos con sueltas, según su plan de pesca."]),
+  },
+  otras: { regla: "prohibida", regimen: "No pescable aquí",
+    notas: ["No está entre las especies pescables de Castilla y León (artículo 1 de la Orden MAV/1570/2024)."] },
+};

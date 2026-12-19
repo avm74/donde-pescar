@@ -42,8 +42,15 @@ const N_STYLE = {
   vedado: { color: "#d62839", weight: 4, opacity: 0.85, dashArray: "6 6" },
   vedadoArea: { color: "#d62839", weight: 1, opacity: 0.6, fillColor: "#d62839", fillOpacity: 0.08 }, // cuencas enteras vedadas
   truchera: { color: "#2f6fd6", weight: 2.5, opacity: 0.8, dashArray: "4 6", fill: false, interactive: false },
+  // Castilla y León: todas sus aguas reguladas van trazadas, también las libres
+  libre: { color: "#17a34a", weight: 4, opacity: 0.75 },
+  are: { color: "#17a34a", weight: 6, opacity: 0.9 },
+  arec: { color: "#ff7a1a", weight: 5, opacity: 0.9, dashArray: "2 8" },
+  eds: { color: "#ff7a1a", weight: 5, opacity: 0.9, dashArray: "2 8" },
+  priv: { color: "#8a8f98", weight: 5, opacity: 0.9, dashArray: "2 6" },
 };
-const N_LABEL = { coto: "Coto", control: "Pesca controlada", exp: "Pesca experimental", cys: "Libre sin muerte", vedado: "Vedado", truchera: "Zona truchera" };
+const N_LABEL = { coto: "Coto", control: "Pesca controlada", exp: "Pesca experimental", cys: "Libre sin muerte", vedado: "Vedado", truchera: "Zona truchera",
+  libre: "Pesca libre", are: "Régimen especial", arec: "Régimen especial controlado", eds: "Escenario deportivo-social", priv: "Aguas privadas" };
 const lyrZones = L.layerGroup().addTo(map);
 const lyrMe = L.layerGroup().addTo(map);
 const lyrRoute = L.layerGroup().addTo(map);
@@ -101,14 +108,16 @@ function tramoAt(lat, lon) {
 const coarse = (z) => [z.lat, z.lon].every((v) => Math.abs(v * 100 - Math.round(v * 100)) < 1e-6);
 // tramo de la normativa de otra comunidad: el trazado más cercano (a menos de 350 m, o 2,5 km si la ubicación
 // es aproximada) o el área en la que cae
-function normAt(r, lat, lon, tol = 0.35) {
+function normAt(r, lat, lon, tol = 0.35, z = null) {
   const fc = state.data.norm[r];
   if (!fc) return null;
-  let line = null, bd = tol;
+  let line = null, bd = tol, named = null, bn = tol * 1.5;
+  // si hay varios tramos cerca, gana el que se llama como el agua de la zona (el embalse y no el arroyo que le llega)
+  const key = z ? [...words(z.water || "")].filter((w) => w.length > 3 && !["embalse", "laguna", "arroyo", "garganta", "rivera"].includes(w)).at(-1) : null;
   const polys = [];
   for (const f of fc.features) {
     const b = f.bbox, g = f.geometry;
-    const m = tol / 80;
+    const m = tol / 50;
     if (lon < b[0] - m || lon > b[2] + m || lat < b[1] - m || lat > b[3] + m) continue;
     if (g.type.endsWith("LineString")) {
       for (const cs of linesOf(g)) {
@@ -116,12 +125,14 @@ function normAt(r, lat, lon, tol = 0.35) {
         const closed = cs.length > 3 && km(cs[0][1], cs[0][0], cs.at(-1)[1], cs.at(-1)[0]) < 0.03;
         const d = closed && inRing([lon, lat], cs) ? 0 : distLine(lat, lon, cs);
         if (d < bd) { bd = d; line = f.properties; }
+        if (key && d < bn && words(`${f.properties.n} ${f.properties.rio || ""}`).has(key)) { bn = d; named = f.properties; }
       }
     } else if (inGeom([lon, lat], g)) polys.push(f.properties);
   }
   const tru = polys.some((p) => p.t === "truchera");
   const pick = (t) => polys.find((p) => p.t === t);
-  return { ...(line || pick("vedado") || pick("cys") || pick("truchera") || { t: "libre" }), tru };
+  line = named || line;
+  return { ...(line || pick("vedado") || pick("cys") || pick("truchera") || { t: "libre", none: true }), tru };
 }
 // Normativa sin trazado (Extremadura, Castilla-La Mancha): la orden da el río y los municipios de cada tramo.
 // Una zona cae en un tramo si su agua se llama igual y está a menos de 10 km de alguno de esos municipios.
@@ -145,6 +156,8 @@ function textNorm(r, z) {
 // en general del 2.º domingo de marzo al 3.er domingo de julio; los embalses sin muerte, hasta el 12 de octubre.
 // null: depende del tramo (cotos, con sus propias fechas)
 function openIn(n, m) {
+  if (n?.mm) return n.mm.some(([a, b]) => m >= a && m <= b);
+  if (n?.per) return true; // con periodo oficial, pero todo el año
   if (n?.meses) return m >= n.meses[0] && m <= n.meses[1];
   if (!n?.tru || n.t === "vedado" || n.t === "truchera") return true;
   if (n.t === "coto") return null;
@@ -203,7 +216,7 @@ async function loadNorm(r) {
   for (const f of fc.features) f.bbox = geomBox(f.geometry);
   state.data.norm[r] = fc;
   // las áreas grandes debajo, los tramos encima
-  const order = ["truchera", "vedado", "cys", "control", "exp", "coto"];
+  const order = ["truchera", "libre", "vedado", "cys", "are", "control", "exp", "arec", "eds", "priv", "coto"];
   const feats = [...fc.features].sort((a, b) => (a.geometry.type.endsWith("Polygon") ? 0 : 1) - (b.geometry.type.endsWith("Polygon") ? 0 : 1) || order.indexOf(a.properties.t) - order.indexOf(b.properties.t));
   L.geoJSON({ type: "FeatureCollection", features: feats }, {
     style: (f) => N_STYLE[f.properties.t === "vedado" && f.geometry.type.endsWith("Polygon") ? "vedadoArea" : f.properties.t],
@@ -212,7 +225,7 @@ async function loadNorm(r) {
   }).eachLayer((l) => {
     const p = l.feature.properties;
     if (p.t !== "truchera") l.bindTooltip(`<b>${N_LABEL[p.t]}</b> · ${esc(p.n)}<br><span class="tt">${esc(regName(r))}: trazado oficial</span>`, { sticky: true });
-    (["coto", "control", "exp"].includes(p.t) ? lyrZpc : lyrTramos).addLayer(l);
+    (["coto", "control", "exp", "arec", "eds", "priv"].includes(p.t) ? lyrZpc : lyrTramos).addLayer(l);
   });
   legendNorm();
 }
@@ -259,6 +272,22 @@ function exoticaOk(z, ru) {
   const a = ru.area[z.comarca] || ru.area["*"];
   return a ? inArea(z, a) : false;
 }
+// Castilla y León: ¿está la zona en las aguas delimitadas para esta exótica (fc.exo)? Devuelve el nombre del agua o null
+function exoGeo(z, id) {
+  const fc = state.data.norm[z.r];
+  if (!fc?.exo) return null;
+  const tol = coarse(z) ? 2.5 : 0.5;
+  for (const f of fc.exo) {
+    if (f.properties.sp !== id) continue;
+    f.bbox ||= geomBox(f.geometry);
+    const b = f.bbox, m = tol / 50;
+    if (z.lon < b[0] - m || z.lon > b[2] + m || z.lat < b[1] - m || z.lat > b[3] + m) continue;
+    // con el mismo nombre que el agua de la zona, se admite algo más de distancia (ubicaciones aproximadas)
+    const t = words(z.water || "").has([...words(f.properties.n)].at(-1)) ? tol * 1.5 : tol;
+    if (linesOf(f.geometry).some((cs) => distLine(z.lat, z.lon, cs) < t)) return f.properties.n;
+  }
+  return null;
+}
 function areaTxt(z, ru) {
   const a = ru.area[z.comarca] || ru.area["*"];
   return !a ? "ninguna en esta provincia" : a.todo ? "todas las aguas" : a.aguas ? a.aguas.join(", ") : "los embalses";
@@ -274,8 +303,10 @@ function zoneRules(z, sp) {
   const d = state.data, out = { zpc: [], zpcNear: [], res: [], inv: null, invNear: null, tramos: [], tramo: null, norm: null, rule: ruleOf(sp, z.r) };
   if (z.r !== "cv") { // otras comunidades: su capa de normativa, si la hay
     out.rule = ruleOf(sp, z.r, z);
-    out.norm = state.data.norm[z.r]?.tramos ? textNorm(z.r, z) : normAt(z.r, z.lat, z.lon, coarse(z) ? 2.5 : 0.35);
+    out.norm = state.data.norm[z.r]?.tramos ? textNorm(z.r, z) : normAt(z.r, z.lat, z.lon, coarse(z) ? 2.5 : 0.35, z);
     out.exo = exoticaOk(z, out.rule);
+    if (out.norm?.none && z.r === "cyl") out.norm = { ...out.norm, quiet: true }; // fuera de los tramos trazados: sin etiqueta
+    if (out.rule?.geo) out.geo = exoGeo(z, sp.id);
     return out;
   }
   out.zpc = hit(d.zpc, z.lat, z.lon).map((f) => f.properties);
@@ -300,7 +331,8 @@ function zoneRules(z, sp) {
 }
 
 const N_BADGE = { libre: ["free", "Pesca libre"], cys: ["free", "Libre sin muerte"], vedado: ["bad", "Vedado"], coto: ["zpc", "Coto: pide permiso"],
-  control: ["zpc", "Pesca controlada"], exp: ["zpc", "Pesca experimental"], truchera: ["warn", "Zona truchera"] };
+  control: ["zpc", "Pesca controlada"], exp: ["zpc", "Pesca experimental"], truchera: ["warn", "Zona truchera"],
+  are: ["free", "Régimen especial"], arec: ["zpc", "Régimen especial"], eds: ["zpc", "Escenario deportivo"], priv: ["zpc", "Aguas privadas"] };
 // Etiquetas de una zona en la lista: el tipo de agua (libre o vedado) y la situación de la especie
 // tramos sin trazado oficial: la etiqueta dice que es aproximado
 const badgeOf = (n) => !n.aprox ? N_BADGE[n.t] : n.t === "vedado" ? (n.parcial ? ["warn", "Vedado en parte"] : n.meses ? ["warn", "Vedado temporal"] : ["bad", "Posible vedado"])
@@ -308,7 +340,7 @@ const badgeOf = (n) => !n.aprox ? N_BADGE[n.t] : n.t === "vedado" ? (n.parcial ?
 function listBadges(r) {
   if (r.res.length) return `<span class="zb"><span class="b bad">Prohibido: reserva</span></span>`;
   const b = [];
-  if (r.norm) {
+  if (r.norm && !r.norm.quiet) {
     const [cls, t] = badgeOf(r.norm);
     b.push(`<span class="b ${cls}">${t}</span>`);
     if (openIn(r.norm, state.month) === false) b.push(`<span class="b warn">Cerrado en ${MESES_L[state.month]}</span>`);
@@ -323,6 +355,16 @@ function listBadges(r) {
   if (r.zpc.length) b.push(`<span class="b zpc">Coto: pide permiso</span>`);
   else if (r.zpcNear.length && !r.tramo) b.push(`<span class="b zpc soft">Coto cerca</span>`);
   return b.length ? `<span class="zb">${b.join("")}</span>` : "";
+}
+
+// Castilla y León: lo que dice la capa oficial de cada tramo
+function tramoCyl(n, nr) {
+  if (!n.per) return "";
+  const tx = (i) => (i == null ? "" : nr?.txt?.[i] || state.data.norm.cyl?.otras?.[i] || "");
+  const row = (k, v) => (v ? `<li><b>${k}:</b> ${esc(v)}</li>` : "");
+  return `<ul class="plain small">${row("Se pesca", n.per)}${row("Modalidad", n.mod)}${row("Días sin muerte", n.dsm)}${row("Días con muerte", n.dcm)}
+    ${row("Trucha común", n.trc || "sin muerte")}${row("Cañas", n.canas ? `${n.canas} por pescador` : "")}${row("Agua", n.tru ? "truchera" : "no truchera")}
+    ${row("Cebos sin muerte", tx(n.csm))}${row("Cebos días con muerte", tx(n.cpe))}${row("Prohibidos", tx(n.cpr))}${row("Además", tx(n.o))}${n.flota ? row("Pato o barca", "permitido") : ""}</ul>`;
 }
 
 // ---------- vistas ----------
@@ -456,9 +498,10 @@ function speciesHere(z, r) {
     if (ru.regla === "prohibida") { no.push([s, ru.motivo || (ru.regimen === "Prohibido pescarlo" ? "protegida" : "no es especie de pesca aquí")]); continue; }
     if (ru.regla === "exotica") {
       if (exoticaOk(z, ru) === false) { no.push([s, "fuera de sus aguas"]); continue; }
+      if (ru.geo && exoGeo(z, s.id)) { ok.push([s, "se puede devolver", "ok"]); continue; }
       ok.push([s, "sin cupo · no devolver", ""]); continue;
     }
-    if (["cys", "control", "exp"].includes(r.norm?.t)) { ok.push([s, "sin muerte", ""]); continue; }
+    if (["cys", "control", "exp"].includes(r.norm?.t) || r.norm?.mod === "Sin Muerte") { ok.push([s, "sin muerte", ""]); continue; }
     if (ru.regla === "prohibida") { no.push([s, "prohibida aquí"]); continue; }
     if (ru.regla === "invasora") {
       const ri = zoneRules(z, s);
@@ -467,6 +510,7 @@ function speciesHere(z, r) {
       else no.push([s, "fuera de su área"]);
       continue;
     }
+    if (ru.cero && state.month >= ru.cero[0] && state.month <= ru.cero[1]) { ok.push([s, "sin muerte hasta el 15 de julio", ""]); continue; }
     ok.push([s, ru.regla === "sin-muerte" ? "sin muerte" : ru.regimen.toLowerCase(), ""]);
   }
   return { ok, no, plain: !regOf(z.r)?.detalle };
@@ -499,6 +543,17 @@ function openZone(z) {
     vedado: `<p class="st ${n.parcial || n.meses ? "warn" : "bad"}">${n.parcial ? "Vedado en parte" : n.meses ? "Vedado temporal" : "Posible vedado"}: ${esc(n.n)}, ${esc(n.d)}. ${esc(n.nota || "")}${aprox}</p>`,
     coto: `<p class="st zpc">Coto «${esc(n.n)}» en esta agua, cerca de aquí: necesitas permiso.${permiso}</p>`,
   }[n.t]);
+  else if (n && z.r === "cyl") status.push({
+    libre: () => n.none ? `<p class="st info">Ningún tramo de la capa oficial pasa por aquí: se aplican las normas generales de las aguas libres. Respeta la señalización.</p>`
+      : `<p class="st free">Pesca libre: ${esc(n.n.replace(/^AAL(_E)?-/, ""))}${n.mod === "Mixto" ? "" : ` · ${esc(n.mod.toLowerCase())}`}.</p>`,
+    cys: () => `<p class="st free">Libre sin muerte: ${esc(n.n.replace(/^AAL(_E)?-/, ""))}. Devuelve al agua las especies autóctonas.</p>`,
+    vedado: () => `<p class="st bad">Refugio de pesca (vedado): ${esc(n.n.replace(/^REFUGIO-/, ""))}.</p>`,
+    coto: () => `<p class="st zpc">Coto «${esc(n.n.replace(/^COTO-/, ""))}»: necesitas permiso.${permiso}</p>`,
+    are: () => `<p class="st free">Régimen especial «${esc(n.n.replace(/^ARE-/, ""))}»: acceso libre${n.mod === "Sin Muerte" ? ", sin muerte" : ""}, con sus propias normas.</p>`,
+    arec: () => `<p class="st zpc">Régimen especial controlado «${esc(n.n.replace(/^AREC-/, ""))}»: los días con muerte necesitas pase de control.${permiso}</p>`,
+    eds: () => `<p class="st zpc">Escenario deportivo-social «${esc(n.n.replace(/^EDS-/, ""))}»: necesitas pase de control.${permiso}</p>`,
+    priv: () => `<p class="st zpc">Aguas de pesca privadas: necesitas permiso del titular.</p>`,
+  }[n.t]?.());
   else if (n) status.push({
     libre: `<p class="st free">Pesca libre: aquí no hay vedado ni coto en la normativa de ${esc(regName(z.r))}.</p>`,
     cys: `<p class="st free">Libre sin muerte: ${esc(n.n)}. Devuelve al agua las especies autóctonas.</p>`,
@@ -509,10 +564,13 @@ function openZone(z) {
     truchera: `<p class="st warn">Zona truchera: casi todas sus aguas están vedadas, salvo cotos y tramos señalados. Comprueba en el mapa que tu sitio no está en rojo.</p>`,
   }[n.t]);
   const open = openIn(n, state.month);
-  if (open === false) status.push(n.meses ? `<p class="st warn">En ${MESES_L[state.month]} este tramo está cerrado: se abre de ${MESES_L[n.meses[0]]} a ${MESES_L[n.meses[1]]}.</p>`
+  if (open === false) status.push(n.mm ? `<p class="st warn">En ${MESES_L[state.month]} este tramo está cerrado. Se pesca: ${esc(n.per)}.</p>` : n.meses ? `<p class="st warn">En ${MESES_L[state.month]} este tramo está cerrado: se abre de ${MESES_L[n.meses[0]]} a ${MESES_L[n.meses[1]]}.</p>`
     : `<p class="st warn">Zona truchera: en ${MESES_L[state.month]} está cerrado. Abre el 2.º domingo de marzo, hasta ${/12 de octubre/.test(n.d) ? "el 12 de octubre" : "el 3.er domingo de julio"}.</p>`);
   if (open === null) status.push(`<p class="st warn">Zona truchera: los cotos tienen sus propias fechas; mira las de este antes de ir.</p>`);
   if (r.exo === false) status.push(`<p class="st bad">${esc(sp.nombre)}: aquí no se puede pescar. En ${esc(z.comarca || regName(z.r))} solo en: ${esc(areaTxt(z, r.rule))}.</p>`);
+  if (r.rule?.geo) status.push(r.geo
+    ? `<p class="st ok">${esc(sp.nombre)}: estás en sus aguas delimitadas (${esc(r.geo)}): se puede pescar en todas sus modalidades, también devolviéndola.</p>`
+    : `<p class="st warn">${esc(sp.nombre)}: fuera de sus aguas delimitadas. Puedes pescarla, pero no la devuelvas al agua.</p>`);
   if (r.exo === true) status.push(`<p class="st ok">${esc(sp.nombre)}: es de las aguas donde la orden permite pescarlo (sin cupo y sin devolverlo).</p>`);
   if (z.r === "clm" && n?.t !== "vedado" && z.waterKind !== "embalse") status.push(`<p class="st info">Si es agua truchera (cabeceras de la serranía), solo se pesca de abril a septiembre (mayo a octubre en alta montaña).</p>`);
   if (r.rule?.regla === "prohibida" && n?.t !== "vedado") status.push(`<p class="st bad">${esc(sp.nombre)}: ${esc(r.rule.regimen.toLowerCase())} en ${esc(regName(z.r))}.</p>`);
@@ -538,7 +596,7 @@ function openZone(z) {
       ${n?.cotos?.length ? `<details class="more"><summary>Cotos en esta agua (${n.cotos.length})</summary>
         <ul class="plain">${n.cotos.map((c) => `<li><b>${esc(c.n)}</b>${c.rio ? ` · ${esc(c.rio)}` : ""}<br><span class="small">${esc(c.d)}</span></li>`).join("")}</ul>
         <p class="muted small">Situados por su municipio: comprueba los límites en la orden.${permiso}</p></details>` : ""}
-      ${n?.d && !n.aprox ? `<details class="more"><summary>Descripción oficial del tramo</summary><p class="small">${esc(n.d)}</p>${n.a ? `<p class="small"><b>Acceso:</b> ${esc(n.a)}</p>` : ""}
+      ${n?.d && !n.aprox ? `<details class="more"><summary>${n.per ? "Normas del tramo" : "Descripción oficial del tramo"}</summary><p class="small">${esc(n.d)}</p>${n.a ? `<p class="small"><b>Acceso:</b> ${esc(n.a)}</p>` : ""}${tramoCyl(n, nr)}
         <p class="muted small">Fuente: ${esc(nr?.fuente || regName(z.r))}.</p></details>` : ""}
       ${tr.length ? `<details class="more"><summary>Tramos del río (${tr.length}${vp ? `, ${vp} vedados` : ""})</summary>
         <ul class="tramos">${tr.map((t) => `<li class="${t.hl ? "hl" : ""}"><span class="b ${TR_CLASS[t.aprov] || ""}">${esc(APROV[t.aprov] || t.aprov)}</span>
