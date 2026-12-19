@@ -40,8 +40,13 @@ La normativa es la Orden 30/2016 modificada en 2020; hubo otra modificación en 
 
 ## Publicación (GitHub Pages)
 
-La web está en https://avm74.github.io/donde-pescar/ y se sirve desde la rama `gh-pages`, que contiene solo la carpeta `web/`.
-Para publicar cambios: haz commit en `main` y ejecuta `npm run publish`.
+La web está en https://avm74.github.io/donde-pescar/ y se publica sola con GitHub Actions (`.github/workflows/pages.yml`):
+
+- **Cada subida a `main`** publica la carpeta `web/` en un minuto.
+- **El día 1 de cada mes** regenera los datos (`scripts/build_data.py`), los valida (`scripts/check_data.py`: si alguna fuente devuelve datos vacíos o muy incompletos, falla y no se cambia nada) y, si han cambiado, los guarda en `main` y publica.
+- A mano: pestaña *Actions* → *Publicar* → *Run workflow* (con la casilla para actualizar datos).
+
+Los tramos del anexo I (`tramos.json`, `tramos_geo.geojson`) no se regeneran en GitHub: salen del PDF de la orden y de cachés de OSM locales.
 
 ## PWA
 
@@ -49,5 +54,5 @@ La app es instalable (manifiesto en `web/manifest.webmanifest`, service worker e
 
 - Sin conexión funcionan las zonas, las fichas, los cotos, las reservas y los tramos (se guardan al instalar) y las teselas del mapa ya vistas (hasta 2000).
 - El tiempo, el caudal, las rutas y la búsqueda de pueblos necesitan conexión.
-- **Al publicar una versión nueva, sube `VERSION` en `web/sw.js`** para que se renueven las copias guardadas.
+- La publicación pone en `VERSION` (`web/sw.js`) el commit publicado, así los móviles renuevan la app en cada versión.
 - Para instalarla en el móvil hay que servirla por HTTPS (en el ordenador vale `localhost`).

@@ -3,9 +3,9 @@
 // - Archivos propios: primero la red (para tener siempre lo último) y, si no hay conexión, la copia guardada.
 // - Teselas del mapa y fuentes: primero la copia guardada; se guardan las que vas viendo (con límite).
 // - Tiempo, caudal, rutas y búsqueda: solo con conexión.
-const VERSION = "pescacv-v1";
+const VERSION = "pescacv-dev"; // la publicación la cambia por el commit
 const SHELL = `${VERSION}-app`;
-const TILES = `${VERSION}-tiles`;
+const TILES = "pescacv-tiles"; // las teselas guardadas se conservan entre versiones
 const MAX_TILES = 2000;
 
 const PRECACHE = [
@@ -23,7 +23,7 @@ self.addEventListener("install", (e) => {
 
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys()
-    .then((keys) => Promise.all(keys.filter((k) => !k.startsWith(VERSION)).map((k) => caches.delete(k))))
+    .then((keys) => Promise.all(keys.filter((k) => !k.startsWith(VERSION) && k !== TILES).map((k) => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 

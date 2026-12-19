@@ -1,0 +1,66 @@
+# Publica la web (carpeta web/) en GitHub Pages.
+# - Cada vez que se sube algo a main.
+# - El día 1 de cada mes: antes regenera los datos (GBIF, ICV, OSM) y, si son correctos, los guarda en main.
+# - A mano desde la pestaña Actions ("Run workflow"), con o sin actualizar datos.
+name: Publicar
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 5 1 * *"
+  workflow_dispatch:
+    inputs:
+      datos:
+        description: "Actualizar también los datos"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  datos:
+    if: github.event_name == 'schedule' || inputs.datos
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Regenerar datos
+        run: python3 scripts/build_data.py
+        timeout-minutes: 40
+      - name: Comprobar que los datos son razonables
+        run: python3 scripts/check_data.py
+      - name: Guardar si han cambiado
+        run: |
+          if git diff --quiet -- web/data ':!web/data/meta.json'; then
+            echo "Sin cambios en los datos."; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/data
+          git commit -m "Datos actualizados $(date +%Y-%m-%d)"
+          git push
+  publicar:
+    needs: datos
+    if: always() && (needs.datos.result == 'success' || needs.datos.result == 'skipped')
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Versión nueva de la app (para que los móviles la renueven)
+        run: sed -i "s/pescacv-dev/pescacv-$(git rev-parse --short HEAD)/" web/sw.js && grep -m1 "const VERSION" web/sw.js
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+      - id: deployment
+        uses: actions/deploy-pages@v4
