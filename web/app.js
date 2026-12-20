@@ -104,8 +104,10 @@ function tramoAt(lat, lon) {
   }
   return best;
 }
-// registro con coordenadas redondeadas a 2 decimales: ubicación aproximada (±1 km)
-const coarse = (z) => [z.lat, z.lon].every((v) => Math.abs(v * 100 - Math.round(v * 100)) < 1e-6);
+// ubicación aproximada: z.ap = 10 (cuadrícula de 10 km, colocada sobre el agua más cercana) o 1 (coordenadas
+// redondeadas a 2 decimales, ±1 km). Los datos antiguos sin z.ap se reconocen por el redondeo.
+const coarse = (z) => !!z.ap || [z.lat, z.lon].every((v) => Math.abs(v * 100 - Math.round(v * 100)) < 1e-6);
+const aproxTxt = (z) => z.ap === 10 ? " · ubicación aproximada (cuadrícula de 10 km)" : coarse(z) ? " · ubicación aproximada" : "";
 // tramo de la normativa de otra comunidad: el trazado más cercano (a menos de 350 m, o 2,5 km si la ubicación
 // es aproximada) o el área en la que cae
 function normAt(r, lat, lon, tol = 0.35, z = null) {
@@ -368,7 +370,7 @@ function tramoCyl(n, nr) {
 }
 
 // ---------- vistas ----------
-const zoneName = (z) => z.water || z.locality || (z.mun ? "Zona de " + z.mun : "Zona en " + (z.comarca || "la comarca"));
+const zoneName = (z) => z.water || z.locality || (z.mun ? "Zona de " + z.mun : z.cerca ? "Cerca de " + z.cerca : "Zona en " + (z.comarca || "la comarca"));
 
 function zonesNow() {
   const out = [];
@@ -581,7 +583,8 @@ function openZone(z) {
     <button type="button" class="back" id="back">← Zonas</button>
     <section class="card zone">
       <h2>${esc(zoneName(z))}</h2>
-      <p class="zm">${esc([z.mun, z.comarca, regOf(z.r)?.nombre].filter((x, i, a) => x && !a.slice(i + 1).some((y) => y?.includes(x))).join(" · "))} · ${fmtKm(z.dist)}${coarse(z) ? " · ubicación aproximada" : ""}</p>
+      <p class="zm">${esc([z.mun, z.comarca, regOf(z.r)?.nombre].filter((x, i, a) => x && !a.slice(i + 1).some((y) => y?.includes(x))).join(" · "))} · ${fmtKm(z.dist)}${aproxTxt(z)}</p>
+      ${z.water ? "" : `<p class="small muted">No hay ningún río ni embalse con nombre cerca: puede ser un arroyo, una charca o una balsa.</p>`}
       ${status.join("")}
       ${sh ? `<div class="here"><h3>${sh.plain ? "Especies con registros aquí" : "Se puede pescar aquí"} <span class="hint" title="Especies con registros en esta misma agua o a menos de 2,5 km. Puede haber otras.">según registros</span></h3>
         ${sh.ok.length ? `<div class="spl">${sh.ok.map(([s, tag, cls]) => `<button type="button" class="spc${s.id === sp.id ? " on" : ""}" data-sp="${s.id}"><b>${esc(s.nombre)}</b>${tag ? `<span class="${cls}">${esc(tag)}</span>` : ""}</button>`).join("")}</div>`

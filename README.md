@@ -42,7 +42,7 @@ Las descargas se guardan en `cache/`: borra la carpeta para forzar datos nuevos.
 
 | Qué | De dónde | Cuándo |
 |---|---|---|
-| Observaciones por especie | API de GBIF (`country=ES`, desde 2005; comunidad según GADM) | al generar |
+| Observaciones por especie | API de GBIF (`country=ES`, desde 2005; comunidad según GADM). Los registros de cuadrícula de 10 km (Inventario Nacional de Biodiversidad 2007) y los redondeados a 0,01° se colocan sobre el río o embalse con nombre más cercano (hasta 6 y 3 km) y se descartan si no hay ninguno | al generar |
 | Límites de comunidades | Eurostat GISCO, NUTS 2 1:3M (© EuroGeographics) | al generar |
 | Cotos, sin muerte, vedados y zona truchera de Madrid | WFS IDEM `geoidem/Zonas` (capas `IDEM_MA_PESCA_*`) | al generar |
 | Tallas, cupos y especies de Madrid | Orden 815/2026 (BOCM 9-4-2026), a mano en `web/normas.js` | a mano |

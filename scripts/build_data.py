@@ -48,6 +48,10 @@ SPECIES = {
     "lucio": 2346633,               # Esox lucius
 }
 CELL_KM = 2.0  # tamaño de cuadrícula para agrupar observaciones en "zonas"
+# Conjuntos de GBIF que publican cuadrículas UTM de 10 km (el centro de la cuadrícula, no el sitio):
+# Inventario Nacional de Biodiversidad 2007, peces continentales
+GRID_DS = {"6364371e-f762-11e1-a439-00145eb45e9a"}
+NAMES_VER = 3  # 2: zonas aproximadas buscan agua más lejos y se colocan sobre ella; 3: sin lagos de golf
 NAMES_FILE = os.path.join(ROOT, "scripts", "data", "nombres_zonas.json")
 
 # Comunidades autónomas: id corto de la app <- GADM (GBIF) y NUTS 2 (límites)
@@ -122,6 +126,7 @@ def gbif(key):
                 "comarca": comarca, "r": reg,
                 "src": (r.get("datasetName") or r.get("institutionCode") or r.get("publishingOrgKey") or "")[:60],
                 "id": r.get("key"),
+                "grid": r.get("datasetKey") in GRID_DS,
             })
     return recs
 
@@ -168,7 +173,7 @@ out geom;"""
     feats = []
     for el in body["elements"]:
         name = el["tags"].get("name:es") or el["tags"]["name"]
-        if any(w in name.lower() for w in ("delfinario", "piscina", "acuario", "oceanogr", "estanque", "depuradora", "balsa de riego")):
+        if any(w in name.lower() for w in ("delfinario", "piscina", "acuario", "oceanogr", "estanque", "depuradora", "balsa de riego", "golf")):
             continue  # láminas de agua que no son sitios de pesca
         kind = "río" if el["tags"].get("waterway") == "river" else "embalse"
         pts = []
@@ -203,18 +208,19 @@ def save_names(names):
 def name_cells(cells, names):
     """Pone nombre de río o embalse a las zonas que aún no lo tienen guardado (consulta OSM por teselas)."""
     todo = defaultdict(list)
-    for key, (lat, lon) in cells.items():
-        if key not in names:
-            todo[(math.floor(lat), math.floor(lon))].append((key, lat, lon))
+    redo = names.get("_v") != NAMES_VER  # cambió la forma de buscar: se rehacen todas
+    for key, (lat, lon, prec) in cells.items():
+        if key not in names or redo:
+            todo[(math.floor(lat), math.floor(lon))].append((key, lat, lon, prec))
     for n, ((tlat, tlon), items) in enumerate(sorted(todo.items()), 1):
         print(f"  OSM tesela {tlat},{tlon}: {len(items)} zonas nuevas ({n}/{len(todo)})")
         water = osm_water(tlat, tlon)
         grid = water_index(water)
-        for key, lat, lon in items:
-            _, wname, wkind = nearest_water(lat, lon, water, grid)
-            names[key] = [wname, wkind] if wname else None
+        for key, lat, lon, prec in items:
+            names[key] = water_for(lat, lon, prec, water, grid)
         save_names(names)  # por si se corta: lo hecho no se pierde
-        time.sleep(2)
+        time.sleep(0 if os.path.exists(os.path.join(CACHE, f"osm_t_{tlat}_{tlon}.json")) else 2)
+    names["_v"] = NAMES_VER
 
 
 def km(a, b, c, d):
@@ -223,22 +229,50 @@ def km(a, b, c, d):
     return 6371 * math.hypot(x, y)
 
 
-def nearest_water(lat, lon, water, grid):
-    best = (99, None, None)
+def nearest_water(lat, lon, water, grid, max_km=3):
+    """Río o embalse con nombre más cercano: (distancia, nombre, tipo, punto más cercano)."""
+    best = (99, None, None, None)
     gx, gy = int(lon / 0.05), int(lat / 0.05)
-    for dx in (-1, 0, 1):
-        for dy in (-1, 0, 1):
+    rg = 1 if max_km <= 4 else 2
+    blat, blon = max(0.05, max_km / 100), max(0.06, max_km / 80)
+    for dx in range(-rg, rg + 1):
+        for dy in range(-rg, rg + 1):
             for i in grid.get((gx + dx, gy + dy), ()):
                 name, kind, pts = water[i]
                 for p in pts:
-                    if abs(p[0] - lat) < 0.05 and abs(p[1] - lon) < 0.06:
+                    if abs(p[0] - lat) < blat and abs(p[1] - lon) < blon:
                         dd = km(lat, lon, p[0], p[1])
                         # los embalses ganan un poco: si estás junto al embalse, la zona es el embalse
                         if kind == "embalse":
                             dd *= 0.7
                         if dd < best[0]:
-                            best = (dd, name, kind)
-    return best if best[1] and best[0] < 3 else (None, None, None)
+                            best = (dd, name, kind, p)
+    return best if best[1] and best[0] < max_km else (None, None, None, None)
+
+
+def rounded(lat, lon):
+    return all(abs(v * 100 - round(v * 100)) < 1e-6 for v in (lat, lon))
+
+
+def cell_prec(rs):
+    """Precisión de una zona en km: 10 si todo son cuadrículas de 10 km, 1 si todo son coordenadas
+    redondeadas a 0,01° (±1 km) y 0 si hay algún registro con ubicación precisa."""
+    if all(r["grid"] for r in rs):
+        return 10
+    if all(r["grid"] or rounded(r["lat"], r["lon"]) for r in rs):
+        return 1
+    return 0
+
+
+def water_for(lat, lon, prec, water, grid):
+    """Nombre de agua de una zona. Las aproximadas buscan más lejos (el registro puede estar en
+    cualquier punto de su cuadrícula) y se colocan sobre el agua encontrada."""
+    d, wname, wkind, p = nearest_water(lat, lon, water, grid, 6 if prec == 10 else 3)
+    if not wname:
+        return None
+    if prec and d > 0.3:
+        return [wname, wkind, round(p[0], 5), round(p[1], 5)]
+    return [wname, wkind]
 
 
 def cell_key(lat, lon):
@@ -254,12 +288,32 @@ def group_cells(recs):
     return cells
 
 
+def nearest_place(lat, lon):
+    """Pueblo más cercano de la lista de lugares (web/data/lugares.json), para nombrar zonas sin agua."""
+    global LUG
+    if LUG is None:
+        f = os.path.join(OUT, "lugares.json")
+        LUG = json.load(open(f))["l"] if os.path.exists(f) else []
+    best = min(LUG, key=lambda l: (l[2] - lat) ** 2 + ((l[3] - lon) * math.cos(math.radians(lat))) ** 2, default=None)
+    return best[0] if best and km(lat, lon, best[2], best[3]) < 8 else ""
+
+
+LUG = None
+
+
 def build_zones(cells, names):
-    zones = []
+    zones, dropped = [], 0
     for key, rs in cells.items():
         lat = sum(r["lat"] for r in rs) / len(rs)
         lon = sum(r["lon"] for r in rs) / len(rs)
-        wname, wkind = names.get(key) or (None, None)
+        prec = cell_prec(rs)
+        nm = names.get(key)
+        if prec and not nm:
+            dropped += 1  # ubicación aproximada y sin río ni embalse cerca: no dice dónde pescar
+            continue
+        wname, wkind = (nm or (None, None))[:2]
+        if nm and len(nm) == 4 and prec:
+            lat, lon = nm[2], nm[3]  # sobre el agua más cercana al centro de la cuadrícula
         years = [r["year"] for r in rs if r["year"]]
         months = Counter(r["month"] for r in rs if r["month"])
         locs = Counter(r["loc"] for r in rs if r["loc"])
@@ -276,8 +330,12 @@ def build_zones(cells, names):
             "comarca": Counter(r["comarca"] for r in rs).most_common(1)[0][0],
             "pts": [[r["lat"], r["lon"], r["year"] or 0, r["id"]] for r in rs],
         })
+        if prec:
+            zones[-1]["ap"] = prec
+        if not wname and not zones[-1]["locality"]:
+            zones[-1]["cerca"] = nearest_place(lat, lon)
     zones.sort(key=lambda z: -z["n"])
-    return zones
+    return zones, dropped
 
 
 def regions_geo():
@@ -315,7 +373,7 @@ def main():
         cells = group_cells(recs)
         per_sp[sid] = (key, recs, cells)
         for k, rs in cells.items():
-            all_cells.setdefault(k, (sum(r["lat"] for r in rs) / len(rs), sum(r["lon"] for r in rs) / len(rs)))
+            all_cells.setdefault(k, (sum(r["lat"] for r in rs) / len(rs), sum(r["lon"] for r in rs) / len(rs), cell_prec(rs)))
         print(f"  {sid}: {len(recs)} registros, {len(cells)} zonas")
 
     print("OSM: nombres de ríos y embalses…")
@@ -329,9 +387,10 @@ def main():
     by_region = defaultdict(dict)
     index = {"species": {}, "regions": defaultdict(lambda: {"n": {}, "bbox": [180, 90, -180, -90]})}
     for sid, (key, recs, cells) in per_sp.items():
-        zones = build_zones(cells, names)
+        zones, dropped = build_zones(cells, names)
         index["species"][sid] = key
-        print(f"GBIF {sid}: {len(recs)} registros, {len(zones)} zonas, {sum(1 for z in zones if z['water'])} con nombre de agua")
+        print(f"GBIF {sid}: {len(recs)} registros, {len(zones)} zonas, {sum(1 for z in zones if z['water'])} con nombre de agua, "
+              f"{dropped} aproximadas sin agua cerca descartadas")
         for z in zones:
             by_region[z["r"]].setdefault(sid, []).append(z)
     for r, data in by_region.items():
