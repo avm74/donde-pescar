@@ -15,7 +15,7 @@ const PRECACHE = [
   "vendor/leaflet/images/layers.png", "vendor/leaflet/images/layers-2x.png",
   "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png", "icons/icon.svg",
   "data/regiones.json", "data/ccaa.geojson", "data/obs/cv.json", "data/zonas_controladas.geojson", "data/reservas.geojson", "data/invasoras_anexo3.geojson",
-  "data/tramos.json", "data/tramos_geo.geojson", "data/meta.json",
+  "data/tramos.json", "data/tramos_geo.geojson", "data/meta.json", "data/lugares.json",
 ];
 
 self.addEventListener("install", (e) => {

@@ -54,6 +54,7 @@ Las descargas se guardan en `cache/`: borra la carpeta para forzar datos nuevos.
 | Tramos de Castilla y León (libres, sin muerte, refugios, cotos, régimen especial, escenarios deportivo-sociales) con sus fechas, días, cupos y cebos | IDECyL, WFS `pesca:pesca_cyl_tramos_v` | al generar |
 | Aguas de carpa y black bass de Castilla y León (Orden FYM/339/2019) | IDECyL, WFS `pesca:pesca_cyl_espec_v_carpa` y `_bbass` | al generar |
 | Especies, tallas y cupos generales de Castilla y León | Orden MAV/1570/2024 (BOCYL 31-12-2024), a mano en `web/normas.js` | a mano |
+| Pueblos para las sugerencias del buscador (`web/data/lugares.json`) | OpenStreetMap (place=city/town/village, vía Overpass) y provincias NUTS 3 de Eurostat GISCO, con `scripts/lugares.py` | a mano, de vez en cuando |
 | Municipios de los tramos | Nominatim, caché en `scripts/data/municipios.json` | al generar |
 | Enlaces a la normativa de cada comunidad | páginas oficiales, revisadas a mano (`web/regions.js`) | a mano |
 | Nombre del río/embalse de cada zona | OpenStreetMap (Overpass) | al generar |

@@ -668,12 +668,17 @@ function routeView(dest) {
   let fromObj = from;
   $("back").addEventListener("click", () => (state.zone ? openZone(state.zone) : homeView()));
   $("from").addEventListener("input", () => { fromObj = null; });
+  const fromSug = attachSuggest($("from"), (w) => { fromObj = w; calc(); });
   $("from-geo").addEventListener("click", () => locate((p) => { fromObj = { ...p, name: "Mi ubicación" }; $("from").value = "Mi ubicación"; calc(); }));
   async function calc() {
     const res = $("rres");
     res.innerHTML = `<p class="muted">Calculando…</p>`;
     try {
-      if (!fromObj) fromObj = await geocode($("from").value.trim());
+      if (!fromObj) {
+        await loadLugares();
+        const qs = $("from").value.trim();
+        fromObj = fromSug.first(true) || await geocode(qs).catch((e) => { const near = !(e instanceof TypeError) && fromSug.first(); if (near) return near; throw e; });
+      }
       state.routeFrom = fromObj;
       await route(fromObj, dest, res);
     } catch (e) {
@@ -744,6 +749,94 @@ map.on("moveend", async () => {
   try { if (await ensureRegions(regionsInView())) drawZones(); } catch { /* sin conexión: se queda lo que hay */ }
 });
 
+// ---------- sugerencias de pueblos mientras se escribe ----------
+// Lista propia (data/lugares.json, de OpenStreetMap): Nominatim no permite usarse para autocompletar,
+// y así funciona al instante, sin conexión y con faltas de ortografía. Las direcciones siguen yendo a Nominatim.
+const fold = (s) => (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+let LUG = null, lugP = null;
+const loadLugares = () => (lugP ||= fetch("data/lugares.json").then((r) => { if (!r.ok) throw new Error(); return r.json(); })
+  .then((d) => (LUG = d.l.map(([n, p, lat, lon, k, alt]) => ({ n, p: d.p[p], lat, lon, k, keys: [n, ...(alt || [])].map(fold) }))))
+  .catch(() => { lugP = null; return null; }));
+// distancia de edición con trasposiciones (dos letras cambiadas de sitio cuentan como una)
+function osa(a, b, max) {
+  const m = a.length, n = b.length;
+  if (Math.abs(m - n) > max) return max + 1;
+  let p2 = null, p1 = Array.from({ length: n + 1 }, (_, j) => j);
+  for (let i = 1; i <= m; i++) {
+    const c = [i];
+    let low = i;
+    for (let j = 1; j <= n; j++) {
+      let v = Math.min(p1[j] + 1, c[j - 1] + 1, p1[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (p2 && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, p2[j - 2] + 1);
+      c.push(v); low = Math.min(low, v);
+    }
+    if (low > max) return max + 1;
+    p2 = p1; p1 = c;
+  }
+  return p1[n];
+}
+function suggest(text, max = 6) {
+  const q = fold(text);
+  if (!LUG || q.length < 2) return [];
+  const tol = q.length >= 8 ? 2 : q.length >= 4 ? 1 : 0;
+  const out = [];
+  for (const l of LUG) {
+    let best = 99;
+    for (const k of l.keys) {
+      let sc = 99;
+      if (k === q) sc = 0;
+      else if (k.startsWith(q)) sc = 1;
+      else if (k.includes(" " + q)) sc = 2;
+      else if (tol) {
+        // la parte escrita, comparada con el principio del nombre (o del nombre entero si ya es casi igual de largo)
+        const d = Math.min(osa(q, k.slice(0, q.length), tol), osa(q, k.slice(0, q.length + 1), tol), osa(q, k.slice(0, Math.max(0, q.length - 1)), tol));
+        if (d <= tol) sc = 3 + d;
+      }
+      best = Math.min(best, sc);
+    }
+    if (best < 99) out.push([best, l]);
+  }
+  // sc: 0 igual, 1 empieza igual, 2 una palabra empieza igual, 3+ parecido (con faltas)
+  return out.sort((a, b) => a[0] - b[0] || a[1].k - b[1].k || a[1].n.length - b[1].n.length).slice(0, max).map(([sc, l]) => ({ ...l, sc }));
+}
+// lista desplegable bajo un campo de texto; onPick({lat, lon, name})
+function attachSuggest(input, onPick) {
+  const box = input.parentElement;
+  const ul = document.createElement("ul");
+  ul.className = "sug"; ul.id = input.id + "-sug"; ul.setAttribute("role", "listbox"); ul.hidden = true;
+  box.appendChild(ul);
+  input.setAttribute("role", "combobox"); input.setAttribute("aria-autocomplete", "list");
+  input.setAttribute("aria-controls", ul.id); input.setAttribute("aria-expanded", "false");
+  let items = [], act = -1, timer = 0;
+  const close = () => { ul.hidden = true; act = -1; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); };
+  const mark = () => {
+    [...ul.children].forEach((li, i) => li.setAttribute("aria-selected", String(i === act)));
+    if (act >= 0) { input.setAttribute("aria-activedescendant", `${ul.id}-${act}`); ul.children[act].scrollIntoView({ block: "nearest" }); }
+  };
+  const pick = (l) => { close(); input.value = l.n; onPick({ lat: l.lat, lon: l.lon, name: l.n }); };
+  const render = () => {
+    items = suggest(input.value);
+    act = -1;
+    ul.innerHTML = items.map((l, i) => `<li id="${ul.id}-${i}" role="option" aria-selected="false"><b>${esc(l.n)}</b><span class="pv">${esc(l.p)}</span></li>`).join("");
+    ul.hidden = !items.length || document.activeElement !== input;
+    input.setAttribute("aria-expanded", String(!ul.hidden));
+  };
+  input.addEventListener("focus", () => loadLugares());
+  input.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => loadLugares().then(render), 60); });
+  input.addEventListener("keydown", (e) => {
+    if (ul.hidden) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); act = e.key === "ArrowDown" ? (act + 1) % items.length : act <= 0 ? items.length - 1 : act - 1; mark(); }
+    else if (e.key === "Enter" && act >= 0) { e.preventDefault(); pick(items[act]); }
+    else if (e.key === "Escape") close();
+  });
+  input.addEventListener("blur", () => setTimeout(close, 150));
+  ul.addEventListener("pointerdown", (e) => e.preventDefault()); // que el campo no pierda el foco antes del clic
+  ul.addEventListener("click", (e) => { const li = e.target.closest("li"); if (li) pick(items[[...ul.children].indexOf(li)]); });
+  // al pulsar Buscar sin elegir: la primera sugerencia, si la hay
+  // sure: solo si coincide de verdad (no por parecido), para no cambiar una aldea que no está en la lista por otro pueblo
+  return { first: (sure) => { const l = suggest(input.value, 1)[0]; close(); return l && (!sure || l.sc <= 2) ? { lat: l.lat, lon: l.lon, name: l.n } : null; } };
+}
+
 async function geocode(qs) {
   if (!qs) throw new Error("Escribe un pueblo o una dirección.");
   const u = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=es&q=${encodeURIComponent(qs)}`;
@@ -767,10 +860,16 @@ $("month").value = String(state.month);
 $("place").value = state.where.name;
 $("species").addEventListener("change", (e) => setSpecies(e.target.value));
 $("month").addEventListener("change", (e) => { state.month = +e.target.value; homeView(); });
+const placeSug = attachSuggest($("place"), (w) => { showMsg(""); $("place").blur(); setWhere(w); });
 $("q").addEventListener("submit", async (e) => {
   e.preventDefault();
   showMsg("");
+  await loadLugares();
+  const hit = placeSug.first(true);
+  if (hit) { $("place").blur(); return setWhere(hit); }
   try { setWhere(await geocode($("place").value.trim())); } catch (err) {
+    const near = !(err instanceof TypeError) && placeSug.first(); // mal escrito: el pueblo más parecido
+    if (near) return setWhere(near);
     const off = !navigator.onLine || err instanceof TypeError;
     if (off) netState(false);
     showMsg(off ? "Sin conexión: para buscar un pueblo hace falta cobertura. Puedes tocar el mapa o usar tu ubicación." : err.message);
